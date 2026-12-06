@@ -112,12 +112,20 @@
     const b = endDateObj.toLocaleDateString('en-CA') + 'T00:00:00';
     let refs = [];
     try {
-      const r = await sbClient.from('line_refunds')
-        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,requested_by,requested_at,decided_by,decided_at')
+      let r = await sbClient.from('line_refunds')
+        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,exec_deduction_mode,exec_deduction_pct,exec_deduction_amount,reason,status,requested_by,requested_at,decided_by,decided_at')
         .eq('status', 'approved')
         .gte('decided_at', a)
         .lt('decided_at', b)
         .order('decided_at', { ascending: false });
+      if (r.error && /42703|does not exist|schema cache/i.test((r.error.message || '') + ' ' + (r.error.code || ''))) {
+        r = await sbClient.from('line_refunds')
+          .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,requested_by,requested_at,decided_by,decided_at')
+          .eq('status', 'approved')
+          .gte('decided_at', a)
+          .lt('decided_at', b)
+          .order('decided_at', { ascending: false });
+      }
       if (r.error) return [];
       refs = r.data || [];
     } catch (e) { return []; }

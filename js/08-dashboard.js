@@ -20,11 +20,18 @@
     const a = m + '-01T00:00:00', b = addM(m, 1) + '-01T00:00:00';
     let refs = [];
     try {
-      const r = await sbClient.from('line_refunds')
-        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,decided_at')
+      let r = await sbClient.from('line_refunds')
+        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,exec_deduction_mode,exec_deduction_pct,exec_deduction_amount,reason,status,decided_at')
         .eq('status', 'approved')
         .gte('decided_at', a)
         .lt('decided_at', b);
+      if (r.error && /42703|does not exist|schema cache/i.test((r.error.message || '') + ' ' + (r.error.code || ''))) {
+        r = await sbClient.from('line_refunds')
+          .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,decided_at')
+          .eq('status', 'approved')
+          .gte('decided_at', a)
+          .lt('decided_at', b);
+      }
       if (!r.error && Array.isArray(r.data)) refs = r.data;
     } catch (e) {}
     if (refs.length) {
@@ -63,7 +70,7 @@
       if (!orig) return;
       const rQty = Math.max(0, Number(rf.qty) || 0);
       const rSales = Number(rf.sales_amount) || 0;
-      const rExec = rf.exec_forfeit ? (Number(rf.exec_amount) || 0) : 0;
+      const rExec = rf.exec_deduction_mode === 'keep' ? 0 : (rf.exec_deduction_mode === 'custom' || (rf.exec_deduction_mode === 'waive' && rf.exec_deduction_amount != null) ? Math.max(0, Number(rf.exec_deduction_amount) || 0) : (rf.exec_forfeit ? (Number(rf.exec_amount) || 0) : 0));
       const hint = rf.unit_comm_hint != null && rf.unit_comm_hint !== '' ? rf.unit_comm_hint : orig.commission_per_unit;
       const rComm = typeof window.lineComm === 'function'
         ? window.lineComm({ service: orig.service, qty: rQty, commission_per_unit: hint })

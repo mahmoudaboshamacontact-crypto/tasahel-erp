@@ -144,6 +144,131 @@
     });
   }
 
+  function calcExecDeducted(r) {
+    if (!r) return 0;
+    if (r.exec_deduction_mode === 'keep') return 0;
+    if (r.exec_deduction_mode === 'custom' || (r.exec_deduction_mode === 'waive' && r.exec_deduction_amount != null)) {
+      return Math.max(0, num(r.exec_deduction_amount));
+    }
+    return r.exec_forfeit ? Math.max(0, num(r.exec_amount)) : 0;
+  }
+
+  function formatExecDecisionLabel(r) {
+    const d = calcExecDeducted(r);
+    const orig = Math.max(0, num(r.exec_amount));
+    if (d <= 0) return 'احتسب للمنفذ كاملًا';
+    if (orig > 0 && d < orig) return 'خُصم ' + formatCurrency(d) + ' من المنفذ (من أصل ' + formatCurrency(orig) + ')';
+    return 'خُصم من المنفذ';
+  }
+
+  function buildExecDeductionPickerHtml(prefix, maxExecAmt, initialMode) {
+    const maxAmt = Math.max(0, Math.round(num(maxExecAmt) * 100) / 100);
+    const mode = (initialMode === 'keep' || initialMode === 'custom') ? initialMode : 'waive';
+    return '<div class="rf-card-box space-y-2.5 text-xs" id="' + prefix + '-exec-box">' +
+      '<div class="font-bold flex items-center justify-between gap-2">' +
+        '<span><i class="fa-solid fa-handshake ms-1" style="color:var(--r-acc,#ff9d6c)"></i>موقف حق المنفذ الخارجي</span>' +
+        '<span id="' + prefix + '-exec-max-lbl" class="font-mono text-[11px]" style="color:var(--r-mute,#a0978e)">المتاح: ' + formatCurrency(maxAmt) + '</span>' +
+      '</div>' +
+      '<div class="grid grid-cols-3 gap-1.5">' +
+        '<button type="button" data-' + prefix + '-em="waive" class="rf-kind-opt !py-2 !px-1.5 !text-[11px] ' + (mode === 'waive' ? 'on' : '') + '">خصم كامل (100%)</button>' +
+        '<button type="button" data-' + prefix + '-em="custom" class="rf-kind-opt !py-2 !px-1.5 !text-[11px] ' + (mode === 'custom' ? 'on' : '') + '">خصم جزئي</button>' +
+        '<button type="button" data-' + prefix + '-em="keep" class="rf-kind-opt !py-2 !px-1.5 !text-[11px] ' + (mode === 'keep' ? 'on' : '') + '">بدون خصم (0%)</button>' +
+      '</div>' +
+      '<input type="hidden" id="' + prefix + '-exec-mode" value="' + mode + '">' +
+      '<div id="' + prefix + '-exec-custom-wrap" class="' + (mode === 'custom' ? '' : 'hidden') + ' space-y-2 pt-1">' +
+        '<div class="grid grid-cols-2 gap-2">' +
+          '<div>' +
+            '<label class="block font-semibold mb-1 text-[11px]" for="' + prefix + '-exec-amt">المبلغ المخصوم (ج.م)</label>' +
+            '<input id="' + prefix + '-exec-amt" type="number" min="0" max="' + maxAmt + '" step="0.01" value="' + Math.round((maxAmt / 2) * 100) / 100 + '" class="field font-mono text-center font-bold text-xs">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block font-semibold mb-1 text-[11px]" for="' + prefix + '-exec-pct">أو النسبة (%)</label>' +
+            '<input id="' + prefix + '-exec-pct" type="number" min="0" max="100" step="0.1" value="50" class="field font-mono text-center font-bold text-xs">' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="' + prefix + '-exec-summary" class="text-[11px] leading-relaxed" style="color:var(--r-mute,#a0978e)"></div>' +
+    '</div>';
+  }
+
+  function wireExecDeductionPicker(root, prefix, getMaxExecFn) {
+    const modeIn = $(prefix + '-exec-mode');
+    const wrapEl = $(prefix + '-exec-custom-wrap');
+    const amtIn = $(prefix + '-exec-amt');
+    const pctIn = $(prefix + '-exec-pct');
+    const sumEl = $(prefix + '-exec-summary');
+    const maxLbl = $(prefix + '-exec-max-lbl');
+    if (!modeIn) return { getValues: () => ({ mode: 'waive', pct: 100, amount: getMaxExecFn() }), refresh: () => {} };
+
+    function renderSummary() {
+      const maxAmt = Math.max(0, Math.round(num(getMaxExecFn()) * 100) / 100);
+      if (maxLbl) maxLbl.textContent = 'المتاح: ' + formatCurrency(maxAmt);
+      if (amtIn) amtIn.max = String(maxAmt);
+      const m = modeIn.value;
+      if (maxAmt <= 0) {
+        if (sumEl) sumEl.textContent = 'لا توجد تكلفة منفذ على هذا البند.';
+        return;
+      }
+      if (m === 'keep') {
+        if (sumEl) sumEl.innerHTML = 'يُخصم من المنفذ: <b style="color:var(--r-ok,#5fd3b3)">0 ج.م</b> · يحتفظ المنفذ بـ <b class="font-mono">' + formatCurrency(maxAmt) + '</b> كاملة.';
+      } else if (m === 'waive') {
+        if (sumEl) sumEl.innerHTML = 'يُخصم من المنفذ: <b style="color:var(--r-bad,#ff6b6b)">' + formatCurrency(maxAmt) + '</b> كاملة (100%).';
+      } else {
+        const d = Math.max(0, Math.min(maxAmt, Math.round(num(amtIn && amtIn.value) * 100) / 100));
+        const rem = Math.max(0, Math.round((maxAmt - d) * 100) / 100);
+        if (sumEl) sumEl.innerHTML = 'يُخصم من المنفذ: <b class="font-mono" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(d) + '</b> · يحتفظ المنفذ بـ <b class="font-mono" style="color:var(--r-ok,#5fd3b3)">' + formatCurrency(rem) + '</b>.';
+      }
+    }
+
+    root.querySelectorAll('[data-' + prefix + '-em]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-' + prefix + '-em');
+        modeIn.value = m;
+        root.querySelectorAll('[data-' + prefix + '-em]').forEach(b => b.classList.toggle('on', b === btn));
+        if (wrapEl) wrapEl.classList.toggle('hidden', m !== 'custom');
+        if (m === 'custom') {
+          const maxAmt = Math.max(0, Math.round(num(getMaxExecFn()) * 100) / 100);
+          if (amtIn && (num(amtIn.value) > maxAmt || num(amtIn.value) <= 0)) {
+            amtIn.value = String(Math.round((maxAmt / 2) * 100) / 100);
+            if (pctIn) pctIn.value = maxAmt > 0 ? '50' : '0';
+          }
+        }
+        renderSummary();
+      });
+    });
+
+    if (amtIn) {
+      amtIn.addEventListener('input', () => {
+        const maxAmt = Math.max(0, num(getMaxExecFn()));
+        const v = Math.max(0, Math.min(maxAmt, num(amtIn.value)));
+        if (pctIn && maxAmt > 0) pctIn.value = String(Math.round((v / maxAmt) * 1000) / 10);
+        renderSummary();
+      });
+    }
+    if (pctIn) {
+      pctIn.addEventListener('input', () => {
+        const maxAmt = Math.max(0, num(getMaxExecFn()));
+        const p = Math.max(0, Math.min(100, num(pctIn.value)));
+        if (amtIn) amtIn.value = String(Math.round((maxAmt * (p / 100)) * 100) / 100);
+        renderSummary();
+      });
+    }
+
+    renderSummary();
+    return {
+      refresh: renderSummary,
+      getValues: () => {
+        const maxAmt = Math.max(0, Math.round(num(getMaxExecFn()) * 100) / 100);
+        const m = modeIn.value || 'waive';
+        if (maxAmt <= 0 || m === 'keep') return { mode: 'keep', pct: 0, amount: 0, maxAmt };
+        if (m === 'waive') return { mode: 'waive', pct: 100, amount: maxAmt, maxAmt };
+        const rawAmt = num(amtIn && amtIn.value);
+        const rawPct = maxAmt > 0 ? Math.round((rawAmt / maxAmt) * 10000) / 100 : 0;
+        return { mode: 'custom', pct: rawPct, amount: Math.round(rawAmt * 100) / 100, maxAmt };
+      }
+    };
+  }
+
   function getLineRefundSummary(lineId) {
     const list = state.byLine.get(String(lineId)) || [];
     const l = findLine(lineId);
@@ -159,7 +284,7 @@
         approved.push(r);
         appQty += Math.max(0, num(r.qty));
         appSales += Math.max(0, num(r.sales_amount));
-        if (r.exec_forfeit) appExecForfeit += Math.max(0, num(r.exec_amount));
+        appExecForfeit += calcExecDeducted(r);
         if (r.kind === 'full') hasFullApp = true;
       } else if (r.status === 'pending') {
         pending.push(r);
@@ -231,10 +356,16 @@
   async function loadRefunds(silent) {
     if (typeof sbClient === 'undefined' || !sbClient || !currentUser || isPartner() || !state.tableOk) return [];
     try {
-      const r = await sbClient.from('line_refunds')
-        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,requested_by,requested_at,decided_by,decided_at')
+      let r = await sbClient.from('line_refunds')
+        .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,exec_deduction_mode,exec_deduction_pct,exec_deduction_amount,reason,status,requested_by,requested_at,decided_by,decided_at')
         .order('requested_at', { ascending: false })
         .limit(2000);
+      if (r.error && /42703|does not exist|schema cache/i.test((r.error.message || '') + ' ' + (r.error.code || ''))) {
+        r = await sbClient.from('line_refunds')
+          .select('id,line_id,kind,qty,sales_amount,unit_comm_hint,exec_amount,exec_forfeit,reason,status,requested_by,requested_at,decided_by,decided_at')
+          .order('requested_at', { ascending: false })
+          .limit(2000);
+      }
       if (r.error) {
         if (missing(r.error)) state.tableOk = false;
         return [];
@@ -304,7 +435,7 @@
         s.approved.forEach(r => {
           linesInfo.push(
             '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">' +
-              '<span><b style="color:var(--r-acc,#ff9d6c)">' + (r.kind === 'full' ? 'استرداد كلي معتمد' : 'استرداد جزئي معتمد') + ':</b> الكمية ' + fmtNum(r.qty) + ' · المبلغ ' + formatCurrency(r.sales_amount) + (r.executor || l.executor ? ' · ' + (r.exec_forfeit ? 'خُصم من المنفذ' : 'احتسب للمنفذ') : '') + '</span>' +
+              '<span><b style="color:var(--r-acc,#ff9d6c)">' + (r.kind === 'full' ? 'استرداد كلي معتمد' : 'استرداد جزئي معتمد') + ':</b> الكمية ' + fmtNum(r.qty) + ' · المبلغ ' + formatCurrency(r.sales_amount) + (r.executor || l.executor ? ' · ' + formatExecDecisionLabel(r) : '') + '</span>' +
               '<span style="color:var(--r-mute,#a0978e)">السبب: ' + eh(r.reason || '—') + '</span>' +
             '</div>'
           );
@@ -395,16 +526,7 @@
           '</div>' +
 
           (mgr
-            ? '<div class="rf-card-box space-y-2">' +
-                '<div class="font-bold flex items-center justify-between">' +
-                  '<span><i class="fa-solid fa-handshake ms-1" style="color:var(--r-acc,#ff9d6c)"></i>موقف حق المنفذ الخارجي</span>' +
-                  (hasExec ? '<span class="font-mono text-[11px]" style="color:var(--r-mute,#a0978e)">' + eh(l.executor || '') + '</span>' : '') +
-                '</div>' +
-                '<label class="flex items-start gap-2 cursor-pointer leading-relaxed">' +
-                  '<input id="rf-exec-forfeit" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded">' +
-                  '<span><b>إسقاط/خصم تكلفة التنفيذ من المنفذ</b> (يتم خصم تكلفة الوحدات المستردة من مستحقات المنفذ، وإذا أُلغي التحديد يحتفظ المنفذ بحقه كاملًا)</span>' +
-                '</label>' +
-              '</div>'
+            ? buildExecDeductionPickerHtml('rf-req', Math.round(unitExec * (canFull ? maxQty : 1) * 100) / 100, 'waive')
             : '<div class="text-[11px]" style="color:var(--r-mute,#a0978e)"><i class="fa-solid fa-circle-info ms-1"></i>سيتم إرسال الطلب للمدير للمراجعة وتحديد موقف المنفذ والاعتماد.</div>') +
 
           '<div>' +
@@ -423,11 +545,18 @@
     document.body.appendChild(ov);
 
     const kInput = $('rf-kind-val'), qWrap = $('rf-qty-wrap'), qIn = $('rf-qty-in'), salesOut = $('rf-calc-sales');
+    function getCurExecAmt() {
+      const k = kInput.value;
+      const q = k === 'full' ? maxQty : Math.max(1, Math.min(maxQty, parseInt(qIn.value, 10) || 1));
+      return Math.round(unitExec * q * 100) / 100;
+    }
+    const reqExecPicker = mgr ? wireExecDeductionPicker(ov, 'rf-req', getCurExecAmt) : null;
     function syncCalc() {
       const k = kInput.value;
       const q = k === 'full' ? maxQty : Math.max(1, Math.min(maxQty, parseInt(qIn.value, 10) || 1));
       const amt = (k === 'full' && q === maxQty) ? s.remSales : Math.round(unitSales * q * 100) / 100;
       if (salesOut) salesOut.textContent = formatCurrency(amt);
+      if (reqExecPicker) reqExecPicker.refresh();
     }
 
     ov.querySelectorAll('[data-rf-k]').forEach(btn => {
@@ -453,11 +582,14 @@
       const kind = kInput.value;
       const qty = kind === 'full' ? maxQty : parseInt(qIn.value, 10);
       const reason = ($('rf-reason-in').value || '').trim();
-      const forfeitEl = $('rf-exec-forfeit');
-      const execForfeit = forfeitEl ? !!forfeitEl.checked : true;
+      const execPick = reqExecPicker ? reqExecPicker.getValues() : { mode: 'waive', pct: 100, amount: 0, maxAmt: 0 };
+      const execForfeit = execPick.mode === 'waive';
 
       if (!reason) return showToast('سبب الاسترداد إجباري', 'error');
       if (!(qty > 0 && qty <= maxQty)) return showToast('الكمية المستردة غير صحيحة أو تتجاوز المتاح (' + maxQty + ')', 'error');
+      if (mgr && execPick.mode === 'custom' && (execPick.amount < 0 || execPick.amount > execPick.maxAmt)) {
+        return showToast('مبلغ خصم المنفذ يجب أن يكون بين 0 و ' + formatCurrency(execPick.maxAmt), 'error');
+      }
 
       const finalKind = (qty === origQty && s.approvedCount === 0) ? 'full' : kind;
       const btn = $('rf-submit-btn');
@@ -473,6 +605,23 @@
           p_exec_forfeit: execForfeit
         });
         if (res.error) throw res.error;
+
+        if (mgr && execPick.mode === 'custom') {
+          let newId = (typeof res.data === 'number' || (typeof res.data === 'string' && /^\d+$/.test(res.data))) ? Number(res.data) : null;
+          if (!newId) {
+            const latest = await sbClient.from('line_refunds').select('id').eq('line_id', l.id).order('id', { ascending: false }).limit(1);
+            if (!latest.error && latest.data && latest.data[0]) newId = latest.data[0].id;
+          }
+          if (newId) {
+            const adj = await sbClient.rpc('set_line_refund_exec_deduction', {
+              p_id: newId,
+              p_exec_mode: execPick.mode,
+              p_exec_deduction_pct: execPick.pct,
+              p_exec_deduction_amount: execPick.amount
+            });
+            if (adj.error) throw adj.error;
+          }
+        }
 
         const estSales = (finalKind === 'full' && qty === maxQty) ? s.remSales : Math.round(unitSales * qty * 100) / 100;
         await logRefundAudit(
@@ -536,12 +685,7 @@
           '<div class="pt-1 border-t" style="border-color:var(--r-line,rgba(127,127,127,.2))"><span style="color:var(--r-mute,#a0978e)">السبب المذكور:</span> <b class="block mt-0.5">' + eh(r.reason || '—') + '</b></div>' +
         '</div>' +
 
-        '<div class="rf-card-box space-y-2 text-xs">' +
-          '<label class="flex items-start gap-2 cursor-pointer leading-relaxed">' +
-            '<input id="rf-dec-forfeit" type="checkbox" ' + (r.exec_forfeit !== false ? 'checked' : '') + ' class="mt-0.5 h-4 w-4 rounded">' +
-            '<span><b>إسقاط/خصم حق المنفذ الخارجي (' + formatCurrency(r.exec_amount) + ')</b> عند الموافقة على الاسترداد</span>' +
-          '</label>' +
-        '</div>' +
+        buildExecDeductionPickerHtml('rf-dec', r.exec_amount, r.exec_deduction_mode || (r.exec_forfeit === false ? 'keep' : 'waive')) +
 
         '<div class="text-xs">' +
           '<label class="block font-bold mb-1" for="rf-dec-note">ملاحظة المدير (اختياري عند الموافقة، أو سبب الرفض)</label>' +
@@ -557,6 +701,7 @@
 
     ov.addEventListener('click', e => { if (e.target === ov) window.closeDecideRefundModal(); });
     document.body.appendChild(ov);
+    ov._decExecPicker = wireExecDeductionPicker(ov, 'rf-dec', () => num(r.exec_amount));
   };
 
   window.closeDecideRefundModal = function () {
@@ -569,8 +714,13 @@
     const r = state.all.find(x => String(x.id) === String(refundId));
     if (!r) return;
     const l = findLine(r.line_id) || {};
-    const forfeitEl = $('rf-dec-forfeit');
-    const execForfeit = forfeitEl ? !!forfeitEl.checked : (r.exec_forfeit !== false);
+    const decModal = $('rf-decide-modal');
+    const picker = decModal && decModal._decExecPicker;
+    const execPick = picker ? picker.getValues() : { mode: r.exec_forfeit === false ? 'keep' : 'waive', pct: r.exec_forfeit === false ? 0 : 100, amount: r.exec_forfeit === false ? 0 : num(r.exec_amount), maxAmt: num(r.exec_amount) };
+    if (approve && execPick.mode === 'custom' && (execPick.amount < 0 || execPick.amount > execPick.maxAmt)) {
+      return showToast('مبلغ خصم المنفذ يجب أن يكون بين 0 و ' + formatCurrency(execPick.maxAmt), 'error');
+    }
+    const execForfeit = execPick.mode === 'waive';
     const noteEl = $('rf-dec-note');
     const note = (noteEl && noteEl.value || '').trim() || null;
 
@@ -579,19 +729,32 @@
     if (bRej) bRej.disabled = true;
 
     try {
-      const res = await sbClient.rpc('decide_line_refund', {
+      let res = await sbClient.rpc('decide_line_refund_v2', {
         p_id: r.id,
         p_approve: !!approve,
-        p_exec_forfeit: execForfeit,
+        p_exec_mode: approve ? execPick.mode : 'keep',
+        p_exec_deduction_pct: approve ? execPick.pct : 0,
+        p_exec_deduction_amount: approve ? execPick.amount : 0,
         p_note: note
       });
+      if (res.error && /42883|PGRST202|Could not find the function|does not exist/i.test((res.error.message || '') + ' ' + (res.error.code || ''))) {
+        if (approve && execPick.mode === 'custom') {
+          throw new Error('يرجى تشغيل كود SQL الخاص بالخصم الجزئي في Supabase V1 أولاً لتفعيل الخصم الجزئي');
+        }
+        res = await sbClient.rpc('decide_line_refund', {
+          p_id: r.id,
+          p_approve: !!approve,
+          p_exec_forfeit: execForfeit,
+          p_note: note
+        });
+      }
       if (res.error) throw res.error;
 
       await logRefundAudit(
         l.transaction_id,
         l.service,
         approve ? 'refund' : 'refund_rejected',
-        { refund_id: r.id, line_id: r.line_id, kind: r.kind, qty: r.qty, sales_amount: r.sales_amount, exec_forfeit: execForfeit, reason: r.reason, note: note }
+        { refund_id: r.id, line_id: r.line_id, kind: r.kind, qty: r.qty, sales_amount: r.sales_amount, exec_forfeit: execForfeit, exec_deduction_mode: execPick.mode, exec_deduction_amount: execPick.amount, reason: r.reason, note: note }
       );
 
       window.closeDecideRefundModal();

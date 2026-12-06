@@ -63,7 +63,12 @@
     arr.forEach(r => {
       qty += Math.max(0, Number(r.qty) || 0);
       if (r.kind === 'full') hasFull = true;
-      if (r.exec_forfeit) execForfeited += Math.max(0, Number(r.exec_amount) || 0);
+      if (r.exec_deduction_mode === 'keep') { /* لا خصم */ }
+      else if (r.exec_deduction_mode === 'custom' || (r.exec_deduction_mode === 'waive' && r.exec_deduction_amount != null)) {
+        execForfeited += Math.max(0, Number(r.exec_deduction_amount) || 0);
+      } else if (r.exec_forfeit) {
+        execForfeited += Math.max(0, Number(r.exec_amount) || 0);
+      }
     });
     const origQ = Math.max(1, Number(lineQty) || 1);
     const isFull = hasFull || qty >= origQ;
