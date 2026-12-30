@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Tasahel ERP V1 — Unified Calm Theme (Patch 1: Design Tokens + App Shell)
+   Tasahel ERP V1 — Unified Calm Theme (Patch 1.1: Tokens + Clean App Shell)
    Palette: Tasahel Green (#036b29) + Warm Cream (#faf7f2) | Dark Charcoal (#121413)
    Standards: no-slop-design (R1 Utility + WCAG AA), no-slop-ui, hallmark Floor,
               emilkowalski/skills (mobile-native), affectui (--aui-* tokens).
@@ -34,7 +34,7 @@ html:not(.dark) body.reels {
   --ts-r-sm: 8px;
   --ts-r-md: 12px;
   --ts-r-lg: 16px;
-  --ts-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+  --ts-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04);
   --ts-shadow-md: 0 10px 28px rgba(28, 27, 24, 0.10);
   --ts-ease: cubic-bezier(0.2, 0, 0, 1);
 
@@ -125,13 +125,13 @@ html.dark body.reels {
   min-height: 100dvh;
 }
 
-/* 4. Hallmark Floor Gate — Visible Keyboard Focus & Reduced Motion */
+/* 4. Hallmark Floor Gate — Visible Keyboard Focus */
 :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--ts-brand) !important;
   outline-offset: 2px !important;
 }
 
-/* 5. App Shell — Header */
+/* 5. App Shell — Clean, Decluttered Header (Zero Box-on-Box Noise) */
 html:not(.dark) body .ts-header,
 html:not(.dark) body.reels .ts-header,
 html.dark body .ts-header,
@@ -144,60 +144,171 @@ html.dark body.reels .ts-header {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Menu button, icon buttons, user pill, logout button */
+.ts-hdr-inner {
+  min-height: 58px !important;
+  padding: 6px 16px !important;
+  gap: 12px !important;
+}
+
+.ts-hdr-start {
+  gap: 8px !important;
+}
+
+.ts-hdr-end {
+  gap: 4px !important;
+}
+
+/* Unified Borderless Ghost Buttons (Menu, Search, Bell, Theme) */
 html:not(.dark) body #menu-btn,
-html:not(.dark) body .ts-hdr-icon-btn,
-html:not(.dark) body .ts-user-pill,
+html:not(.dark) body #qk-btn,
+html:not(.dark) body #nt-bell,
+html:not(.dark) body #hdr-theme-btn,
 html.dark body #menu-btn,
-html.dark body .ts-hdr-icon-btn,
-html.dark body .ts-user-pill {
-  background: var(--ts-surface-2) !important;
-  border: 1px solid var(--ts-border) !important;
-  color: var(--ts-text) !important;
+html.dark body #qk-btn,
+html.dark body #nt-bell,
+html.dark body #hdr-theme-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
   border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-muted) !important;
   box-shadow: none !important;
-  transition: background-color 150ms var(--ts-ease), border-color 150ms var(--ts-ease), color 150ms var(--ts-ease);
+  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
 }
 
 html:not(.dark) body #menu-btn:hover,
-html:not(.dark) body .ts-hdr-icon-btn:hover,
-html:not(.dark) body .ts-user-pill:hover,
+html:not(.dark) body #qk-btn:hover,
+html:not(.dark) body #nt-bell:hover,
+html:not(.dark) body #hdr-theme-btn:hover,
 html.dark body #menu-btn:hover,
-html.dark body .ts-hdr-icon-btn:hover,
+html.dark body #qk-btn:hover,
+html.dark body #nt-bell:hover,
+html.dark body #hdr-theme-btn:hover {
+  background: var(--ts-surface-2) !important;
+  border-color: transparent !important;
+  color: var(--ts-brand) !important;
+  transform: none !important;
+}
+
+/* Notifications Badge — Crisp & Non-Colliding */
+#nt-count {
+  top: 2px !important;
+  right: 2px !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  font-size: 9px !important;
+  padding: 0 4px !important;
+  background: var(--ts-danger) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px var(--ts-surface) !important;
+}
+
+/* Header Clock — Clean Borderless Typography, Zero Orange, No Ticking Noise */
+html:not(.dark) body #hdr-clock-slot .gl-clock,
+html:not(.dark) body.reels #hdr-clock-slot .gl-clock,
+html.dark body #hdr-clock-slot .gl-clock,
+html.dark body.reels #hdr-clock-slot .gl-clock {
+  background: transparent !important;
+  border: 0 !important;
+  border-inline-end: 1px solid var(--ts-border) !important;
+  border-radius: 0 !important;
+  padding: 0 12px 0 6px !important;
+  margin-inline-end: 4px !important;
+  box-shadow: none !important;
+  color: var(--ts-text) !important;
+}
+
+#hdr-clock-slot .gl-clock .gc-hm {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--ts-text) !important;
+}
+
+#hdr-clock-slot .gl-clock .gc-sec {
+  display: none !important;
+}
+
+#hdr-clock-slot .gl-clock .gc-ap {
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-brand) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 1px 5px !important;
+  border-radius: 5px !important;
+}
+
+#hdr-clock-slot .gl-clock .gc-date {
+  font-size: 10px !important;
+  color: var(--ts-muted) !important;
+  opacity: 1 !important;
+}
+
+/* User Pill — Sleek & Compact (No Oversized Heavy Box) */
+html:not(.dark) body .ts-user-pill,
+html.dark body .ts-user-pill {
+  height: 34px !important;
+  padding: 2px 10px 2px 4px !important;
+  margin-inline-start: 4px !important;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  gap: 8px !important;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
+}
+
+html:not(.dark) body .ts-user-pill:hover,
 html.dark body .ts-user-pill:hover {
   background: var(--ts-brand-soft) !important;
-  border-color: var(--ts-brand) !important;
-  color: var(--ts-brand) !important;
+  border-color: var(--ts-border) !important;
   transform: none !important;
 }
 
 #user-display {
   color: var(--ts-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
 }
 
+/* Logout Button — Quiet Ghost Icon (Red Only on Hover) */
 html:not(.dark) body .ts-logout-btn,
 html.dark body .ts-logout-btn {
-  background: var(--ts-danger-soft) !important;
+  height: 34px !important;
+  padding: 0 9px !important;
+  background: transparent !important;
   border: 1px solid transparent !important;
-  color: var(--ts-danger) !important;
   border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-muted) !important;
   box-shadow: none !important;
+  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
 }
 
 html:not(.dark) body .ts-logout-btn:hover,
 html.dark body .ts-logout-btn:hover {
-  border-color: var(--ts-danger) !important;
+  background: var(--ts-danger-soft) !important;
+  border-color: transparent !important;
+  color: var(--ts-danger) !important;
   transform: none !important;
 }
 
-/* 6. Header Shortcuts Capsule & Active Pill */
+/* 6. Header Shortcuts Capsule — Tight Fit-Content Pill (No Stretched Empty Space) */
 html:not(.dark) body.reels #hdr-shortcuts,
 html.dark body.reels #hdr-shortcuts,
-#hdr-shortcuts {
+#hdr-shortcuts.ts-hdr-nav {
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  max-width: 100% !important;
   background: var(--ts-surface-2) !important;
   border: 1px solid var(--ts-border) !important;
   border-radius: 999px !important;
   padding: 3px !important;
+  gap: 2px !important;
   box-shadow: none !important;
 }
 
@@ -210,9 +321,13 @@ html.dark body.reels #hdr-shortcuts .r-pill {
 }
 
 html:not(.dark) body.reels #hdr-shortcuts .tab-btn,
-html.dark body.reels #hdr-shortcuts .tab-btn {
+html.dark body.reels #hdr-shortcuts .tab-btn,
+#hdr-shortcuts.ts-hdr-nav .tab-btn {
+  padding: 6px 13px !important;
+  font-size: 12.5px !important;
   color: var(--ts-muted) !important;
   font-weight: 600 !important;
+  border-radius: 999px !important;
 }
 
 html:not(.dark) body.reels #hdr-shortcuts .tab-btn:hover,
@@ -231,6 +346,11 @@ html.dark body.reels #hdr-shortcuts .tab-btn.bg-ink {
 #hdr-tx-badge,
 #menu-tx-badge {
   background: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+
+#hdr-shortcuts .tab-btn.bg-ink #hdr-tx-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
   color: var(--ts-brand-ink) !important;
 }
 
@@ -261,7 +381,6 @@ html.dark body.reels #nt-panel {
   transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
 }
 
-/* Tame rainbow icon clutter inside nav-menu */
 #nav-menu .tab-btn i {
   color: var(--ts-muted) !important;
 }

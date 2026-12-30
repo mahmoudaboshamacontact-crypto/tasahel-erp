@@ -12,10 +12,10 @@
 
   /* ---------------- الإعدادات ---------------- */
   var KEY = 'ts_clock_cfg_v2';
-  var DEF = { analog: 'glow', digital: 'bold', accent: '#ff7a3d', bg: '#1a130e', fmt: '12', seconds: true, weather: true, hijri: true };
+  var DEF = { analog: 'glow', digital: 'bold', accent: '#036b29', bg: '#1a130e', fmt: '12', seconds: true, weather: true, hijri: true };
   var ANALOGS = [['glow', 'متوهجة'], ['minimal', 'بسيطة'], ['roman', 'رومانية'], ['dots', 'نقاط'], ['bars', 'خطوط']];
   var DIGITALS = [['bold', 'عريضة'], ['mono', 'مونو'], ['boxes', 'مربعات'], ['outline', 'محفورة'], ['neon', 'نيون']];
-  var ACCENTS = ['#ff7a3d', '#f59e0b', '#ef4444', '#ec4899', '#a855f7', '#3b82f6', '#06b6d4', '#10b981'];
+  var ACCENTS = ['#036b29', '#f59e0b', '#ef4444', '#ec4899', '#a855f7', '#3b82f6', '#06b6d4', '#10b981'];
   var BGS = ['#1a130e', '#0f172a', '#1f2937', '#111111', '#2a1020', '#0b2a22', '#f8fafc'];
 
   function load() {
