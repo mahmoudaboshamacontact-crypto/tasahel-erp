@@ -480,3 +480,325 @@ html.dark body.reels #app .card:not(.hm-hero) {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   PATCH 2 — Executive Home (#tab-home) V2-Inspired Polish + Burgundy Accent
+   Tokens verified with no-slop-design/contrast.py (WCAG AA/AAA + APCA Lc)
+   ========================================================================== */
+
+:root,
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) body.reels {
+  --ts-burgundy: #5e1927;
+  --ts-burgundy-hover: #49121e;
+  --ts-burgundy-soft: #fdf2f4;
+  --ts-burgundy-border: rgba(94, 25, 39, 0.18);
+  --ts-card-shadow: 0 2px 10px rgba(28, 27, 24, 0.045), 0 1px 2px rgba(28, 27, 24, 0.03);
+}
+
+html.dark,
+html.dark body,
+html.dark body.reels {
+  --ts-burgundy: #e598a8;
+  --ts-burgundy-hover: #f0b3c0;
+  --ts-burgundy-soft: rgba(229, 152, 168, 0.12);
+  --ts-burgundy-border: rgba(229, 152, 168, 0.24);
+  --ts-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Balanced Executive Container Width */
+#app > main {
+  max-width: 1240px !important;
+  padding-top: 22px !important;
+  padding-bottom: 36px !important;
+}
+
+/* 11.1 Home Grid Layout — Free KPIs from the 500px Dark Clock Trap */
+#tab-home:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+/* 11.2 Light V2-Style Weather & Hijri Strip (Replaces Giant Black/Orange Clock) */
+#tab-home #ts-ck {
+  order: -1;
+  align-self: flex-end;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  box-shadow: var(--ts-shadow-sm) !important;
+  color: var(--ts-text) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  overflow: visible !important;
+}
+
+#tab-home #ts-ck .ts-ck-grid {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+/* Hide redundant analog & giant digital clock (clock is already in header) */
+#tab-home #ts-ck .ts-ck-an,
+#tab-home #ts-ck .ts-ck-time,
+#tab-home #ts-ck .ts-ck-gear,
+#tab-home #ts-ck .ts-ck-hij svg {
+  display: none !important;
+}
+
+#tab-home #ts-ck .ts-ck-mid,
+#tab-home #ts-ck .ts-ck-card {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+#tab-home #ts-ck .ts-ck-card .wi {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+#tab-home #ts-ck .ts-ck-temp {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: var(--ts-text) !important;
+}
+
+#tab-home #ts-ck .ts-ck-sub,
+#tab-home #ts-ck .ts-ck-loc {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--ts-muted) !important;
+}
+
+#tab-home #ts-ck .ts-ck-date {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  color: var(--ts-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+}
+
+#tab-home #ts-ck .ts-ck-date svg {
+  color: var(--ts-brand) !important;
+}
+
+#tab-home #ts-ck .ts-ck-hij {
+  margin-top: 0 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: var(--ts-brand-soft) !important;
+  border: 1px solid transparent !important;
+  gap: 6px !important;
+}
+
+#tab-home #ts-ck .ts-ck-hij .y,
+#tab-home #ts-ck .ts-ck-hij .dm {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--ts-brand) !important;
+}
+
+/* 11.3 Hero Greeting & Airy V2-Style KPI Cards */
+html:not(.dark) body #tab-home .hm-hero,
+html:not(.dark) body.reels #tab-home .hm-hero,
+html.dark body #tab-home .hm-hero,
+html.dark body.reels #tab-home .hm-hero {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+#tab-home .hm-hero h1 {
+  font-size: 1.55rem !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+  color: var(--ts-brand) !important;
+  letter-spacing: -0.01em;
+}
+
+#tab-home .hm-hero h1 .r-acc {
+  color: var(--ts-brand) !important;
+}
+
+#tab-home .hm-hero p {
+  color: var(--ts-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+/* Responsive Spacious KPI Grid (Full Width) */
+#tab-home .hm-hero .grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+
+@media (min-width: 768px) {
+  #tab-home .hm-hero .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  #tab-home .hm-hero .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+
+/* V2-Grade KPI Card with Signature Side Accent Bar */
+html:not(.dark) body #tab-home .hm-kpi-box,
+html:not(.dark) body.reels #tab-home .hm-kpi-box,
+html.dark body #tab-home .hm-kpi-box,
+html.dark body.reels #tab-home .hm-kpi-box {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  border-inline-start: 3px solid var(--ts-brand) !important;
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  text-align: start !important;
+  transition: border-color 150ms var(--ts-ease), box-shadow 150ms var(--ts-ease) !important;
+}
+
+#tab-home .hm-kpi-box:hover {
+  border-color: var(--ts-border-strong) !important;
+  border-inline-start-color: var(--ts-brand) !important;
+  transform: none !important;
+}
+
+#tab-home .hm-kpi-box > div:first-child {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ts-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+#tab-home .hm-kpi-box > div:nth-child(2),
+#tab-home .hm-kpi-box .font-mono {
+  font-size: 1.35rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ts-text) !important;
+}
+
+/* Overdue KPI — Tasahel Burgundy Accent */
+#tab-home .hm-kpi-box[onclick*="late"] {
+  border-inline-start-color: var(--ts-burgundy) !important;
+  background: var(--ts-surface) !important;
+}
+
+#tab-home .hm-kpi-box[onclick*="late"] .font-mono,
+#tab-home .hm-kpi-box[onclick*="late"] i {
+  color: var(--ts-burgundy) !important;
+}
+
+#tab-home .hm-kpi-box.hm-ready .font-mono,
+#tab-home .hm-kpi-box.hm-done .font-mono {
+  color: var(--ts-brand) !important;
+}
+
+/* 11.4 Daily Overdue Summary Strip — V2 Burgundy Alert Style */
+#tab-home #p24-home-late-summary {
+  background: var(--ts-burgundy-soft) !important;
+  border: 1px solid var(--ts-burgundy-border) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  box-shadow: none !important;
+}
+
+#tab-home #p24-home-late-summary button:first-of-type {
+  background: var(--ts-burgundy) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+
+#tab-home #p24-home-late-summary button:nth-of-type(2) {
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* 11.5 Performance 3-Card Stage (.fl-deck-grid) — Zero Purple, Pure Tasahel */
+#tab-home .fl-deck-grid {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+@media (min-width: 900px) {
+  #tab-home .fl-deck-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+html:not(.dark) body #tab-home .fl-card,
+html.dark body #tab-home .fl-card {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+
+/* Strip leftover Tailwind violet/purple badges inside Home */
+#tab-home [class*="bg-violet"],
+#tab-home [class*="bg-purple"] {
+  background: var(--ts-brand-soft) !important;
+  border-color: transparent !important;
+  color: var(--ts-brand) !important;
+}
+
+#tab-home [class*="text-violet"],
+#tab-home [class*="text-purple"] {
+  color: var(--ts-brand) !important;
+}
+
+/* 11.6 Team Status Grid (.hm-emp-card) — Calm & Airy */
+html:not(.dark) body #tab-home .hm-emp-card,
+html.dark body #tab-home .hm-emp-card {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+}
+
+/* 11.7 Calm Floating Action Buttons (Zero Orange, Zero Neon Purple) */
+.ai-fab,
+#ts-ai-btn {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border: 2px solid var(--ts-surface) !important;
+  box-shadow: var(--ts-shadow-md) !important;
+}
+
+.ai-fab:hover,
+#ts-ai-btn:hover {
+  background: var(--ts-brand-hover) !important;
+  transform: none !important;
+}

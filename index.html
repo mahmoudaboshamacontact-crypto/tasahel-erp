@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="css/part-e-clients-growth.css?v=1">
 <link rel="stylesheet" href="css/part-h-morale.css?v=1">
 <link rel="stylesheet" href="css/dash-calm.css?v=3">
-<link rel="stylesheet" href="css/v1-theme-clean.css?v=2">
+<link rel="stylesheet" href="css/v1-theme-clean.css?v=3">
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <meta name="theme-color" content="#0d0b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -190,16 +190,16 @@
 <button type="button" data-tab-target="new" onclick="switchTab('new')" class="tab-btn"><i class="fa-solid fa-circle-plus text-violet-500"></i><span>طلب جديد</span></button>
 <button type="button" data-tab-target="tx" onclick="switchTab('tx')" class="tab-btn"><i class="fa-solid fa-list-ul text-purple-500"></i><span>المعاملات</span><span id="menu-tx-badge" class="hidden rounded-full bg-violet-600 text-white text-[10px] font-bold px-1.5 min-w-[18px] text-center leading-[18px] mr-auto">0</span></button>
 <button type="button" data-tab-target="exec" onclick="switchTab('exec')" class="tab-btn"><i class="fa-solid fa-gear text-indigo-500"></i><span>المنفذين</span></button>
-<button id="tab-cash-btn" type="button" data-tab-target="cash" onclick="switchTab('cash')" class="tab-btn"><i class="fa-solid fa-wallet text-amber-500"></i><span>شيت الكاش</span></button>
+<button id="tab-cash-btn" type="button" data-tab-target="cash" onclick="switchTab('cash')" class="tab-btn"><i class="fa-solid fa-wallet text-amber-500"></i><span>سجل النقدية</span></button>
 <button id="tab-receipt-btn" type="button" data-tab-target="receipt" onclick="switchTab('receipt')" class="tab-btn"><i class="fa-solid fa-receipt text-fuchsia-500"></i><span>الإيصالات</span></button>
-<button type="button" data-tab-target="comm" onclick="switchTab('comm')" class="tab-btn"><i class="fa-solid fa-bullseye text-emerald-500"></i><span>الكوميشن والتارجت</span></button>
-<button id="tab-myday-btn" type="button" data-tab-target="myday" onclick="openMyDayTab('all')" class="tab-btn"><i class="fa-solid fa-sun text-sky-500"></i><span>شغلي النهاردة</span></button>
+<button type="button" data-tab-target="comm" onclick="switchTab('comm')" class="tab-btn"><i class="fa-solid fa-bullseye text-emerald-500"></i><span>العمولات والمستهدفات</span></button>
+<button id="tab-myday-btn" type="button" data-tab-target="myday" onclick="openMyDayTab('all')" class="tab-btn"><i class="fa-solid fa-sun text-sky-500"></i><span>مهام اليوم</span></button>
 <button id="hdr-late-btn" type="button" onclick="openMyDayTab('late')" class="tab-btn"><i class="fa-solid fa-triangle-exclamation text-rose-500"></i><span>المتأخرات</span><span id="menu-late-badge" class="hidden rounded-full bg-rose-600 text-white text-[10px] font-bold px-1.5 min-w-[18px] text-center leading-[18px] mr-auto">0</span></button>
 <button id="tab-chat-btn" type="button" data-tab-target="chat" onclick="switchTab('chat')" class="tab-btn"><i class="fa-solid fa-comments text-cyan-500"></i><span>الشات الداخلي</span><span id="chat-badge" class="hidden rounded-full bg-rose-600 text-white text-[10px] font-bold px-1.5 min-w-[18px] text-center leading-[18px] mr-auto">0</span></button>
 <hr class="my-1 border-slate-100 dark:border-slate-800">
-<div class="px-2.5 py-1 text-[10px] font-bold text-slate-400">باقي أقسام السيستم</div>
+<div class="px-2.5 py-1 text-[10px] font-bold text-slate-400">الأقسام الإدارية</div>
 <button id="tab-search-btn" onclick="switchTab('search')" class="tab-btn"><i class="fa-solid fa-magnifying-glass"></i><span>البحث الشامل</span></button>
-<button id="tab-dash-btn" onclick="switchTab('dash')" class="tab-btn"><i class="fa-solid fa-chart-pie"></i><span>الداش بورد</span></button>
+<button id="tab-dash-btn" onclick="switchTab('dash')" class="tab-btn"><i class="fa-solid fa-chart-pie"></i><span>لوحة المؤشرات</span></button>
 <button id="tab-team-btn" onclick="switchTab('team')" class="tab-btn"><i class="fa-solid fa-user-group"></i><span>فريق العمل</span></button>
 <button id="tab-tasks-btn" onclick="switchTab('tasks')" class="tab-btn"><i class="fa-solid fa-list-check"></i><span>المهام</span><span id="tk-badge" class="hidden rounded-full bg-teal-600 text-white text-[10px] font-bold px-1.5 min-w-[18px] text-center leading-[18px]">0</span></button>
 <button id="tab-notes-btn" onclick="switchTab('notes')" class="tab-btn"><i class="fa-solid fa-note-sticky"></i><span>ملاحظاتي</span></button>

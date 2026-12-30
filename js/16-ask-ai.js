@@ -42,7 +42,7 @@
     if (isPartnerOrCourier()) { const f = $('ai-fab'); if (f) f.remove(); return; }
     if ($('ai-fab')) { syncFabBadge(); return; }
     document.body.insertAdjacentHTML('beforeend',
-      '<button id="ai-fab" type="button" onclick="aiToggle()" class="ai-fab" style="background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;box-shadow:0 8px 24px -4px rgba(234,88,12,.65)" title="فتح الشات الداخلي" aria-label="الشات الداخلي">' +
+      '<button id="ai-fab" type="button" onclick="aiToggle()" class="ai-fab" style="background:#036b29;color:#fff;box-shadow:0 8px 24px -4px rgba(234,88,12,.65)" title="فتح الشات الداخلي" aria-label="الشات الداخلي">' +
         '<i id="ai-fab-icon" class="fa-solid fa-comments" style="font-size:1.35rem"></i>' +
         '<span id="ai-fab-badge" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;line-height:20px;padding:0 5px;border:2px solid #fff">0</span>' +
       '</button>');
