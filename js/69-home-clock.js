@@ -270,7 +270,11 @@
   function setA(id, name, v) { var e = document.getElementById(id); if (e) e.setAttribute(name, v); }
 
   function tick(force) {
-    var el = widgetEl(); if (!el) return;
+    var el = widgetEl();
+    var dock = document.getElementById('hm-clock-dock');
+    if (!el && dock) { mount(); el = widgetEl(); }
+    if (!el) return;
+    if (dock && el.parentNode !== dock) dock.appendChild(el);
     if (document.hidden && !force) return;
     var t = cairoNow();
     // العقارب

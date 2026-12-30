@@ -2781,6 +2781,110 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
   '</div>';
 }
 
+
+function renderHomeOpsRow(eh, wCount, totalStaff){
+  const lines=(typeof allRequestLines!=='undefined'&&Array.isArray(allRequestLines))?allRequestLines:[];
+  const stMap={
+    'Under Review':{label:'قيد المراجعة',cnt:0,sum:0,tone:'burgundy'},
+    'In Progress':{label:'قيد التنفيذ',cnt:0,sum:0,tone:'neutral'},
+    'Complete':{label:'جاهز للتسليم',cnt:0,sum:0,tone:'brand'},
+    'Delivered':{label:'تم التسليم',cnt:0,sum:0,tone:'muted'}
+  };
+  const todayIso=new Date().toLocaleDateString('en-CA');
+  const toDay=function(s){if(!s)return NaN;var d=new Date(String(s).slice(0,10)+'T00:00:00');return isNaN(d)?NaN:Math.floor(d.getTime()/86400000);};
+  const tDay=toDay(todayIso);
+  let activeWithSla=0, onTimeSla=0;
+  const urgent=[];
+  lines.forEach(function(l){
+    if(!l)return;
+    if(typeof window.getLineRefundSummary==='function'){
+      var rf=window.getLineRefundSummary(l.id);
+      if(rf&&rf.isFull)return;
+    }
+    var st=l.status||'In Progress';
+    var bucket=stMap[st]||stMap['In Progress'];
+    bucket.cnt++;
+    bucket.sum+=(Number(l.total)||0);
+    if(st!=='Delivered'&&st!=='Complete'){
+      var dur=Number(l.duration_days)||0;
+      if(dur>0){
+        var base=!isNaN(toDay(l.exec_start_date))?toDay(l.exec_start_date):toDay(l.received_at||l.created_at);
+        if(!isNaN(base)){
+          activeWithSla++;
+          var due=base+dur;
+          if(tDay<=due){onTimeSla++;}
+          else{urgent.push({l:l,lateDays:tDay-due});}
+        }
+      }
+    }
+  });
+  urgent.sort(function(a,b){return b.lateDays-a.lateDays;});
+  const topUrgent=urgent.slice(0,5);
+  const slaPct=activeWithSla>0?Math.round((onTimeSla/activeWithSla)*100):100;
+
+  const stageCards=['Under Review','In Progress','Complete','Delivered'].map(function(k){
+    var b=stMap[k];
+    return '<button type="button" onclick="switchTab(\'tx\')" class="hm-stage-pill hm-stage-'+b.tone+'">'+
+      '<div class="flex items-center justify-between gap-2 w-full">'+
+        '<span class="hm-stage-lbl">'+b.label+'</span>'+
+        '<span class="hm-stage-cnt font-mono">'+b.cnt+'</span>'+
+      '</div>'+
+      '<div class="hm-stage-sum font-mono">'+eh(formatCurrency(b.sum))+'</div>'+
+    '</button>';
+  }).join('');
+
+  const focusHtml=topUrgent.length
+    ? topUrgent.map(function(it){
+        var l=it.l;
+        var txEsc=String(l.transaction_id||'').replace(/'/g,"\\'");
+        return '<button type="button" onclick="if(typeof openTxModal===\'function\')openTxModal(\''+txEsc+'\')" class="hm-focus-row">'+
+          '<div class="min-w-0 text-start">'+
+            '<div class="font-bold text-xs text-ink dark:text-white truncate">'+eh(l.client_name||'عميل')+'</div>'+
+            '<div class="text-[11px] truncate mt-0.5" style="color:var(--ts-muted,#57534a)">'+eh(l.service||'خدمة حكومية')+'</div>'+
+          '</div>'+
+          '<span class="hm-focus-badge shrink-0">متأخر '+it.lateDays+' يوم</span>'+
+        '</button>';
+      }).join('')
+    : '<div class="py-8 text-center text-xs" style="color:var(--ts-muted,#57534a)">لا توجد معاملات متأخرة تتطلب تدخلاً عاجلاً حالياً</div>';
+
+  return '<div id="hm-ops-row" class="hm-ops-row">'+
+    '<div class="hm-ops-card flex flex-col justify-between gap-3.5">'+
+      '<div class="flex items-center justify-between gap-2">'+
+        '<div class="flex items-center gap-2.5">'+
+          '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs" style="background:var(--ts-brand-soft,#eef6f0);color:var(--ts-brand,#036b29)"><i class="fa-solid fa-layer-group"></i></span>'+
+          '<div>'+
+            '<h3 class="font-bold text-xs sm:text-sm text-ink dark:text-white">مراحل التنفيذ ومؤشر الالتزام بالمواعيد</h3>'+
+            '<p class="text-[11px]" style="color:var(--ts-muted,#57534a)">توزيع البنود النشطة والمكتملة وإجمالي القيمة لكل مرحلة</p>'+
+          '</div>'+
+        '</div>'+
+        (urgent.length?'<span class="hm-badge-burgundy shrink-0">'+urgent.length+' متأخر</span>':'<span class="hm-badge-brand shrink-0">منتظم</span>')+
+      '</div>'+
+      '<div class="hm-stage-grid">'+stageCards+'</div>'+
+      '<div class="hm-sla-foot">'+
+        '<div class="flex items-center gap-2.5 flex-1 min-w-0">'+
+          '<span class="text-xs font-extrabold font-mono" style="color:var(--ts-brand,#036b29)">'+slaPct+'%</span>'+
+          '<div class="hm-sla-track"><div class="hm-sla-fill" style="width:'+slaPct+'%"></div></div>'+
+          '<span class="text-[11px] font-semibold whitespace-nowrap" style="color:var(--ts-muted,#57534a)">الالتزام بالمواعيد</span>'+
+        '</div>'+
+        '<div class="flex items-center gap-2 shrink-0">'+
+          '<button type="button" onclick="openHomeTeamModal()" class="hm-ops-link"><i class="fa-solid fa-users text-[10px]"></i><span>'+wCount+'/'+totalStaff+' متصل</span></button>'+
+          '<button type="button" onclick="switchTab(\'tx\')" class="hm-ops-link hm-ops-link-pri"><span>المعاملات</span><i class="fa-solid fa-arrow-left text-[10px]"></i></button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="hm-ops-card flex flex-col justify-between gap-2.5">'+
+      '<div class="flex items-center justify-between gap-2">'+
+        '<div>'+
+          '<h3 class="font-bold text-xs sm:text-sm text-ink dark:text-white">أولويات المتابعة اليوم</h3>'+
+          '<p class="text-[11px]" style="color:var(--ts-muted,#57534a)">أكثر الطلبات احتياجاً للمتابعة الفورية</p>'+
+        '</div>'+
+        '<button type="button" onclick="openMyDayTab(\'late\')" class="hm-ops-link hm-ops-link-pri"><span>مهام اليوم</span><i class="fa-solid fa-arrow-left text-[10px]"></i></button>'+
+      '</div>'+
+      '<div class="hm-focus-list">'+focusHtml+'</div>'+
+    '</div>'+
+  '</div>';
+}
+
 function renderHomeTab(){
   const box=$('tab-home');if(!box)return;
   const eh=escapeHtml;
@@ -2869,6 +2973,9 @@ function renderHomeTab(){
 
     /* 3. بطاقات الأداء الثلاث */
     renderFloatingCardsStage(eh,todayOrders,lateCnt)+
+
+    /* 4. صف العمليات التنفيذية (مراحل التنفيذ + أولويات المتابعة اليوم) */
+    renderHomeOpsRow(eh,wCount,staffList.length)+
 
     /* 4. الأقسام (مخفية افتراضياً بواسطة 30-home-cleanup.js) */
     '<div class="space-y-2.5">'+

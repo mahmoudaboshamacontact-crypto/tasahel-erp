@@ -32,7 +32,7 @@
     if (o.nodeType === 3 || o.nodeType === 8) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
     if (o.nodeType !== 1) return;
     var tag = o.tagName;
-    if (tag === 'CANVAS') return;                      /* Chart.js بيدير الـ canvas بنفسه */
+    if (tag === 'CANVAS' || o.id === 'hm-clock-dock' || o.id === 'ts-ck') return; /* حماية عنصر الطقس والتاريخ والـ canvas من الرمشة */
     if (o.isEqualNode(n)) return;
     var focused = document.activeElement === o;
     if (!focused || (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT')) syncAttrs(o, n);
@@ -50,11 +50,19 @@
   function renderOnce(self, args) {
     var box = document.getElementById('tab-home');
     if (!box) return orig.apply(self, args);
-    /* ساعة الرئيسية (69-home-clock.js) بتتشال قبل الرسم وبترجع بعده لنفس مكانها كما هي */
+    /* الحفاظ على عنصر الطقس والتاريخ (#ts-ck) ثابتاً داخل #hm-clock-dock دون وميض أو اختفاء */
     var keep = document.getElementById('ts-ck');
-    if (keep && keep.parentNode === box) box.removeChild(keep); else keep = null;
+    if (keep && keep.parentNode) keep.parentNode.removeChild(keep); else keep = null;
     try { return renderCore(self, args, box); }
-    finally { if (keep) { try { box.insertBefore(keep, box.firstChild); } catch (e) {} } }
+    finally {
+      if (keep) {
+        try {
+          var dock = document.getElementById('hm-clock-dock');
+          if (dock) { if (keep.parentNode !== dock) dock.appendChild(keep); }
+          else if (keep.parentNode !== box) box.insertBefore(keep, box.firstChild);
+        } catch (e) {}
+      }
+    }
   }
   function renderCore(self, args, box) {
     var oldNodes, oldHtml;
