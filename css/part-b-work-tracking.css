@@ -50,19 +50,19 @@ html:not(.dark) .p51-card {
 }
 
 .p51-btn:hover {
-  border-color: var(--r-acc, #ff9d6c);
+  border-color: var(--r-acc, #6ec492);
 }
 
 .p51-btn-pri {
-  background: linear-gradient(135deg, var(--r-acc, #ff9d6c), var(--r-acc2, #ff7a3d));
+  background: linear-gradient(135deg, var(--r-acc, #6ec492), var(--r-acc2, #036b29));
   color: #1b130c;
   border-color: transparent;
 }
 
 .p51-btn-active {
-  background: var(--r-acc, #ff9d6c);
+  background: var(--r-acc, #6ec492);
   color: #1b130c;
-  border-color: var(--r-acc, #ff9d6c);
+  border-color: var(--r-acc, #6ec492);
 }
 
 /* شارة التنبيه للمعاملات الواقفة */
@@ -74,8 +74,8 @@ html:not(.dark) .p51-card {
   gap: 10px;
   padding: 11px 14px;
   border-radius: 14px;
-  background: rgba(255, 157, 108, 0.11);
-  border: 1px solid rgba(255, 157, 108, 0.38);
+  background: rgba(3, 107, 41, 0.11);
+  border: 1px solid rgba(3, 107, 41, 0.38);
   font-size: 12px;
 }
 
@@ -100,9 +100,9 @@ html:not(.dark) .p51-card {
   border-radius: 999px;
   font-size: 10.5px;
   font-weight: 700;
-  background: rgba(255, 157, 108, 0.18);
-  color: var(--r-acc, #ff9d6c);
-  border: 1px solid rgba(255, 157, 108, 0.42);
+  background: rgba(3, 107, 41, 0.18);
+  color: var(--r-acc, #6ec492);
+  border: 1px solid rgba(3, 107, 41, 0.42);
 }
 
 .p51-pin-btn {
@@ -120,9 +120,9 @@ html:not(.dark) .p51-card {
 }
 
 .p51-pin-btn.is-pinned {
-  background: rgba(255, 157, 108, 0.18);
-  color: var(--r-acc, #ff9d6c);
-  border-color: rgba(255, 157, 108, 0.48);
+  background: rgba(3, 107, 41, 0.18);
+  color: var(--r-acc, #6ec492);
+  border-color: rgba(3, 107, 41, 0.48);
 }
 
 /* لوحة الكانبان */
@@ -156,8 +156,8 @@ html:not(.dark) .p51-card {
 }
 
 .p51-kb-col.is-drop-target {
-  border-color: var(--r-acc, #ff9d6c);
-  box-shadow: 0 0 0 2px rgba(255, 157, 108, 0.35);
+  border-color: var(--r-acc, #6ec492);
+  box-shadow: 0 0 0 2px rgba(3, 107, 41, 0.35);
 }
 
 .p51-kb-head {
@@ -182,7 +182,7 @@ html:not(.dark) .p51-card {
   font-size: 11px;
   font-weight: 700;
   background: var(--r-card-2, rgba(255, 255, 255, 0.08));
-  color: var(--r-acc, #ff9d6c);
+  color: var(--r-acc, #6ec492);
 }
 
 .p51-kb-body {
@@ -211,8 +211,8 @@ html:not(.dark) .p51-kb-card {
 }
 
 .p51-kb-card.is-pinned {
-  border-color: rgba(255, 157, 108, 0.55);
-  box-shadow: inset 0 2px 0 0 var(--r-acc, #ff9d6c);
+  border-color: rgba(3, 107, 41, 0.55);
+  box-shadow: inset 0 2px 0 0 var(--r-acc, #6ec492);
 }
 
 .p51-kb-card.is-dragging {
@@ -242,7 +242,7 @@ html:not(.dark) .p51-kb-card {
   border-radius: 14px;
   background: var(--r-bg, #181411);
   color: var(--r-text, #f4eee8);
-  border: 2px solid var(--r-acc, #ff9d6c);
+  border: 2px solid var(--r-acc, #6ec492);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   font-size: 12px;
   direction: rtl;
@@ -262,7 +262,7 @@ html:not(.dark) .p51-kb-card {
   border-radius: 16px;
   background: #181411;
   color: #f4eee8;
-  border: 1px solid var(--r-acc, #ff9d6c);
+  border: 1px solid var(--r-acc, #6ec492);
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
 }
 
@@ -301,7 +301,7 @@ html:not(.dark) .p51-kb-card {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--r-acc, #ff9d6c);
+  background: var(--r-acc, #6ec492);
   border: 2px solid var(--r-bg, #0e0d0c);
 }
 

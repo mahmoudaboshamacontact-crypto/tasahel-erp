@@ -74,7 +74,7 @@ html:not(.dark) .p54-kpi {
 }
 
 .p54-subnav button.is-on {
-  background: var(--r-acc, #ff9d6c);
+  background: var(--r-acc, #6ec492);
   color: #1b130c;
 }
 
@@ -94,11 +94,11 @@ html:not(.dark) .p54-kpi {
 }
 
 .p54-btn:hover {
-  border-color: var(--r-acc, #ff9d6c);
+  border-color: var(--r-acc, #6ec492);
 }
 
 .p54-btn-pri {
-  background: linear-gradient(135deg, var(--r-acc, #ff9d6c), var(--r-acc2, #ff7a3d));
+  background: linear-gradient(135deg, var(--r-acc, #6ec492), var(--r-acc2, #036b29));
   color: #1b130c;
   border-color: transparent;
 }
@@ -134,9 +134,9 @@ html:not(.dark) .p54-kpi {
 }
 
 .p54-pill-vip {
-  background: rgba(255, 157, 108, 0.22);
-  color: var(--r-acc, #ff9d6c);
-  border: 1px solid rgba(255, 157, 108, 0.5);
+  background: rgba(3, 107, 41, 0.22);
+  color: var(--r-acc, #6ec492);
+  border: 1px solid rgba(3, 107, 41, 0.5);
 }
 
 .p54-pill-ok {

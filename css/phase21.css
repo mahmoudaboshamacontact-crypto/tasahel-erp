@@ -27,7 +27,7 @@ html:not(.dark) #tab-teamperf .tp49-box {
 #tab-teamperf .tp49-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  background: var(--r-acc, #ff9d6c);
+  background: var(--r-acc, #6ec492);
 }
 
 #tab-teamperf .tp49-bar-ok {
@@ -61,7 +61,7 @@ html:not(.dark) #tab-teamperf .tp49-box {
 }
 
 #tab-teamperf .tp49-hour-bar.is-peak {
-  background: var(--r-acc, #ff9d6c);
+  background: var(--r-acc, #6ec492);
 }
 
 #tab-teamperf .tp49-hour-bar.has-val {
