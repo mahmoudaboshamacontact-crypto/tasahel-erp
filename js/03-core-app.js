@@ -2878,42 +2878,59 @@ function renderHomeTab(){
       '</div>'+
     '</div>'+
 
-    /* 4. حالة الفريق الآن (بدون نصوص إنشائية) */
-    '<div class="card p-4 space-y-3">'+
-      '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">'+
+    /* 4. حالة الفريق — شريط ملخص مضغوط يفتح مودال كامل (بدون سكرول في الرئيسية) */
+    '<div class="card hm-compact-trigger flex flex-wrap items-center justify-between gap-3 px-4 py-3 cursor-pointer" onclick="openHomeTeamModal()">'+
+      '<div class="flex flex-wrap items-center gap-3">'+
         '<div class="flex items-center gap-2">'+
-          '<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white text-xs"><i class="fa-solid fa-signal"></i></span>'+
+          '<span class="flex h-7 w-7 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
           '<h3 class="font-bold text-xs sm:text-sm text-ink dark:text-white">حالة الفريق</h3>'+
         '</div>'+
         '<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">'+
-          '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>نشط الآن: '+wCount+'</span>'+
+          '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>نشط الآن: '+wCount+'</span>'+
           '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 text-amber-700 dark:text-amber-300"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>غير نشط: '+iCount+'</span>'+
           '<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-slate-600 dark:text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>غير متصل: '+oCount+'</span>'+
         '</div>'+
       '</div>'+
-      (empCards.length
-        ?'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">'+empCards.map(function(item){
-            const p=item.p,st=item.st,isMe=currentUser&&String(p.id)===String(currentUser.id);
-            return '<div class="hm-emp-card">'+
-              '<div class="flex items-center gap-2.5 min-w-0">'+
-                '<span class="relative shrink-0">'+avatarHtml(p,36)+'<span class="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-900 '+st.dotCls+'"></span></span>'+
-                '<div class="min-w-0">'+
-                  '<div class="font-bold text-xs text-ink dark:text-white truncate">'+eh(p.full_name||'موظف')+(isMe?' <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">(أنت)</span>':'')+'</div>'+
-                  '<div class="text-[10.5px] text-slate-500 truncate mt-0.5">'+eh(st.sub)+'</div>'+
-                '</div>'+
-              '</div>'+
-              '<div class="text-left shrink-0 flex flex-col items-end gap-0.5">'+
-                '<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap '+st.badgeCls+'"><span class="h-1.5 w-1.5 rounded-full '+st.dotCls+'"></span><span>'+eh(st.label)+'</span></span>'+
-                '<span class="text-[10.5px] font-semibold text-slate-500">اليوم: <b class="text-ink dark:text-white">'+st.todayTx+' معاملة</b></span>'+
-              '</div>'+
-            '</div>';
-          }).join('')+'</div>'
-        :'<div class="text-center py-5 text-xs text-slate-400">جارٍ تحميل بيانات الفريق...</div>')+
+      '<button type="button" onclick="event.stopPropagation();openHomeTeamModal()" class="hm-modal-open-btn"><i class="fa-solid fa-users text-[11px]"></i><span>عرض الفريق ('+empCards.length+')</span></button>'+
+    '</div>'+
+    '<div id="hm-team-modal" class="ts-home-modal hidden" onclick="if(event.target===this)closeHomeTeamModal()">'+
+      '<div class="ts-home-modal-box">'+
+        '<div class="ts-home-modal-hdr">'+
+          '<div class="flex items-center gap-2.5">'+
+            '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
+            '<div><h3 class="font-bold text-sm text-ink dark:text-white">حالة الفريق المباشرة</h3><p class="text-[11px] text-slate-500">نشط الآن: '+wCount+' · غير نشط: '+iCount+' · غير متصل: '+oCount+'</p></div>'+
+          '</div>'+
+          '<button type="button" onclick="closeHomeTeamModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>'+
+        '</div>'+
+        '<div class="ts-home-modal-body">'+
+          (empCards.length
+            ?'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">'+empCards.map(function(item){
+                const p=item.p,st=item.st,isMe=currentUser&&String(p.id)===String(currentUser.id);
+                return '<div class="hm-emp-card">'+
+                  '<div class="flex items-center gap-2.5 min-w-0">'+
+                    '<span class="relative shrink-0">'+avatarHtml(p,36)+'<span class="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-900 '+st.dotCls+'"></span></span>'+
+                    '<div class="min-w-0">'+
+                      '<div class="font-bold text-xs text-ink dark:text-white truncate">'+eh(p.full_name||'موظف')+(isMe?' <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">(أنت)</span>':'')+'</div>'+
+                      '<div class="text-[10.5px] text-slate-500 truncate mt-0.5">'+eh(st.sub)+'</div>'+
+                    '</div>'+
+                  '</div>'+
+                  '<div class="text-left shrink-0 flex flex-col items-end gap-0.5">'+
+                    '<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap '+st.badgeCls+'"><span class="h-1.5 w-1.5 rounded-full '+st.dotCls+'"></span>'+eh(st.label)+'</span>'+
+                    '<span class="text-[10.5px] font-semibold text-slate-500">اليوم: <b class="text-ink dark:text-white">'+st.todayTx+' معاملة</b></span>'+
+                  '</div>'+
+                '</div>';
+              }).join('')+'</div>'
+            :'<div class="text-center py-5 text-xs text-slate-400">جارٍ تحميل بيانات الفريق...</div>')+
+        '</div>'+
+      '</div>'+
     '</div>';
 
   box.innerHTML=h;
 }
 window.renderHomeTab=renderHomeTab;
+window.openHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.remove('hidden');}};
+window.closeHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.add('hidden');}};
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var m=$('hm-team-modal');if(m)m.classList.add('hidden');var r=$('rf-inbox-modal');if(r)r.classList.add('hidden');}});
 
 /* إيقاف شريط العنوان المكرر أسفل الهيدر */
 window.__phase15=true;
