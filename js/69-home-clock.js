@@ -95,18 +95,7 @@
       'color:var(--ck-acc);background:color-mix(in srgb,var(--ck-text) 8%,transparent);border:1px solid var(--ck-line);display:flex;align-items:center;justify-content:center}',
       '.ts-ck-gear:hover{background:var(--ck-acc);color:#fff}',
       /* تخطيط الرئيسية: الترحيب يمين والساعة شمال في صف واحد */
-      '@media(min-width:1100px){',
-      '#tab-home:not(.hidden){display:grid !important;grid-template-columns:minmax(0,1fr) 500px;column-gap:18px;row-gap:14px;align-items:start}',
-      '#tab-home>*{grid-column:1/-1;margin:0 !important}',
-      '#tab-home>.hm-hero{grid-column:1;grid-row:1;align-self:stretch}',
-      '#tab-home>#ts-ck{grid-column:2;grid-row:1;align-self:stretch}',
-      '#tab-home>.hm-hero .hm-kpi-box{padding:8px 10px !important;min-width:0}',
-      '#tab-home>.hm-hero .hm-kpi-box .font-mono{font-size:14px !important;white-space:nowrap}',
-      '#tab-home>.hm-hero .hm-kpi-box>div:first-child{font-size:10.5px !important;white-space:nowrap}',
-      '#tab-home>.hm-hero .grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px !important}',
-      '}',
-      '#tab-home>#ts-ck{margin-bottom:16px}',
-      '@media(min-width:1100px){#tab-home>#ts-ck{margin-bottom:0 !important}}',
+      /* Layout controlled cleanly by css/v1-theme-clean.css */
       /* لوحة الإعدادات */
       '#ts-ck-panel{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}',
       '#ts-ck-panel .bx{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:#17120e;color:#f4efe9;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;direction:rtl;box-shadow:0 24px 60px rgba(0,0,0,.6)}',

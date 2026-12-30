@@ -2706,7 +2706,7 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
         '<span class="rounded-full bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold font-mono text-emerald-800 dark:text-emerald-300 shrink-0">'+M.topEmp.pct+'%</span>'+
       '</div>'+
       '<div class="space-y-1.5 pt-2">'+
-        '<div class="h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-800 to-emerald-600 transition-all duration-300" style="width:'+Math.min(100,M.topEmp.pct)+'%"></div></div>'+
+        '<div class="h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full ts-bar-brand transition-all duration-300" style="width:'+Math.min(100,M.topEmp.pct)+'%"></div></div>'+
         '<div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-300">'+
           '<span>إيراد الشهر: <b class="font-mono text-slate-800 dark:text-white">'+eh(formatCurrency(M.topEmp.sales))+'</b></span>'+
           '<span>'+M.topEmp.txCount+' معاملة · '+M.topEmp.units+' خدمة</span>'+
@@ -2726,7 +2726,7 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
         '<span class="rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/30 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-800 dark:text-amber-200 shrink-0">أولوية دعم</span>'+
       '</div>'+
       '<div class="space-y-1.5 pt-2">'+
-        '<div class="h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-rose-900 to-rose-700 transition-all duration-300" style="width:'+Math.max(8,Math.min(100,M.supportEmp.pct))+'%"></div></div>'+
+        '<div class="h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full ts-bar-burgundy transition-all duration-300" style="width:'+Math.max(8,Math.min(100,M.supportEmp.pct))+'%"></div></div>'+
         '<div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-300">'+
           '<span>المحقق: <b class="font-mono text-slate-800 dark:text-white">'+eh(formatCurrency(M.supportEmp.sales))+'</b></span>'+
           '<span>مفتوح قيد المتابعة: <b class="font-mono text-slate-800 dark:text-white">'+M.supportEmp.openCnt+' بند</b></span>'+
@@ -2888,7 +2888,7 @@ function renderHomeTab(){
         '<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">'+
           '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>نشط الآن: '+wCount+'</span>'+
           '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 text-amber-700 dark:text-amber-300"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>غير نشط: '+iCount+'</span>'+
-          '<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-slate-600 dark:text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>قافل: '+oCount+'</span>'+
+          '<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-slate-600 dark:text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>غير متصل: '+oCount+'</span>'+
         '</div>'+
       '</div>'+
       (empCards.length
