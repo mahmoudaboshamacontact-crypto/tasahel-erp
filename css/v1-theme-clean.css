@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Tasahel ERP V1 — Unified Calm Theme (Patch 1: Design Tokens + App Shell)
+   Palette: Tasahel Green (#036b29) + Warm Cream (#faf7f2) | Dark Charcoal (#121413)
+   Standards: no-slop-design (R1 Utility + WCAG AA), no-slop-ui, hallmark Floor,
+              emilkowalski/skills (mobile-native), affectui (--aui-* tokens).
+   Rollback: remove this single <link> from index.html.
+   ========================================================================== */
+
+/* 1. Design Tokens — Light Mode (Creamy + Tasahel Green) */
+:root,
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) body.reels {
+  --ts-bg: #faf7f2;
+  --ts-surface: #ffffff;
+  --ts-surface-2: #f3eee4;
+  --ts-border: #e5dfd3;
+  --ts-border-strong: #d5cdc0;
+  --ts-text: #1c1b18;
+  --ts-muted: #57534a;
+
+  --ts-brand: #036b29;
+  --ts-brand-hover: #025520;
+  --ts-brand-soft: #eef6f0;
+  --ts-brand-ink: #ffffff;
+
+  --ts-ok: #036b29;
+  --ts-ok-soft: #eef6f0;
+  --ts-warn: #92400e;
+  --ts-warn-soft: #fef3c7;
+  --ts-danger: #b91c1c;
+  --ts-danger-soft: #fef2f2;
+
+  --ts-r-sm: 8px;
+  --ts-r-md: 12px;
+  --ts-r-lg: 16px;
+  --ts-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+  --ts-shadow-md: 0 10px 28px rgba(28, 27, 24, 0.10);
+  --ts-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Bridge legacy Reels vars to Tasahel Green + Cream */
+  --r-bg: var(--ts-bg);
+  --r-card: var(--ts-surface);
+  --r-card-2: var(--ts-surface-2);
+  --r-line: var(--ts-border);
+  --r-text: var(--ts-text);
+  --r-mute: var(--ts-muted);
+  --r-acc: var(--ts-brand);
+  --r-acc2: var(--ts-brand-hover);
+  --r-ok: var(--ts-ok);
+  --r-bad: var(--ts-danger);
+  --r-ease: var(--ts-ease);
+
+  /* AffectUI free token bridge */
+  --aui-bg: var(--ts-surface);
+  --aui-bg-subtle: var(--ts-surface-2);
+  --aui-fg: var(--ts-text);
+  --aui-fg-muted: var(--ts-muted);
+  --aui-border: var(--ts-border);
+  --aui-accent: var(--ts-brand);
+  --aui-accent-fg: var(--ts-brand-ink);
+  --aui-radius: var(--ts-r-md);
+}
+
+/* 2. Design Tokens — Dark Mode (Calm Charcoal + Soft Tasahel Green) */
+html.dark,
+html.dark body,
+html.dark body.reels {
+  --ts-bg: #121413;
+  --ts-surface: #1a1d1b;
+  --ts-surface-2: #222623;
+  --ts-border: #2c312e;
+  --ts-border-strong: #3b423e;
+  --ts-text: #f2f0eb;
+  --ts-muted: #a3a098;
+
+  --ts-brand: #6ec492;
+  --ts-brand-hover: #5ab682;
+  --ts-brand-soft: rgba(110, 196, 146, 0.14);
+  --ts-brand-ink: #0b1f12;
+
+  --ts-ok: #6ec492;
+  --ts-ok-soft: rgba(110, 196, 146, 0.14);
+  --ts-warn: #f59e0b;
+  --ts-warn-soft: rgba(245, 158, 11, 0.14);
+  --ts-danger: #f87171;
+  --ts-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --ts-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ts-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.48);
+
+  --r-bg: var(--ts-bg);
+  --r-card: var(--ts-surface);
+  --r-card-2: var(--ts-surface-2);
+  --r-line: var(--ts-border);
+  --r-text: var(--ts-text);
+  --r-mute: var(--ts-muted);
+  --r-acc: var(--ts-brand);
+  --r-acc2: var(--ts-brand-hover);
+  --r-ok: var(--ts-ok);
+  --r-bad: var(--ts-danger);
+  --r-ease: var(--ts-ease);
+
+  --aui-bg: var(--ts-surface);
+  --aui-bg-subtle: var(--ts-surface-2);
+  --aui-fg: var(--ts-text);
+  --aui-fg-muted: var(--ts-muted);
+  --aui-border: var(--ts-border);
+  --aui-accent: var(--ts-brand);
+  --aui-accent-fg: var(--ts-brand-ink);
+}
+
+/* 3. Base Canvas — Flat Calm Surface (Removes radial blobs & glass noise) */
+html:not(.dark) body,
+html:not(.dark) body.reels,
+html.dark body,
+html.dark body.reels {
+  background: var(--ts-bg) !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+  color: var(--ts-text) !important;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+/* 4. Hallmark Floor Gate — Visible Keyboard Focus & Reduced Motion */
+:is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ts-brand) !important;
+  outline-offset: 2px !important;
+}
+
+/* 5. App Shell — Header */
+html:not(.dark) body .ts-header,
+html:not(.dark) body.reels .ts-header,
+html.dark body .ts-header,
+html.dark body.reels .ts-header {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--ts-border) !important;
+  box-shadow: var(--ts-shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Menu button, icon buttons, user pill, logout button */
+html:not(.dark) body #menu-btn,
+html:not(.dark) body .ts-hdr-icon-btn,
+html:not(.dark) body .ts-user-pill,
+html.dark body #menu-btn,
+html.dark body .ts-hdr-icon-btn,
+html.dark body .ts-user-pill {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  color: var(--ts-text) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+  transition: background-color 150ms var(--ts-ease), border-color 150ms var(--ts-ease), color 150ms var(--ts-ease);
+}
+
+html:not(.dark) body #menu-btn:hover,
+html:not(.dark) body .ts-hdr-icon-btn:hover,
+html:not(.dark) body .ts-user-pill:hover,
+html.dark body #menu-btn:hover,
+html.dark body .ts-hdr-icon-btn:hover,
+html.dark body .ts-user-pill:hover {
+  background: var(--ts-brand-soft) !important;
+  border-color: var(--ts-brand) !important;
+  color: var(--ts-brand) !important;
+  transform: none !important;
+}
+
+#user-display {
+  color: var(--ts-text) !important;
+}
+
+html:not(.dark) body .ts-logout-btn,
+html.dark body .ts-logout-btn {
+  background: var(--ts-danger-soft) !important;
+  border: 1px solid transparent !important;
+  color: var(--ts-danger) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) body .ts-logout-btn:hover,
+html.dark body .ts-logout-btn:hover {
+  border-color: var(--ts-danger) !important;
+  transform: none !important;
+}
+
+/* 6. Header Shortcuts Capsule & Active Pill */
+html:not(.dark) body.reels #hdr-shortcuts,
+html.dark body.reels #hdr-shortcuts,
+#hdr-shortcuts {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: 999px !important;
+  padding: 3px !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) body.reels #hdr-shortcuts .r-pill,
+html.dark body.reels #hdr-shortcuts .r-pill {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transition: inset-inline-start 220ms var(--ts-ease), width 220ms var(--ts-ease) !important;
+}
+
+html:not(.dark) body.reels #hdr-shortcuts .tab-btn,
+html.dark body.reels #hdr-shortcuts .tab-btn {
+  color: var(--ts-muted) !important;
+  font-weight: 600 !important;
+}
+
+html:not(.dark) body.reels #hdr-shortcuts .tab-btn:hover,
+html.dark body.reels #hdr-shortcuts .tab-btn:hover {
+  color: var(--ts-text) !important;
+  transform: none !important;
+}
+
+html:not(.dark) body.reels #hdr-shortcuts .tab-btn.bg-ink,
+html.dark body.reels #hdr-shortcuts .tab-btn.bg-ink {
+  color: var(--ts-brand-ink) !important;
+  background: transparent !important;
+}
+
+/* Normalize header badges to calm semantic tones */
+#hdr-tx-badge,
+#menu-tx-badge {
+  background: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+
+/* 7. Navigation Dropdown Menu & Notifications Panel (Solid, Readable, Calm) */
+html:not(.dark) body #nav-menu,
+html:not(.dark) body.reels #nav-menu,
+html.dark body #nav-menu,
+html.dark body.reels #nav-menu,
+html:not(.dark) body #nt-panel,
+html:not(.dark) body.reels #nt-panel,
+html.dark body #nt-panel,
+html.dark body.reels #nt-panel {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  box-shadow: var(--ts-shadow-md) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ts-text) !important;
+}
+
+#nav-menu .tab-btn {
+  border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-text) !important;
+  font-weight: 500 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+
+/* Tame rainbow icon clutter inside nav-menu */
+#nav-menu .tab-btn i {
+  color: var(--ts-muted) !important;
+}
+
+#nav-menu .tab-btn:hover {
+  background: var(--ts-surface-2) !important;
+  color: var(--ts-brand) !important;
+  transform: none !important;
+}
+
+#nav-menu .tab-btn:hover i,
+#nav-menu .tab-btn.bg-ink i {
+  color: var(--ts-brand) !important;
+}
+
+#nav-menu .tab-btn.bg-ink {
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-brand) !important;
+  font-weight: 700 !important;
+}
+
+#nav-menu .tab-btn[onclick*="handleLogout"],
+#nav-menu .tab-btn[onclick*="handleLogout"] i {
+  color: var(--ts-danger) !important;
+}
+
+#nav-menu hr {
+  border-color: var(--ts-border) !important;
+}
+
+/* 8. Mobile Bottom Navigation (Calm Cream/Dark Surface + Tasahel Green) */
+@media (max-width: 767px) {
+  html:not(.dark) body #gl-bn.gl-bn-on,
+  html.dark body #gl-bn.gl-bn-on {
+    background: var(--ts-surface) !important;
+    border: 1px solid var(--ts-border) !important;
+    border-radius: var(--ts-r-lg) !important;
+    box-shadow: var(--ts-shadow-md) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #gl-bn button {
+    color: var(--ts-muted) !important;
+    border-radius: var(--ts-r-md) !important;
+  }
+
+  #gl-bn button.is-active {
+    background: var(--ts-brand-soft) !important;
+    background-image: none !important;
+    color: var(--ts-brand) !important;
+  }
+
+  #gl-bn button.is-active i {
+    color: var(--ts-brand) !important;
+  }
+
+  #gl-bn .gl-bn-new i {
+    background: var(--ts-brand) !important;
+    background-image: none !important;
+    color: var(--ts-brand-ink) !important;
+    box-shadow: none !important;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls (mobile-native) */
+  #app input.field,
+  #app select.field,
+  #app textarea.field {
+    font-size: 16px;
+  }
+}
+
+/* 9. Global Calm Surface Baseline (Cards without glassmorphism or hover bounce) */
+html:not(.dark) body #app .card:not(.hm-hero),
+html:not(.dark) body.reels #app .card:not(.hm-hero),
+html.dark body #app .card:not(.hm-hero),
+html.dark body.reels #app .card:not(.hm-hero) {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-md) !important;
+  box-shadow: var(--ts-shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ts-text);
+}
+
+#app .card:hover {
+  transform: none !important;
+}
+
+/* 10. Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
