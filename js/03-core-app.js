@@ -2720,10 +2720,10 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
           '<span class="shrink-0">'+(M.supportEmp.p?avatarHtml(M.supportEmp.p,44):'<span class="fl-av">•</span>')+'</span>'+
           '<div class="min-w-0">'+
             '<div class="font-bold text-sm text-slate-900 dark:text-white truncate">'+eh(M.supportEmp.name)+'</div>'+
-            '<div class="text-[11px] text-amber-600 dark:text-amber-300 font-semibold mt-0.5">'+(M.supportEmp.lateCnt>0?('لديه '+M.supportEmp.lateCnt+' بنود متأخرة تحتاج مساندة'):('نسبة الإنجاز الحالية '+M.supportEmp.pct+'% من المستهدف'))+'</div>'+
+            '<div class="text-[11px] font-semibold mt-0.5" style="color:var(--ts-burgundy,#5e1927)">'+(M.supportEmp.lateCnt>0?('لديه '+M.supportEmp.lateCnt+' بنود متأخرة تحتاج مساندة'):('نسبة الإنجاز الحالية '+M.supportEmp.pct+'% من المستهدف'))+'</div>'+
           '</div>'+
         '</div>'+
-        '<span class="rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/30 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-800 dark:text-amber-200 shrink-0">أولوية دعم</span>'+
+        '<span class="hm-badge-burgundy shrink-0">أولوية دعم</span>'+
       '</div>'+
       '<div class="space-y-1.5 pt-2">'+
         '<div class="h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full ts-bar-burgundy transition-all duration-300" style="width:'+Math.max(8,Math.min(100,M.supportEmp.pct))+'%"></div></div>'+
@@ -2762,7 +2762,7 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
       /* البطاقة 2: الموظف الأعلى تحقيقاً للمستهدف */
       '<div onclick="switchTab(\'comm\')" class="fl-card cursor-pointer flex flex-col justify-between gap-2.5">'+
         '<div class="flex items-center justify-between">'+
-          '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-trophy text-amber-500"></i><span>الأعلى تحقيقاً للمستهدف</span></span>'+
+          '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-trophy"></i><span>الأعلى تحقيقاً للمستهدف</span></span>'+
           '<span class="text-[11px] text-slate-400">بيانات الأداء الفعلية</span>'+
         '</div>'+
         topHtml+
@@ -2771,7 +2771,7 @@ function renderFloatingCardsStage(eh,todayOrders,lateCnt){
       /* البطاقة 3: الموظف الأكثر احتياجاً للدعم والمساندة (بصياغة مهنية) */
       '<div onclick="openMyDayTab(\'all\')" class="fl-card cursor-pointer flex flex-col justify-between gap-2.5">'+
         '<div class="flex items-center justify-between">'+
-          '<span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300"><i class="fa-solid fa-hands-helping"></i><span>الأكثر احتياجاً للدعم والمتابعة</span></span>'+
+          '<span class="inline-flex items-center gap-1.5 text-xs font-bold" style="color:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-hands-helping"></i><span>الأكثر احتياجاً للدعم والمتابعة</span></span>'+
           '<span class="text-[11px] text-slate-400">توزيع العبء والمساندة</span>'+
         '</div>'+
         supHtml+
@@ -2822,11 +2822,12 @@ function renderHomeTab(){
   let h=
     /* 1. الهيدر العلوي المتناسق للشاشة الرئيسية (بدون ألوان بيضاء أو نصوص ضخمة) */
     '<div class="hm-hero">'+
-      '<div class="flex flex-wrap items-center justify-between gap-3">'+
-        '<div>'+
-          '<h1 class="text-base sm:text-lg font-bold text-white">مرحباً بعودتك، '+eh(meName)+'</h1>'+
+      '<div class="hm-hero-top flex flex-wrap items-center justify-between gap-3">'+
+        '<div class="min-w-0">'+
+          '<h1 class="text-base sm:text-lg font-bold text-white truncate">مرحباً بعودتك، '+eh(meName)+'</h1>'+
           '<p class="text-[11px] text-slate-300 mt-0.5">'+eh(todayStr)+'</p>'+
         '</div>'+
+        '<div id="hm-clock-dock" class="hm-clock-dock"></div>'+
       '</div>'+
       '<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3.5">'+
         '<button type="button" onclick="switchTab(\'tx\')" class="hm-kpi-box">'+
@@ -2848,89 +2849,108 @@ function renderHomeTab(){
       '</div>'+
     '</div>'+
 
-    /* 2. الكروت التفاعلية */
+    /* 2. شريط التنبيهات ومشغّلات النوافذ في صف أفقي واحد */
+    '<div id="hm-alerts-row" class="hm-alerts-row">'+
+      '<div id="hm-team-trigger" class="card hm-compact-trigger flex items-center justify-between gap-2.5 px-3.5 py-2.5 cursor-pointer" onclick="openHomeTeamModal()">'+
+        '<div class="flex items-center gap-2.5 min-w-0">'+
+          '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
+          '<div class="min-w-0">'+
+            '<div class="font-bold text-xs text-ink dark:text-white truncate">حالة الفريق</div>'+
+            '<div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold mt-0.5" style="color:var(--ts-muted,#57534a)">'+
+              '<span style="color:var(--ts-brand,#036b29)">نشط: '+wCount+'</span>'+
+              '<span>· غير نشط: '+iCount+'</span>'+
+              '<span>· غير متصل: '+oCount+'</span>'+
+            '</div>'+
+          '</div>'+
+        '</div>'+
+        '<button type="button" onclick="event.stopPropagation();openHomeTeamModal()" class="hm-modal-open-btn shrink-0"><i class="fa-solid fa-users text-[11px]"></i><span>عرض ('+empCards.length+')</span></button>'+
+      '</div>'+
+    '</div>'+
+
+    /* 3. بطاقات الأداء الثلاث */
     renderFloatingCardsStage(eh,todayOrders,lateCnt)+
 
-    /* 3. الأقسام */
+    /* 4. الأقسام (مخفية افتراضياً بواسطة 30-home-cleanup.js) */
     '<div class="space-y-2.5">'+
       '<div class="flex items-center justify-between px-1">'+
         '<h2 class="font-bold text-xs sm:text-sm text-ink dark:text-white">الأقسام</h2>'+
       '</div>'+
       '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">'+
-        navCard('طلب جديد','تسجيل معاملة جديدة للعميل','fa-plus','linear-gradient(135deg,#7c3aed,#a855f7)',"switchTab('new')",bPill('جديد +','bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300'))+
-        navCard('المعاملات','متابعة كل المعاملات وتحديث الحالات','fa-list-ul','linear-gradient(135deg,#6366f1,#4338ca)',"switchTab('tx')",bPill(groupedOrders.length+' معاملة','bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'))+
-        navCard('مهام اليوم','معاملاتك اليوم والبنود المفتوحة','fa-sun','linear-gradient(135deg,#0284c7,#1d4ed8)',"openMyDayTab('all')",bPill('اليوم','bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300'))+
-        navCard('المتأخرات','الطلبات المتجاوزة لموعد التسليم','fa-triangle-exclamation','linear-gradient(135deg,#e11d48,#be123c)',"openMyDayTab('late')",lateCnt>0?bPill(lateCnt+' متأخر','bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300'):bPill('0 متأخر','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
-        navCard('العمولات والمستهدفات','حساب الكوميشن وتارجت الموظفين','fa-bullseye','linear-gradient(135deg,#059669,#047857)',"switchTab('comm')",bPill('الشهر الحالي','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
-        navCard('المنفذين','متابعة بنود وتكلفة التنفيذ','fa-user-gear','linear-gradient(135deg,#4f46e5,#3730a3)',"switchTab('exec')",bPill(allRequestLines.length+' بند','bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'))+
-        navCard('الكاش','تحصيلات الكاش اليومية والتقارير','fa-wallet','linear-gradient(135deg,#d97706,#b45309)',"switchTab('cash')",bPill(cashTodayCnt+' اليوم','bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300'))+
-        navCard('المناديب','مشاوير الاستلام والتسليم ورسوم التوصيل','fa-motorcycle','linear-gradient(135deg,#0f766e,#134e4a)',"switchTab('couriers')",bPill('المشاوير','bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300'))+
-        navCard('الإيصالات','إصدار وطباعة الإيصالات الرسمية','fa-receipt','linear-gradient(135deg,#9333ea,#6b21a8)',"switchTab('receipt')",'')+
-        navCard('البحث الشامل','بحث بالعميل أو التليفون أو المعاملة','fa-magnifying-glass','linear-gradient(135deg,#2563eb,#1e40af)',"switchTab('search')",'')+
+        navCard('طلب جديد','تسجيل معاملة جديدة للعميل','fa-plus','linear-gradient(135deg,#036b29,#025520)',"switchTab('new')",bPill('جديد +','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('المعاملات','متابعة جميع المعاملات وتحديث الحالات','fa-list-ul','linear-gradient(135deg,#036b29,#025520)',"switchTab('tx')",bPill(groupedOrders.length+' معاملة','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('مهام اليوم','معاملات اليوم والبنود المفتوحة','fa-sun','linear-gradient(135deg,#0284c7,#1d4ed8)',"openMyDayTab('all')",bPill('اليوم','bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300'))+
+        navCard('المتأخرات','الطلبات المتجاوزة لموعد التسليم','fa-triangle-exclamation','linear-gradient(135deg,#5e1927,#49121e)',"openMyDayTab('late')",lateCnt>0?bPill(lateCnt+' متأخر','bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300'):bPill('0 متأخر','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('العمولات والمستهدفات','حساب العمولات ومستهدفات الموظفين','fa-bullseye','linear-gradient(135deg,#036b29,#025520)',"switchTab('comm')",bPill('الشهر الحالي','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('المنفذون','متابعة بنود وتكلفة التنفيذ','fa-user-gear','linear-gradient(135deg,#475569,#1e293b)',"switchTab('exec')",bPill(allRequestLines.length+' بند','bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'))+
+        navCard('الخزينة النقدية','التحصيلات النقدية اليومية والتقارير','fa-wallet','linear-gradient(135deg,#036b29,#025520)',"switchTab('cash')",bPill(cashTodayCnt+' اليوم','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('المناديب','جولات الاستلام والتسليم ورسوم التوصيل','fa-motorcycle','linear-gradient(135deg,#0f766e,#134e4a)',"switchTab('couriers')",bPill('الجولات','bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300'))+
+        navCard('الإيصالات','إصدار وطباعة الإيصالات الرسمية','fa-receipt','linear-gradient(135deg,#475569,#1e293b)',"switchTab('receipt')",'')+
+        navCard('البحث الشامل','بحث بالعميل أو الهاتف أو رقم المعاملة','fa-magnifying-glass','linear-gradient(135deg,#2563eb,#1e40af)',"switchTab('search')",'')+
         navCard('المحادثة','مراسلة الزملاء وقناة القسم','fa-comments','linear-gradient(135deg,#0891b2,#155e75)',"switchTab('chat')",unreadChat>0?bPill(unreadChat+' جديد','bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300'):bPill('متصل','bg-cyan-50 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300'))+
-        navCard('لوحة المؤشرات','إحصائيات وتقارير الأداء','fa-chart-pie','linear-gradient(135deg,#3b0764,#1e1b4b)',"switchTab('dash')",'')+
+        navCard('لوحة المؤشرات','إحصائيات وتقارير الأداء','fa-chart-pie','linear-gradient(135deg,#036b29,#025520)',"switchTab('dash')",'')+
         navCard('المهام','متابعة المهام المسندة','fa-list-check','linear-gradient(135deg,#0d9488,#0f766e)',"switchTab('tasks')",'')+
-        navCard('فريق العمل','بيانات التواصل وحالة الزملاء','fa-user-group','linear-gradient(135deg,#6366f1,#4338ca)',"switchTab('team')",bPill(wCount+' نشط','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
-        navCard('الموارد البشرية','الحضور والانصراف والشيفتات','fa-fingerprint','linear-gradient(135deg,#db2777,#9d174d)',"switchTab('hr')",'')+
-        navCard('ملاحظاتي','الملاحظات الشخصية المحمية','fa-note-sticky','linear-gradient(135deg,#eab308,#ca8a04)',"switchTab('notes')",'')+
-        (mgr?navCard('أداء الموظفين','سرعة الإنجاز والنشاط اليومي','fa-gauge-high','linear-gradient(135deg,#dc2626,#991b1b)',"switchTab('perf')",bPill('للمدير','bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300')):'')+
+        navCard('فريق العمل','بيانات التواصل وحالة الزملاء','fa-user-group','linear-gradient(135deg,#036b29,#025520)',"switchTab('team')",bPill(wCount+' نشط','bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'))+
+        navCard('الموارد البشرية','الحضور والانصراف والورديات','fa-fingerprint','linear-gradient(135deg,#5e1927,#49121e)',"switchTab('hr')",'')+
+        navCard('ملاحظاتي','الملاحظات الشخصية المحمية','fa-note-sticky','linear-gradient(135deg,#475569,#1e293b)',"switchTab('notes')",'')+
+        (mgr?navCard('أداء الموظفين','سرعة الإنجاز والنشاط اليومي','fa-gauge-high','linear-gradient(135deg,#5e1927,#49121e)',"switchTab('perf')",bPill('للمدير','bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300')):'')+
         (mgr&&$('tab-partners-btn')?navCard('المنفذون الخارجيون','إدارة وتسويات الشركاء','fa-handshake','linear-gradient(135deg,#475569,#1e293b)',"switchTab('partners')",bPill('للمدير','bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300')):'')+
-      '</div>'+
-    '</div>'+
-
-    /* 4. حالة الفريق — شريط ملخص مضغوط يفتح مودال كامل (بدون سكرول في الرئيسية) */
-    '<div class="card hm-compact-trigger flex flex-wrap items-center justify-between gap-3 px-4 py-3 cursor-pointer" onclick="openHomeTeamModal()">'+
-      '<div class="flex flex-wrap items-center gap-3">'+
-        '<div class="flex items-center gap-2">'+
-          '<span class="flex h-7 w-7 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
-          '<h3 class="font-bold text-xs sm:text-sm text-ink dark:text-white">حالة الفريق</h3>'+
-        '</div>'+
-        '<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">'+
-          '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>نشط الآن: '+wCount+'</span>'+
-          '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 text-amber-700 dark:text-amber-300"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>غير نشط: '+iCount+'</span>'+
-          '<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-slate-600 dark:text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>غير متصل: '+oCount+'</span>'+
-        '</div>'+
-      '</div>'+
-      '<button type="button" onclick="event.stopPropagation();openHomeTeamModal()" class="hm-modal-open-btn"><i class="fa-solid fa-users text-[11px]"></i><span>عرض الفريق ('+empCards.length+')</span></button>'+
-    '</div>'+
-    '<div id="hm-team-modal" class="ts-home-modal hidden" onclick="if(event.target===this)closeHomeTeamModal()">'+
-      '<div class="ts-home-modal-box">'+
-        '<div class="ts-home-modal-hdr">'+
-          '<div class="flex items-center gap-2.5">'+
-            '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
-            '<div><h3 class="font-bold text-sm text-ink dark:text-white">حالة الفريق المباشرة</h3><p class="text-[11px] text-slate-500">نشط الآن: '+wCount+' · غير نشط: '+iCount+' · غير متصل: '+oCount+'</p></div>'+
-          '</div>'+
-          '<button type="button" onclick="closeHomeTeamModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>'+
-        '</div>'+
-        '<div class="ts-home-modal-body">'+
-          (empCards.length
-            ?'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">'+empCards.map(function(item){
-                const p=item.p,st=item.st,isMe=currentUser&&String(p.id)===String(currentUser.id);
-                return '<div class="hm-emp-card">'+
-                  '<div class="flex items-center gap-2.5 min-w-0">'+
-                    '<span class="relative shrink-0">'+avatarHtml(p,36)+'<span class="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-900 '+st.dotCls+'"></span></span>'+
-                    '<div class="min-w-0">'+
-                      '<div class="font-bold text-xs text-ink dark:text-white truncate">'+eh(p.full_name||'موظف')+(isMe?' <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">(أنت)</span>':'')+'</div>'+
-                      '<div class="text-[10.5px] text-slate-500 truncate mt-0.5">'+eh(st.sub)+'</div>'+
-                    '</div>'+
-                  '</div>'+
-                  '<div class="text-left shrink-0 flex flex-col items-end gap-0.5">'+
-                    '<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap '+st.badgeCls+'"><span class="h-1.5 w-1.5 rounded-full '+st.dotCls+'"></span>'+eh(st.label)+'</span>'+
-                    '<span class="text-[10.5px] font-semibold text-slate-500">اليوم: <b class="text-ink dark:text-white">'+st.todayTx+' معاملة</b></span>'+
-                  '</div>'+
-                '</div>';
-              }).join('')+'</div>'
-            :'<div class="text-center py-5 text-xs text-slate-400">جارٍ تحميل بيانات الفريق...</div>')+
-        '</div>'+
       '</div>'+
     '</div>';
 
   box.innerHTML=h;
+
+  /* تركيب نافذة حالة الفريق مباشرة على document.body لتغطية كامل الشاشة دون اقتصاص */
+  var wasOpen=false;
+  var oldModal=$('hm-team-modal');
+  if(oldModal){wasOpen=!oldModal.classList.contains('hidden');oldModal.remove();}
+  var modalEl=document.createElement('div');
+  modalEl.id='hm-team-modal';
+  modalEl.className='ts-home-modal'+(wasOpen?'':' hidden');
+  modalEl.setAttribute('role','dialog');
+  modalEl.setAttribute('aria-modal','true');
+  modalEl.setAttribute('aria-label','حالة الفريق المباشرة');
+  modalEl.onclick=function(ev){if(ev.target===modalEl)closeHomeTeamModal();};
+  modalEl.innerHTML=
+    '<div class="ts-home-modal-box">'+
+      '<div class="ts-home-modal-hdr">'+
+        '<div class="flex items-center gap-2.5">'+
+          '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-brand,#036b29)"><i class="fa-solid fa-signal"></i></span>'+
+          '<div><h3 class="font-bold text-sm text-ink dark:text-white">حالة الفريق المباشرة</h3><p class="text-[11px]" style="color:var(--ts-muted,#57534a)">نشط الآن: '+wCount+' · غير نشط: '+iCount+' · غير متصل: '+oCount+'</p></div>'+
+        '</div>'+
+        '<button type="button" onclick="closeHomeTeamModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>'+
+      '</div>'+
+      '<div class="ts-home-modal-body">'+
+        (empCards.length
+          ?'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">'+empCards.map(function(item){
+              const p=item.p,st=item.st,isMe=currentUser&&String(p.id)===String(currentUser.id);
+              return '<div class="hm-emp-card">'+
+                '<div class="flex items-center gap-2.5 min-w-0">'+
+                  '<span class="relative shrink-0">'+avatarHtml(p,36)+'<span class="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-900 '+st.dotCls+'"></span></span>'+
+                  '<div class="min-w-0">'+
+                    '<div class="font-bold text-xs text-ink dark:text-white truncate">'+eh(p.full_name||'موظف')+(isMe?' <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">(أنت)</span>':'')+'</div>'+
+                    '<div class="text-[10.5px] truncate mt-0.5" style="color:var(--ts-muted,#57534a)">'+eh(st.sub)+'</div>'+
+                  '</div>'+
+                '</div>'+
+                '<div class="text-left shrink-0 flex flex-col items-end gap-0.5">'+
+                  '<span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap '+st.badgeCls+'"><span class="h-1.5 w-1.5 rounded-full '+st.dotCls+'"></span>'+eh(st.label)+'</span>'+
+                  '<span class="text-[10.5px] font-semibold" style="color:var(--ts-muted,#57534a)">اليوم: <b class="text-ink dark:text-white">'+st.todayTx+' معاملة</b></span>'+
+                '</div>'+
+              '</div>';
+            }).join('')+'</div>'
+          :'<div class="text-center py-5 text-xs text-slate-400">جارٍ تحميل بيانات الفريق...</div>')+
+      '</div>'+
+    '</div>';
+  document.body.appendChild(modalEl);
 }
 window.renderHomeTab=renderHomeTab;
-window.openHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.remove('hidden');}};
-window.closeHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.add('hidden');}};
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var m=$('hm-team-modal');if(m)m.classList.add('hidden');var r=$('rf-inbox-modal');if(r)r.classList.add('hidden');}});
+window.syncHomeModalScroll=function(){
+  var m=$('hm-team-modal'),r=$('rf-inbox-modal');
+  var anyOpen=(m&&!m.classList.contains('hidden'))||(r&&!r.classList.contains('hidden'));
+  document.body.style.overflow=anyOpen?'hidden':'';
+};
+window.openHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.remove('hidden');window.syncHomeModalScroll();}};
+window.closeHomeTeamModal=function(){var m=$('hm-team-modal');if(m){m.classList.add('hidden');window.syncHomeModalScroll();}};
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){window.closeHomeTeamModal();if(typeof window.closeRefundInboxModal==='function')window.closeRefundInboxModal();}});
 
 /* إيقاف شريط العنوان المكرر أسفل الهيدر */
 window.__phase15=true;

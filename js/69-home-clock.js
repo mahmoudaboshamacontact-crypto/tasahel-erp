@@ -366,24 +366,41 @@
   }
   window.setTsClockFormat = function (f) { change({ fmt: f === '24' ? '24' : '12' }); };
 
-  /* ---------------- التركيب في الرئيسية ---------------- */
+  /* ---------------- التركيب في الرئيسية (بجوار الترحيب في نفس الصف) ---------------- */
   function mount() {
-    var box = document.getElementById('tab-home'); if (!box) return;
+    var dock = document.getElementById('hm-clock-dock');
+    var box = dock || document.getElementById('tab-home');
+    if (!box) return;
     var el = widgetEl();
     if (!el) { el = document.createElement('div'); el.id = 'ts-ck'; built = ''; }
-    if (el.parentNode !== box || box.firstChild !== el) box.insertBefore(el, box.firstChild);
+    if (dock) {
+      if (el.parentNode !== dock) dock.appendChild(el);
+    } else if (el.parentNode !== box || box.firstChild !== el) {
+      box.insertBefore(el, box.firstChild);
+    }
     build(el); tick(true);
   }
 
-  /* renderHomeTab بيمسح #tab-home: نفصل نفس عنصر الساعة قبل الرسم ونرجّعه بعده (مفيش إعادة بناء = مفيش رمشة) */
+  /* الحفاظ على نفس عنصر الطقس والتاريخ بين إعادات رسم الرئيسية دون وميض */
   var origHome = window.renderHomeTab;
   if (typeof origHome === 'function') {
     window.renderHomeTab = function () {
-      var box = document.getElementById('tab-home'), el = widgetEl();
-      if (el && box && el.parentNode === box) box.removeChild(el);
+      var el = widgetEl();
+      if (el && el.parentNode) el.parentNode.removeChild(el);
       var r;
       try { r = origHome.apply(this, arguments); }
-      finally { try { var b2 = document.getElementById('tab-home'); if (el && b2) { if (!b2.contains(el)) b2.insertBefore(el, b2.firstChild); } else mount(); } catch (e) {} }
+      finally {
+        try {
+          var dock = document.getElementById('hm-clock-dock');
+          var b2 = dock || document.getElementById('tab-home');
+          if (el && b2) {
+            if (dock) dock.appendChild(el);
+            else if (!b2.contains(el)) b2.insertBefore(el, b2.firstChild);
+          } else {
+            mount();
+          }
+        } catch (e) {}
+      }
       return r;
     };
   }

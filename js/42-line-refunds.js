@@ -52,9 +52,9 @@
         border: 1px solid rgba(255, 107, 107, 0.38);
       }
       .rf-badge-partial {
-        background: rgba(255, 157, 108, 0.15);
+        background: var(--ts-burgundy-soft, #fdf2f4);
         color: var(--r-acc, #036b29);
-        border: 1px solid rgba(255, 157, 108, 0.38);
+        border: 1px solid var(--ts-burgundy-border, rgba(94, 25, 39, 0.18));
       }
       .rf-badge-pending {
         background: var(--r-card, rgba(127, 127, 127, 0.12));
@@ -64,14 +64,14 @@
       .rf-btn-trigger {
         display: inline-flex; align-items: center; gap: 5px;
         border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 700;
-        background: rgba(255, 157, 108, 0.12);
+        background: var(--ts-burgundy-soft, #fdf2f4);
         color: var(--r-acc, #036b29);
         border: 1px solid var(--r-line, rgba(255, 255, 255, 0.12));
         cursor: pointer; transition: opacity .15s ease, border-color .15s ease;
       }
       .rf-btn-trigger:hover {
         border-color: var(--r-acc, #036b29);
-        background: rgba(255, 157, 108, 0.2);
+        background: rgba(94, 25, 39, 0.16);
       }
       .rf-card-box {
         background: var(--r-card, rgba(255, 255, 255, 0.045));
@@ -452,7 +452,7 @@
             '</div>'
           );
         });
-        const summaryBox = '<div class="rounded-lg p-2 mt-1 space-y-1" style="background:var(--r-card,rgba(255,157,108,.07));border:1px solid var(--r-line,rgba(255,157,108,.25))">' + linesInfo.join('') + '</div>';
+        const summaryBox = '<div class="rounded-lg p-2 mt-1 space-y-1" style="background:var(--r-card,var(--ts-surface-2, #f6f7f6));border:1px solid var(--r-line,var(--ts-border, #e5e7eb))">' + linesInfo.join('') + '</div>';
         const lastClose = html.lastIndexOf('</div>');
         if (lastClose !== -1) {
           html = html.slice(0, lastClose) + summaryBox + html.slice(lastClose);
@@ -810,42 +810,68 @@
 
   window.openRefundInboxModal = function () {
     const m = $('rf-inbox-modal');
-    if (m) m.classList.remove('hidden');
+    if (m) {
+      m.classList.remove('hidden');
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      else document.body.style.overflow = 'hidden';
+    }
   };
   window.closeRefundInboxModal = function () {
     const m = $('rf-inbox-modal');
-    if (m) m.classList.add('hidden');
+    if (m) {
+      m.classList.add('hidden');
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      else document.body.style.overflow = '';
+    }
   };
 
   function buildHomeRefundTriggerHtml(fullHtml) {
     if (!fullHtml) return '';
-    return '<div class="card hm-compact-trigger flex flex-wrap items-center justify-between gap-3 px-4 py-3 cursor-pointer" onclick="openRefundInboxModal()">' +
-      '<div class="flex items-center gap-2.5">' +
-        '<span class="flex h-7 w-7 items-center justify-center rounded-lg text-white text-xs font-bold" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
-        '<div>' +
-          '<div class="font-bold text-xs sm:text-sm text-ink dark:text-white">صندوق طلبات الاسترداد المعلّقة للمدير (' + state.pending.length + ')</div>' +
-          '<div class="text-[11px]" style="color:var(--ts-muted,#57534a)">راجع السبب وحدد موقف حق المنفذ قبل الاعتماد</div>' +
+    return '<div class="card hm-compact-trigger flex items-center justify-between gap-2.5 px-3.5 py-2.5 cursor-pointer" onclick="openRefundInboxModal()">' +
+      '<div class="flex items-center gap-2.5 min-w-0">' +
+        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white text-xs font-bold" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
+        '<div class="min-w-0">' +
+          '<div class="font-bold text-xs text-ink dark:text-white truncate">طلبات الاسترداد المعلّقة (' + state.pending.length + ')</div>' +
+          '<div class="text-[11px] truncate mt-0.5" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وحق المنفذ قبل الاعتماد</div>' +
         '</div>' +
       '</div>' +
-      '<button type="button" onclick="event.stopPropagation();openRefundInboxModal()" class="hm-modal-open-btn hm-modal-open-burgundy"><i class="fa-solid fa-inbox text-[11px]"></i><span>فتح الصندوق (' + state.pending.length + ')</span></button>' +
-    '</div>' +
-    '<div id="rf-inbox-modal" class="ts-home-modal hidden" onclick="if(event.target===this)closeRefundInboxModal()">' +
+      '<button type="button" onclick="event.stopPropagation();openRefundInboxModal()" class="hm-modal-open-btn hm-modal-open-burgundy shrink-0"><i class="fa-solid fa-inbox text-[11px]"></i><span>مراجعة (' + state.pending.length + ')</span></button>' +
+    '</div>';
+  }
+
+  function mountRefundInboxModal(fullHtml) {
+    const oldModal = $('rf-inbox-modal');
+    const wasOpen = oldModal && !oldModal.classList.contains('hidden');
+    if (oldModal) oldModal.remove();
+    if (!fullHtml) {
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      return;
+    }
+    const modal = document.createElement('div');
+    modal.id = 'rf-inbox-modal';
+    modal.className = 'ts-home-modal' + (wasOpen ? '' : ' hidden');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'صندوق طلبات الاسترداد المعلّقة');
+    modal.onclick = function (ev) { if (ev.target === modal) window.closeRefundInboxModal(); };
+    modal.innerHTML =
       '<div class="ts-home-modal-box">' +
         '<div class="ts-home-modal-hdr">' +
           '<div class="flex items-center gap-2.5">' +
             '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
-            '<div><h3 class="font-bold text-sm text-ink dark:text-white">صندوق طلبات الاسترداد المعلّقة (' + state.pending.length + ')</h3><p class="text-[11px] text-slate-500">راجع السبب وحدد موقف حق المنفذ قبل الاعتماد</p></div>' +
+            '<div><h3 class="font-bold text-sm text-ink dark:text-white">صندوق طلبات الاسترداد المعلّقة (' + state.pending.length + ')</h3><p class="text-[11px]" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وتحديد موقف حق المنفذ قبل الاعتماد</p></div>' +
           '</div>' +
           '<button type="button" onclick="closeRefundInboxModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>' +
         '</div>' +
         '<div class="ts-home-modal-body">' + fullHtml + '</div>' +
-      '</div>' +
-    '</div>';
+      '</div>';
+    document.body.appendChild(modal);
   }
 
   function renderPendingRefundBoxes() {
     injectStyle();
     const html = buildPendingBoxHtml();
+    mountRefundInboxModal(html);
     ['tab-home', 'tab-tx', 'tab-comm'].forEach(tabId => {
       const tab = $(tabId);
       if (!tab) return;
@@ -854,12 +880,32 @@
         if (slot) slot.remove();
         return;
       }
-      if (!slot) {
-        slot = document.createElement('div');
-        slot.id = tabId + '-rf-pending-slot';
-        tab.insertBefore(slot, tab.firstChild);
+      if (tabId === 'tab-home') {
+        const alertsRow = $('hm-alerts-row');
+        const teamTrigger = $('hm-team-trigger');
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = 'tab-home-rf-pending-slot';
+        }
+        if (alertsRow) {
+          if (slot.parentNode !== alertsRow) {
+            if (teamTrigger && teamTrigger.parentNode === alertsRow) alertsRow.insertBefore(slot, teamTrigger);
+            else alertsRow.appendChild(slot);
+          }
+        } else {
+          const hero = tab.querySelector('.hm-hero');
+          if (hero && hero.parentNode === tab) hero.insertAdjacentElement('afterend', slot);
+          else if (slot.parentNode !== tab) tab.appendChild(slot);
+        }
+        slot.innerHTML = buildHomeRefundTriggerHtml(html);
+      } else {
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = tabId + '-rf-pending-slot';
+          tab.insertBefore(slot, tab.firstChild);
+        }
+        slot.innerHTML = html;
       }
-      slot.innerHTML = (tabId === 'tab-home') ? buildHomeRefundTriggerHtml(html) : html;
     });
   }
 

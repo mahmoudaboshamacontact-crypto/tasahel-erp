@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Tasahel ERP V1 — Unified Calm Theme (Patch 1.1: Tokens + Clean App Shell)
-   Palette: Tasahel Green (#036b29) + Warm Cream (#faf7f2) | Dark Charcoal (#121413)
-   Standards: no-slop-design (R1 Utility + WCAG AA), no-slop-ui, hallmark Floor,
+   Tasahel ERP V1 — Unified Calm Theme (Tokens + App Shell + Hallmark Floor)
+   Palette: Pure White (#ffffff) + Tasahel Green (#036b29) + Burgundy (#5e1927)
+            Dark Charcoal (#121413) + Soft Green (#6ec492) + Soft Rose (#e598a8)
+   Standards: no-slop-design (WCAG AA), no-slop-ui (R1 Utility), hallmark Floor,
               emilkowalski/skills (mobile-native), affectui (--aui-* tokens).
-   Rollback: remove this single <link> from index.html.
    ========================================================================== */
 
-/* 1. Design Tokens — Light Mode (Creamy + Tasahel Green) */
+/* 1. Design Tokens — Light Mode */
 :root,
 html:not(.dark),
 html:not(.dark) body,
@@ -24,6 +24,11 @@ html:not(.dark) body.reels {
   --ts-brand-soft: #eef6f0;
   --ts-brand-ink: #ffffff;
 
+  --ts-burgundy: #5e1927;
+  --ts-burgundy-hover: #49121e;
+  --ts-burgundy-soft: #fdf2f4;
+  --ts-burgundy-border: rgba(94, 25, 39, 0.18);
+
   --ts-ok: #036b29;
   --ts-ok-soft: #eef6f0;
   --ts-warn: #92400e;
@@ -32,13 +37,14 @@ html:not(.dark) body.reels {
   --ts-danger-soft: #fef2f2;
 
   --ts-r-sm: 8px;
-  --ts-r-md: 12px;
-  --ts-r-lg: 16px;
+  --ts-r-md: 10px;
+  --ts-r-lg: 12px;
   --ts-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04);
-  --ts-shadow-md: 0 10px 28px rgba(28, 27, 24, 0.10);
+  --ts-card-shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 2px 8px rgba(28, 27, 24, 0.03);
+  --ts-shadow-md: 0 10px 28px rgba(28, 27, 24, 0.12);
   --ts-ease: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Bridge legacy Reels vars to Tasahel Green + Cream */
+  /* Bridge legacy Reels vars */
   --r-bg: var(--ts-bg);
   --r-card: var(--ts-surface);
   --r-card-2: var(--ts-surface-2);
@@ -62,7 +68,7 @@ html:not(.dark) body.reels {
   --aui-radius: var(--ts-r-md);
 }
 
-/* 2. Design Tokens — Dark Mode (Calm Charcoal + Soft Tasahel Green) */
+/* 2. Design Tokens — Dark Mode */
 html.dark,
 html.dark body,
 html.dark body.reels {
@@ -79,6 +85,11 @@ html.dark body.reels {
   --ts-brand-soft: rgba(110, 196, 146, 0.14);
   --ts-brand-ink: #0b1f12;
 
+  --ts-burgundy: #e598a8;
+  --ts-burgundy-hover: #f0b3c0;
+  --ts-burgundy-soft: rgba(229, 152, 168, 0.12);
+  --ts-burgundy-border: rgba(229, 152, 168, 0.24);
+
   --ts-ok: #6ec492;
   --ts-ok-soft: rgba(110, 196, 146, 0.14);
   --ts-warn: #f59e0b;
@@ -87,6 +98,7 @@ html.dark body.reels {
   --ts-danger-soft: rgba(248, 113, 113, 0.14);
 
   --ts-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ts-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
   --ts-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.48);
 
   --r-bg: var(--ts-bg);
@@ -110,7 +122,12 @@ html.dark body.reels {
   --aui-accent-fg: var(--ts-brand-ink);
 }
 
-/* 3. Base Canvas — Flat Calm Surface (Removes radial blobs & glass noise) */
+/* 3. Base Canvas & Hallmark Floor Gates */
+html,
+body {
+  overflow-x: clip;
+}
+
 html:not(.dark) body,
 html:not(.dark) body.reels,
 html.dark body,
@@ -125,13 +142,18 @@ html.dark body.reels {
   min-height: 100dvh;
 }
 
-/* 4. Hallmark Floor Gate — Visible Keyboard Focus */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--ts-brand) !important;
   outline-offset: 2px !important;
 }
 
-/* 5. App Shell — Clean, Decluttered Header (Zero Box-on-Box Noise) */
+/* 4. App Shell — Clean, Decluttered Header */
 html:not(.dark) body .ts-header,
 html:not(.dark) body.reels .ts-header,
 html.dark body .ts-header,
@@ -146,20 +168,15 @@ html.dark body.reels .ts-header {
 
 .ts-hdr-inner {
   max-width: 100% !important;
-  min-height: 56px !important;
+  min-height: 54px !important;
   padding: 6px 24px !important;
   gap: 12px !important;
 }
 
-.ts-hdr-start {
-  gap: 8px !important;
-}
+.ts-hdr-start { gap: 8px !important; }
+.ts-hdr-end { gap: 4px !important; }
 
-.ts-hdr-end {
-  gap: 4px !important;
-}
-
-/* Unified Borderless Ghost Buttons (Menu, Search, Bell, Theme) */
+/* Unified Borderless Ghost Buttons */
 html:not(.dark) body #menu-btn,
 html:not(.dark) body #qk-btn,
 html:not(.dark) body #nt-bell,
@@ -182,21 +199,7 @@ html.dark body #hdr-theme-btn {
   transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
 }
 
-html:not(.dark) body #menu-btn:hover,
-html:not(.dark) body #qk-btn:hover,
-html:not(.dark) body #nt-bell:hover,
-html:not(.dark) body #hdr-theme-btn:hover,
-html.dark body #menu-btn:hover,
-html.dark body #qk-btn:hover,
-html.dark body #nt-bell:hover,
-html.dark body #hdr-theme-btn:hover {
-  background: var(--ts-surface-2) !important;
-  border-color: transparent !important;
-  color: var(--ts-brand) !important;
-  transform: none !important;
-}
-
-/* Notifications Badge — Crisp & Non-Colliding */
+/* Notifications Badge */
 #nt-count {
   top: 2px !important;
   right: 2px !important;
@@ -210,7 +213,7 @@ html.dark body #hdr-theme-btn:hover {
   box-shadow: 0 0 0 2px var(--ts-surface) !important;
 }
 
-/* Header Clock — Clean Borderless Typography, Zero Orange, No Ticking Noise */
+/* Header Clock — Clean Borderless Typography */
 html:not(.dark) body #hdr-clock-slot .gl-clock,
 html:not(.dark) body.reels #hdr-clock-slot .gl-clock,
 html.dark body #hdr-clock-slot .gl-clock,
@@ -228,12 +231,11 @@ html.dark body.reels #hdr-clock-slot .gl-clock {
 #hdr-clock-slot .gl-clock .gc-hm {
   font-size: 13.5px !important;
   font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
   color: var(--ts-text) !important;
 }
 
-#hdr-clock-slot .gl-clock .gc-sec {
-  display: none !important;
-}
+#hdr-clock-slot .gl-clock .gc-sec { display: none !important; }
 
 #hdr-clock-slot .gl-clock .gc-ap {
   background: var(--ts-brand-soft) !important;
@@ -250,7 +252,7 @@ html.dark body.reels #hdr-clock-slot .gl-clock {
   opacity: 1 !important;
 }
 
-/* User Pill — Sleek & Compact (No Oversized Heavy Box) */
+/* User Pill & Logout */
 html:not(.dark) body .ts-user-pill,
 html.dark body .ts-user-pill {
   height: 34px !important;
@@ -264,20 +266,12 @@ html.dark body .ts-user-pill {
   transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
 }
 
-html:not(.dark) body .ts-user-pill:hover,
-html.dark body .ts-user-pill:hover {
-  background: var(--ts-brand-soft) !important;
-  border-color: var(--ts-border) !important;
-  transform: none !important;
-}
-
 #user-display {
   color: var(--ts-text) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }
 
-/* Logout Button — Quiet Ghost Icon (Red Only on Hover) */
 html:not(.dark) body .ts-logout-btn,
 html.dark body .ts-logout-btn {
   height: 34px !important;
@@ -290,15 +284,7 @@ html.dark body .ts-logout-btn {
   transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
 }
 
-html:not(.dark) body .ts-logout-btn:hover,
-html.dark body .ts-logout-btn:hover {
-  background: var(--ts-danger-soft) !important;
-  border-color: transparent !important;
-  color: var(--ts-danger) !important;
-  transform: none !important;
-}
-
-/* 6. Header Shortcuts Capsule — Tight Fit-Content Pill (No Stretched Empty Space) */
+/* 5. Header Shortcuts Capsule */
 html:not(.dark) body.reels #hdr-shortcuts,
 html.dark body.reels #hdr-shortcuts,
 #hdr-shortcuts.ts-hdr-nav {
@@ -318,7 +304,7 @@ html.dark body.reels #hdr-shortcuts .r-pill {
   background: var(--ts-brand) !important;
   background-image: none !important;
   box-shadow: none !important;
-  transition: inset-inline-start 220ms var(--ts-ease), width 220ms var(--ts-ease) !important;
+  transition: inset-inline-start 200ms var(--ts-ease), width 200ms var(--ts-ease) !important;
 }
 
 html:not(.dark) body.reels #hdr-shortcuts .tab-btn,
@@ -331,19 +317,12 @@ html.dark body.reels #hdr-shortcuts .tab-btn,
   border-radius: 999px !important;
 }
 
-html:not(.dark) body.reels #hdr-shortcuts .tab-btn:hover,
-html.dark body.reels #hdr-shortcuts .tab-btn:hover {
-  color: var(--ts-text) !important;
-  transform: none !important;
-}
-
 html:not(.dark) body.reels #hdr-shortcuts .tab-btn.bg-ink,
 html.dark body.reels #hdr-shortcuts .tab-btn.bg-ink {
   color: var(--ts-brand-ink) !important;
   background: transparent !important;
 }
 
-/* Normalize header badges to calm semantic tones */
 #hdr-tx-badge,
 #menu-tx-badge {
   background: var(--ts-brand) !important;
@@ -355,7 +334,7 @@ html.dark body.reels #hdr-shortcuts .tab-btn.bg-ink {
   color: var(--ts-brand-ink) !important;
 }
 
-/* 7. Navigation Dropdown Menu & Notifications Panel (Solid, Readable, Calm) */
+/* 6. Navigation Dropdown & Notifications Panel */
 html:not(.dark) body #nav-menu,
 html:not(.dark) body.reels #nav-menu,
 html.dark body #nav-menu,
@@ -382,20 +361,7 @@ html.dark body.reels #nt-panel {
   transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
 }
 
-#nav-menu .tab-btn i {
-  color: var(--ts-muted) !important;
-}
-
-#nav-menu .tab-btn:hover {
-  background: var(--ts-surface-2) !important;
-  color: var(--ts-brand) !important;
-  transform: none !important;
-}
-
-#nav-menu .tab-btn:hover i,
-#nav-menu .tab-btn.bg-ink i {
-  color: var(--ts-brand) !important;
-}
+#nav-menu .tab-btn i { color: var(--ts-muted) !important; }
 
 #nav-menu .tab-btn.bg-ink {
   background: var(--ts-brand-soft) !important;
@@ -403,17 +369,63 @@ html.dark body.reels #nt-panel {
   font-weight: 700 !important;
 }
 
+#nav-menu .tab-btn.bg-ink i { color: var(--ts-brand) !important; }
+
 #nav-menu .tab-btn[onclick*="handleLogout"],
 #nav-menu .tab-btn[onclick*="handleLogout"] i {
   color: var(--ts-danger) !important;
 }
 
-#nav-menu hr {
-  border-color: var(--ts-border) !important;
+#nav-menu hr { border-color: var(--ts-border) !important; }
+
+/* 7. Pointer-Gated Hover States (Zero Sticky Hover on Touch) */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.dark) body #menu-btn:hover,
+  html:not(.dark) body #qk-btn:hover,
+  html:not(.dark) body #nt-bell:hover,
+  html:not(.dark) body #hdr-theme-btn:hover,
+  html.dark body #menu-btn:hover,
+  html.dark body #qk-btn:hover,
+  html.dark body #nt-bell:hover,
+  html.dark body #hdr-theme-btn:hover {
+    background: var(--ts-surface-2) !important;
+    color: var(--ts-brand) !important;
+    transform: none !important;
+  }
+
+  html:not(.dark) body .ts-user-pill:hover,
+  html.dark body .ts-user-pill:hover {
+    background: var(--ts-brand-soft) !important;
+    border-color: var(--ts-border) !important;
+    transform: none !important;
+  }
+
+  html:not(.dark) body .ts-logout-btn:hover,
+  html.dark body .ts-logout-btn:hover {
+    background: var(--ts-danger-soft) !important;
+    color: var(--ts-danger) !important;
+    transform: none !important;
+  }
+
+  html:not(.dark) body.reels #hdr-shortcuts .tab-btn:hover,
+  html.dark body.reels #hdr-shortcuts .tab-btn:hover {
+    color: var(--ts-text) !important;
+    transform: none !important;
+  }
+
+  #nav-menu .tab-btn:hover {
+    background: var(--ts-surface-2) !important;
+    color: var(--ts-brand) !important;
+    transform: none !important;
+  }
+
+  #nav-menu .tab-btn:hover i { color: var(--ts-brand) !important; }
 }
 
-/* 8. Mobile Bottom Navigation (Calm Cream/Dark Surface + Tasahel Green) */
+/* 8. Mobile Bottom Nav & Mobile-Native Inputs */
 @media (max-width: 767px) {
+  .ts-hdr-inner { padding: 6px 14px !important; }
+
   html:not(.dark) body #gl-bn.gl-bn-on,
   html.dark body #gl-bn.gl-bn-on {
     background: var(--ts-surface) !important;
@@ -435,9 +447,7 @@ html.dark body.reels #nt-panel {
     color: var(--ts-brand) !important;
   }
 
-  #gl-bn button.is-active i {
-    color: var(--ts-brand) !important;
-  }
+  #gl-bn button.is-active i { color: var(--ts-brand) !important; }
 
   #gl-bn .gl-bn-new i {
     background: var(--ts-brand) !important;
@@ -446,7 +456,6 @@ html.dark body.reels #nt-panel {
     box-shadow: none !important;
   }
 
-  /* Prevent iOS Safari auto-zoom on form controls (mobile-native) */
   #app input.field,
   #app select.field,
   #app textarea.field {
@@ -454,7 +463,7 @@ html.dark body.reels #nt-panel {
   }
 }
 
-/* 9. Global Calm Surface Baseline (Cards without glassmorphism or hover bounce) */
+/* 9. Global Calm Surface Baseline */
 html:not(.dark) body #app .card:not(.hm-hero),
 html:not(.dark) body.reels #app .card:not(.hm-hero),
 html.dark body #app .card:not(.hm-hero),
@@ -468,9 +477,7 @@ html.dark body.reels #app .card:not(.hm-hero) {
   color: var(--ts-text);
 }
 
-#app .card:hover {
-  transform: none !important;
-}
+#app .card:hover { transform: none !important; }
 
 /* 10. Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
@@ -480,481 +487,4 @@ html.dark body.reels #app .card:not(.hm-hero) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ==========================================================================
-   PATCH 2.1 — Executive Home (#tab-home) V2-Grade Layout & Zero AI-Slop Glow
-   Verified via headless Chromium visual inspection + no-slop-design contrast.py
-   ========================================================================== */
-
-:root,
-html:not(.dark),
-html:not(.dark) body,
-html:not(.dark) body.reels {
-  --ts-burgundy: #5e1927;
-  --ts-burgundy-hover: #49121e;
-  --ts-burgundy-soft: #fdf2f4;
-  --ts-burgundy-border: rgba(94, 25, 39, 0.18);
-  --ts-card-shadow: 0 1px 3px rgba(28, 27, 24, 0.05), 0 4px 14px rgba(28, 27, 24, 0.03);
-}
-
-html.dark,
-html.dark body,
-html.dark body.reels {
-  --ts-burgundy: #e598a8;
-  --ts-burgundy-hover: #f0b3c0;
-  --ts-burgundy-soft: rgba(229, 152, 168, 0.12);
-  --ts-burgundy-border: rgba(229, 152, 168, 0.24);
-  --ts-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
-}
-
-#app > main {
-  max-width: 100% !important;
-  padding: 14px 24px 24px !important;
-}
-
-/* 11.1 Clean Vertical Flow for Home (Full Width for KPIs) */
-#tab-home:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 16px !important;
-}
-
-/* 11.2 Compact Single-Line Weather & Hijri Strip (Never Stretches) */
-#tab-home #ts-ck {
-  order: -1;
-  align-self: flex-end !important;
-  width: fit-content !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-width: 100% !important;
-  margin: 0 0 -4px 0 !important;
-  padding: 6px 12px !important;
-  border-radius: 12px !important;
-  background: var(--ts-surface) !important;
-  background-image: none !important;
-  border: 1px solid var(--ts-border) !important;
-  box-shadow: var(--ts-shadow-sm) !important;
-  color: var(--ts-text) !important;
-  display: inline-flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
-#tab-home #ts-ck .ts-ck-grid {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
-#tab-home #ts-ck .ts-ck-an,
-#tab-home #ts-ck .ts-ck-time,
-#tab-home #ts-ck .ts-ck-gear,
-#tab-home #ts-ck .ts-ck-hij svg {
-  display: none !important;
-}
-
-#tab-home #ts-ck .ts-ck-mid,
-#tab-home #ts-ck .ts-ck-card {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 6px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-}
-
-#tab-home #ts-ck .ts-ck-card .wi { width: 20px !important; height: 20px !important; }
-#tab-home #ts-ck .ts-ck-temp { font-size: 13px !important; font-weight: 800 !important; color: var(--ts-text) !important; }
-#tab-home #ts-ck .ts-ck-sub,
-#tab-home #ts-ck .ts-ck-loc { font-size: 11px !important; font-weight: 600 !important; color: var(--ts-muted) !important; }
-
-#tab-home #ts-ck .ts-ck-date {
-  background: var(--ts-surface-2) !important;
-  border: 1px solid var(--ts-border) !important;
-  color: var(--ts-text) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  padding: 2px 9px !important;
-  border-radius: 8px !important;
-}
-
-#tab-home #ts-ck .ts-ck-date svg { color: var(--ts-brand) !important; }
-
-#tab-home #ts-ck .ts-ck-hij {
-  margin-top: 0 !important;
-  padding: 2px 9px !important;
-  border-radius: 8px !important;
-  background: var(--ts-brand-soft) !important;
-  border: 0 !important;
-  gap: 6px !important;
-}
-
-#tab-home #ts-ck .ts-ck-hij .y,
-#tab-home #ts-ck .ts-ck-hij .dm {
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  color: var(--ts-brand) !important;
-}
-
-/* 11.3 Hero Greeting — Crisp V2 Scale & Single Unified Color */
-html:not(.dark) body.reels #tab-home .hm-hero,
-html.dark body.reels #tab-home .hm-hero,
-#tab-home .hm-hero {
-  background: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-hero h1,
-html.dark body.reels #tab-home .hm-hero h1,
-#tab-home .hm-hero h1 {
-  font-size: 1.45rem !important;
-  line-height: 1.3 !important;
-  font-weight: 800 !important;
-  color: var(--ts-brand) !important;
-  letter-spacing: -0.01em !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-hero h1 .r-acc,
-html.dark body.reels #tab-home .hm-hero h1 .r-acc {
-  color: var(--ts-brand) !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-hero p,
-html.dark body.reels #tab-home .hm-hero p {
-  color: var(--ts-muted) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  margin-top: 2px !important;
-}
-
-/* 11.4 Full-Width Spacious KPI Cards (Zero Wrapping or Squishing) */
-html:not(.dark) body.reels #tab-home .hm-hero .grid,
-html.dark body.reels #tab-home .hm-hero .grid,
-#tab-home .hm-hero .grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  margin-top: 14px !important;
-}
-
-@media (min-width: 768px) {
-  html:not(.dark) body.reels #tab-home .hm-hero .grid,
-  html.dark body.reels #tab-home .hm-hero .grid,
-  #tab-home .hm-hero .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (min-width: 1180px) {
-  html:not(.dark) body.reels #tab-home .hm-hero .grid,
-  html.dark body.reels #tab-home .hm-hero .grid,
-  #tab-home .hm-hero .grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-  }
-}
-
-html:not(.dark) body.reels #tab-home .hm-kpi-box,
-html.dark body.reels #tab-home .hm-kpi-box,
-#tab-home .hm-kpi-box {
-  background: var(--ts-surface) !important;
-  background-image: none !important;
-  border: 1px solid var(--ts-border) !important;
-  border-inline-start: 3px solid var(--ts-brand) !important;
-  border-radius: 14px !important;
-  padding: 15px 16px !important;
-  box-shadow: var(--ts-card-shadow) !important;
-  text-align: start !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  gap: 6px !important;
-  min-width: 0 !important;
-  transition: border-color 140ms var(--ts-ease) !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-kpi-box:hover,
-html.dark body.reels #tab-home .hm-kpi-box:hover {
-  border-color: var(--ts-border-strong) !important;
-  border-inline-start-color: var(--ts-brand) !important;
-  transform: none !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-kpi-box > div:first-child,
-html.dark body.reels #tab-home .hm-kpi-box > div:first-child {
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  color: var(--ts-muted) !important;
-  white-space: nowrap !important;
-}
-
-html:not(.dark) body.reels #tab-home .hm-kpi-box > div:nth-child(2),
-html.dark body.reels #tab-home .hm-kpi-box > div:nth-child(2),
-#tab-home .hm-kpi-box > div.text-base {
-  font-size: 1.2rem !important;
-  line-height: 1.25 !important;
-  font-weight: 800 !important;
-  font-variant-numeric: tabular-nums !important;
-  color: var(--ts-text) !important;
-  white-space: nowrap !important;
-  margin-top: 0 !important;
-}
-
-#tab-home .hm-kpi-box[onclick*="late"] {
-  border-inline-start-color: var(--ts-burgundy) !important;
-}
-
-#tab-home .hm-kpi-box[onclick*="late"] > div:nth-child(2),
-#tab-home .hm-kpi-box[onclick*="late"] i {
-  color: var(--ts-burgundy) !important;
-}
-
-#tab-home .hm-kpi-box.hm-ready > div:nth-child(2),
-#tab-home .hm-kpi-box.hm-done > div:nth-child(2) {
-  color: var(--ts-brand) !important;
-}
-
-/* 11.5 Overdue Alert Strip — Single Crisp Burgundy Banner (No Double Box) */
-#tab-home #p24-home-late-summary {
-  background: var(--ts-burgundy-soft) !important;
-  border: 1px solid var(--ts-burgundy-border) !important;
-  border-radius: 14px !important;
-  padding: 12px 16px !important;
-  box-shadow: none !important;
-}
-
-#tab-home #p24-home-late-summary > div {
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-}
-
-#tab-home #p24-home-late-summary button:first-of-type {
-  background: var(--ts-burgundy) !important;
-  color: #ffffff !important;
-  border: 0 !important;
-  border-radius: 9px !important;
-  font-weight: 700 !important;
-}
-
-#tab-home #p24-home-late-summary button:nth-of-type(2) {
-  background: var(--ts-surface) !important;
-  color: var(--ts-text) !important;
-  border: 1px solid var(--ts-border) !important;
-  border-radius: 9px !important;
-  font-weight: 600 !important;
-}
-
-/* 11.6 Performance Stage (.fl-deck-grid) — Flat Clean Donut & Zero Purple */
-#tab-home .fl-deck-grid {
-  display: grid !important;
-  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-}
-
-@media (min-width: 900px) {
-  #tab-home .fl-deck-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-html:not(.dark) body.reels #tab-home .fl-card,
-html.dark body.reels #tab-home .fl-card {
-  background: var(--ts-surface) !important;
-  background-image: none !important;
-  border: 1px solid var(--ts-border) !important;
-  border-radius: 16px !important;
-  padding: 18px 20px !important;
-  box-shadow: var(--ts-card-shadow) !important;
-}
-
-html:not(.dark) body.reels #tab-home .fl-card:hover,
-html.dark body.reels #tab-home .fl-card:hover {
-  transform: none !important;
-  border-color: var(--ts-border-strong) !important;
-}
-
-/* Kill neon drop-shadow glow on SVG target ring */
-#tab-home .tx-ring-fg {
-  filter: none !important;
-  stroke: var(--ts-brand) !important;
-}
-
-#tab-home .tx-ring-bg {
-  stroke: var(--ts-surface-2) !important;
-}
-
-/* Crisp Solid Progress Bars (Zero Purple!) */
-#tab-home .fl-card .ts-bar-brand {
-  background: var(--ts-brand) !important;
-  background-image: none !important;
-}
-
-#tab-home .fl-card .ts-bar-burgundy {
-  background: var(--ts-burgundy) !important;
-  background-image: none !important;
-}
-
-#tab-home [class*="bg-violet"],
-#tab-home [class*="bg-purple"] {
-  background: var(--ts-brand-soft) !important;
-  border-color: transparent !important;
-  color: var(--ts-brand) !important;
-}
-
-#tab-home [class*="text-violet"],
-#tab-home [class*="text-purple"] {
-  color: var(--ts-brand) !important;
-}
-
-/* 11.7 Team Status Cards — Clean Surface */
-html:not(.dark) body.reels #tab-home .hm-emp-card,
-html.dark body.reels #tab-home .hm-emp-card {
-  background: var(--ts-surface-2) !important;
-  border: 1px solid var(--ts-border) !important;
-  border-radius: 12px !important;
-  padding: 12px 14px !important;
-  box-shadow: none !important;
-}
-
-/* 11.8 Calm Floating Action Buttons (Zero Orange, Zero Neon Purple) */
-.ai-fab,
-#ts-ai-btn {
-  background: var(--ts-brand) !important;
-  background-image: none !important;
-  color: var(--ts-brand-ink) !important;
-  border: 2px solid var(--ts-surface) !important;
-  box-shadow: var(--ts-shadow-md) !important;
-}
-
-.ai-fab:hover,
-#ts-ai-btn:hover {
-  background: var(--ts-brand-hover) !important;
-  transform: none !important;
-}
-
-/* 11.9 Compact Trigger Bars & Home Modals (Zero Desktop Scrolling) */
-#tab-home .hm-compact-trigger {
-  background: var(--ts-surface) !important;
-  border: 1px solid var(--ts-border) !important;
-  border-radius: 12px !important;
-  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
-}
-
-#tab-home .hm-compact-trigger:hover {
-  border-color: var(--ts-brand) !important;
-  background: var(--ts-surface-2) !important;
-}
-
-.hm-modal-open-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--ts-brand-soft);
-  color: var(--ts-brand);
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
-}
-
-.hm-modal-open-btn:hover {
-  background: var(--ts-brand);
-  color: var(--ts-brand-ink);
-}
-
-.hm-modal-open-burgundy {
-  background: var(--ts-burgundy-soft);
-  color: var(--ts-burgundy);
-}
-
-.hm-modal-open-burgundy:hover {
-  background: var(--ts-burgundy);
-  color: #ffffff;
-}
-
-/* Home Overlay Modal (Team Status & Refund Approvals) */
-.ts-home-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(17, 24, 39, 0.52);
-}
-
-.ts-home-modal.hidden {
-  display: none !important;
-}
-
-.ts-home-modal-box {
-  width: 100%;
-  max-width: 980px;
-  max-height: 86dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--ts-surface);
-  color: var(--ts-text);
-  border: 1px solid var(--ts-border);
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-  overflow: hidden;
-}
-
-.ts-home-modal-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--ts-border);
-  background: var(--ts-surface);
-}
-
-.ts-home-modal-close {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  border: 1px solid var(--ts-border);
-  background: var(--ts-surface-2);
-  color: var(--ts-muted);
-  cursor: pointer;
-}
-
-.ts-home-modal-close:hover {
-  color: var(--ts-danger);
-  border-color: var(--ts-danger);
-}
-
-.ts-home-modal-body {
-  padding: 16px 18px;
-  overflow-y: auto;
-}
-
-/* Remove duplicate outer border inside refund modal */
-#rf-inbox-modal .rf-card-box {
-  border: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-#rf-inbox-modal .rf-card-box > div:first-child {
-  display: none !important;
 }
