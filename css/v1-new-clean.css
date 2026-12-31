@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Tasahel ERP V1 — Executive New Order Screen (#tab-new)
+   Patch 4: Pure White + Tasahel Green (#036b29) + Burgundy (#5e1927)
+   Standards: no-slop-ui (R1 Utility, 8–12px radii, zero glow/bounce/purple),
+              hallmark Floor, emilkowalski/skills (16px mobile inputs, pointer-gated hover).
+   ========================================================================== */
+
+/* 1. Screen Rhythm & Header Actions */
+#tab-new:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+#tab-new.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0 !important;
+}
+
+#tab-new .new-hdr-icon {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border-radius: var(--ts-r-md) !important;
+  box-shadow: none !important;
+}
+
+#tab-new .btn-neo-pri {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border: 1px solid var(--ts-brand) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
+}
+
+#tab-new .btn-neo-sec {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  color: var(--ts-text) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
+}
+
+/* 2. Compact 4-Column Today KPI Strip (#today-strip) */
+#tab-new #today-strip {
+  gap: 10px !important;
+}
+#tab-new #today-strip > .card {
+  padding: 10px 14px !important;
+  border-radius: var(--ts-r-md) !important;
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-inline-start: 3px solid var(--ts-border-strong) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  transform: none !important;
+  transition: border-color 140ms var(--ts-ease) !important;
+}
+#tab-new #today-strip > .card:first-child {
+  border-inline-start-color: var(--ts-brand) !important;
+}
+#tab-new #today-strip .mono {
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ts-text) !important;
+}
+#tab-new #today-strip #t-sales {
+  color: var(--ts-brand) !important;
+}
+
+/* 3. Form Step Cards & Step Number Badges */
+#tab-new #order-step-card-1,
+#tab-new #order-step-card-2,
+#tab-new #order-step-card-3 {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  padding: 16px 18px !important;
+}
+
+#tab-new .step {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+/* 4. Crisp High-Contrast Inputs & Labels */
+#tab-new .label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ts-muted) !important;
+  margin-bottom: 5px !important;
+}
+
+#tab-new .field {
+  background: var(--ts-surface) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-text) !important;
+  min-height: 38px !important;
+  padding: 7px 11px !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+  transition: border-color 140ms var(--ts-ease), box-shadow 140ms var(--ts-ease) !important;
+}
+html.dark #tab-new .field {
+  border-color: var(--ts-border-strong) !important;
+}
+#tab-new .field::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+#tab-new .field:focus {
+  border-color: var(--ts-brand) !important;
+  box-shadow: 0 0 0 3px rgba(3, 107, 41, 0.14) !important;
+  outline: none !important;
+}
+#tab-new #tx-id {
+  color: var(--ts-brand) !important;
+  background: var(--ts-surface-2) !important;
+}
+
+/* 5. Quick Services Cards (#quick-services-grid) */
+#tab-new #quick-services-grid .qsvc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 11px !important;
+  border-radius: var(--ts-r-md) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  box-shadow: none !important;
+  text-align: start;
+  cursor: pointer;
+  transform: none !important;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
+}
+#tab-new #quick-services-grid .qsvc-card.on {
+  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand-soft) !important;
+  box-shadow: none !important;
+}
+#tab-new #quick-services-grid .qsvc-check {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--ts-border-strong) !important;
+  background: var(--ts-surface) !important;
+  color: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 9px !important;
+}
+#tab-new #quick-services-grid .qsvc-card.on .qsvc-check {
+  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+
+/* 6. Service Line Rows (#lines-container) */
+#tab-new #lines-container > div {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-md) !important;
+  padding: 13px 14px !important;
+}
+#tab-new #lines-container .svc-cost-total,
+#tab-new #lines-container .line-total-display {
+  color: var(--ts-brand) !important;
+}
+#tab-new #lines-container .line-disc-row,
+#tab-new #lines-container .svc-disc-note {
+  color: var(--ts-burgundy) !important;
+}
+
+/* 7. Payment Method Chips (#pay-group) */
+#tab-new #pay-group .tx-pay-btn {
+  padding: 9px 10px !important;
+  border-radius: var(--ts-r-sm) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
+}
+#tab-new #pay-group .tx-pay-btn.is-on {
+  border: 1.5px solid var(--ts-brand) !important;
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-brand) !important;
+  font-weight: 700 !important;
+}
+
+/* 8. Sticky Progress Card (#new-order-progress-wrap) */
+#tab-new #new-order-progress-wrap {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+#tab-new #nop-icon {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+}
+#tab-new #nop-pct-badge {
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-brand) !important;
+  border: 1px solid var(--ts-brand-border) !important;
+}
+#tab-new .nop-bar-track {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: var(--ts-surface-2) !important;
+  overflow: hidden;
+}
+#tab-new .nop-bar-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transition: width 180ms var(--ts-ease) !important;
+}
+#tab-new .nop-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px !important;
+  border-radius: var(--ts-r-sm) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-muted) !important;
+  cursor: pointer;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
+}
+#tab-new .nop-step-pill.active {
+  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-text) !important;
+}
+#tab-new .nop-step-pill.done {
+  border-color: var(--ts-brand-border) !important;
+  background: var(--ts-surface-2) !important;
+  color: var(--ts-text) !important;
+}
+#tab-new .nop-step-dot {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--ts-border-strong) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+}
+#tab-new .nop-step-pill.active .nop-step-dot,
+#tab-new .nop-step-pill.done .nop-step-dot {
+  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+
+/* 9. Order Summary Panel (.ts-summary-panel) */
+#tab-new .ts-summary-panel {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+#tab-new .ts-summary-badge {
+  background: var(--ts-brand-soft) !important;
+  border: 1px solid var(--ts-brand-border) !important;
+  color: var(--ts-brand) !important;
+}
+#tab-new #s-pay,
+#tab-new #grand-total-display {
+  color: var(--ts-brand) !important;
+}
+#tab-new #s-disc-row {
+  color: var(--ts-burgundy) !important;
+}
+#tab-new .ts-summary-footer {
+  background: var(--ts-surface-2) !important;
+  border-top: 1px solid var(--ts-border) !important;
+}
+
+/* 10. Pointer-Gated Hover States */
+@media (hover: hover) and (pointer: fine) {
+  #tab-new .btn-neo-pri:hover { background: var(--ts-brand-hover) !important; transform: none !important; }
+  #tab-new .btn-neo-sec:hover { background: var(--ts-surface-2) !important; border-color: var(--ts-border-strong) !important; transform: none !important; }
+  #tab-new #quick-services-grid .qsvc-card:not(.on):hover { border-color: var(--ts-brand) !important; background: var(--ts-surface-2) !important; }
+  #tab-new #pay-group .tx-pay-btn:not(.is-on):hover { border-color: var(--ts-border-strong) !important; background: var(--ts-surface-2) !important; }
+  #tab-new .nop-step-pill:not(.active):hover { border-color: var(--ts-border-strong) !important; background: var(--ts-surface-2) !important; }
+}
+
+/* 11. Mobile Input Zoom Guard (16px floor) */
+@media (max-width: 767px) {
+  #tab-new .field {
+    font-size: 16px !important;
+  }
+}

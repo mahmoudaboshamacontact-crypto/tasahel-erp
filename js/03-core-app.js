@@ -30,7 +30,7 @@ const execCostOf=l=>Number(l.exec_total)||((Number(l.exec_unit_cost)||0)*(Number
 function setT(id,v){const e=$(id);if(e&&e.textContent!==v)e.textContent=v;}
 function showToast(message,type,ms){
   type=type||'success';const t=$('toast');
-  t.className='fixed top-5 left-1/2 z-[150] -translate-x-1/2 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl border backdrop-blur-md transition-all duration-300 pointer-events-auto flex items-center gap-2 max-w-[92vw] '+(type==='error'?'bg-rose-900/95 text-white border-rose-700':type==='info'?'bg-slate-900/90 text-white border-slate-700':'bg-violet-900/95 text-white border-violet-600');
+  t.className='fixed top-5 left-1/2 z-[150] -translate-x-1/2 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl border backdrop-blur-md transition-all duration-300 pointer-events-auto flex items-center gap-2 max-w-[92vw] '+(type==='error'?'bg-rose-900/95 text-white border-rose-700':type==='info'?'bg-slate-900/90 text-white border-slate-700':'bg-brand-700 text-white border-brand-600');
   t.innerHTML='<i class="fa-solid '+(type==='error'?'fa-triangle-exclamation':type==='info'?'fa-circle-info':'fa-circle-check')+'"></i><span>'+escapeHtml(message)+'</span>';
   t.style.transform='translate(-50%,0)';t.style.opacity='1';
   clearTimeout(showToast.t);showToast.t=setTimeout(function(){t.style.transform='translate(-50%,-6rem)';t.style.opacity='0';},ms||(type==='error'?9000:3500));
@@ -312,8 +312,8 @@ function updateOrderProgressBar(){
     if(sub&&subText)sub.textContent=subText;
   };
 
-  setStepState(1,step1Done,!step1Done,step1Done?(clientName+' · '+phone):(step1Part?'أكمل رقم الموبايل':'الاسم ورقم الموبايل'));
-  setStepState(2,step2Done,step1Done&&!step2Done,step2Done?(svcCount+' خدمة محددة'):(hasService?'حدد سعر الخدمة':'اختر من الكروت أو القائمة'));
+  setStepState(1,step1Done,!step1Done,step1Done?(clientName+' · '+phone):(step1Part?'أكمل رقم الهاتف':'الاسم ورقم الهاتف'));
+  setStepState(2,step2Done,step1Done&&!step2Done,step2Done?(svcCount+' خدمة محددة'):(hasService?'حدّد سعر الخدمة':'اختر من البطاقات أو القائمة'));
   setStepState(3,step3Done,step2Done&&!step3Done,hasExec?'تم تحديد المنفذ':'تحديد المنفذ والتكلفة');
   setStepState(4,step4Done,step2Done&&!step4Done,step4Done?'جاهز للحفظ 100% ✓':('الدفع: '+(pay||'كاش')));
 
@@ -325,7 +325,7 @@ function updateOrderProgressBar(){
   }else{
     if(titleEl)titleEl.textContent='خطوات التسجيل';
     if(subEl)subEl.textContent='';
-    if(icEl)icEl.className='flex h-6 w-6 items-center justify-center rounded-lg bg-violet-600 text-white text-[11px] font-bold';
+    if(icEl)icEl.className='flex h-6 w-6 items-center justify-center rounded-lg bg-brand-600 text-white text-[11px] font-bold';
   }
 }
 window.updateOrderProgressBar=updateOrderProgressBar;
@@ -395,7 +395,7 @@ function renderQuickServicesGrid(){
         '<span class="qsvc-check shrink-0"><i class="fa-solid fa-check"></i></span>'+
       '</div>'+
       '<div class="flex items-center justify-between gap-2 w-full mt-1 text-[11px] text-slate-500 dark:text-slate-400">'+
-        '<span class="font-bold font-mono text-brand-600 dark:text-violet-300">'+escapeHtml(price)+'</span>'+
+        '<span class="font-bold font-mono text-brand-600 dark:text-brand-400">'+escapeHtml(price)+'</span>'+
         (s.executor?'<span class="truncate max-w-[110px]">'+escapeHtml(s.executor)+'</span>':'')+
       '</div>'+
     '</button>';
@@ -1069,15 +1069,15 @@ function addServiceLine(){
   '<div class="sm:col-span-5"><label class="block font-semibold mb-1 text-slate-600 dark:text-slate-300">اسم الخدمة</label><input list="svc-datalist" class="field svc-name" placeholder="اختر أو اكتب الخدمة..." oninput="onServiceSelected(\''+id+'\',this.value)" required></div>'+
   '<div class="sm:col-span-2"><label class="block font-semibold mb-1 text-slate-600 dark:text-slate-300">العدد</label><input type="number" min="1" value="1" class="field svc-qty text-center font-mono" oninput="calculateTotals()" required></div>'+
   '<div class="sm:col-span-2"><label class="block font-semibold mb-1 text-slate-600 dark:text-slate-300">سعر الوحدة</label><input type="number" min="0" step="any" value="0" class="field svc-price text-center font-mono" oninput="calculateTotals()" required></div>'+
-  '<div class="sm:col-span-3"><label class="block font-semibold mb-1 text-slate-600 dark:text-slate-300" dir="ltr">Service ID (يدوي)</label><input dir="ltr" class="field svc-ref font-mono text-right" placeholder="مرجع الخدمة اليدوي..." maxlength="40"></div></div>'+
+  '<div class="sm:col-span-3"><label class="block font-semibold mb-1 text-slate-600 dark:text-slate-300">مرجع الخدمة (يدوي)</label><input dir="ltr" class="field svc-ref font-mono text-right" placeholder="مرجع الخدمة اليدوي..." maxlength="40"></div></div>'+
   '<div class="grid gap-3 sm:grid-cols-12 pt-2 border-t border-slate-200/60 dark:border-white/10 text-xs items-start">'+
   '<div class="sm:col-span-3"><label class="block font-semibold mb-1 text-slate-500 dark:text-slate-400">المنفذ / الجهة المنفذة</label><input list="exec-datalist" class="field svc-executor" placeholder="اسم المنفذ..." oninput="updateOrderProgressBar()"></div>'+
-  '<div class="sm:col-span-3"><label class="block font-semibold mb-1 text-slate-500 dark:text-slate-400">تكلفة التنفيذ/وحدة</label><input type="number" min="0" step="any" value="0" class="field svc-cost text-center font-mono" oninput="calculateTotals()"><div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">إجمالي التنفيذ: <b class="svc-cost-total font-mono text-violet-600 dark:text-violet-300">0 ج.م</b></div></div>'+
+  '<div class="sm:col-span-3"><label class="block font-semibold mb-1 text-slate-500 dark:text-slate-400">تكلفة التنفيذ/وحدة</label><input type="number" min="0" step="any" value="0" class="field svc-cost text-center font-mono" oninput="calculateTotals()"><div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">إجمالي التنفيذ: <b class="svc-cost-total font-mono text-brand-600 dark:text-brand-400">0 ج.م</b></div></div>'+
   '<div class="sm:col-span-2"><label class="block font-semibold mb-1 text-slate-500 dark:text-slate-400">خصم البند %</label><input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0" class="field svc-disc text-center font-mono" oninput="calculateTotals()"><div class="mt-1 text-[10.5px] text-rose-500 font-semibold svc-disc-note hidden"></div></div>'+
   '<div class="sm:col-span-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 p-2.5 space-y-1">'+
     '<div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400"><span>الإجمالي قبل الخصم:</span><b class="line-raw-display font-mono text-slate-700 dark:text-slate-200">0 ج.م</b></div>'+
     '<div class="flex items-center justify-between text-[11px] text-rose-600 dark:text-rose-400 hidden line-disc-row"><span>قيمة الخصم:</span><b class="line-disc-display font-mono">− 0 ج.م</b></div>'+
-    '<div class="flex items-center justify-between text-xs border-t border-slate-100 dark:border-slate-800 pt-1"><span class="font-bold text-slate-700 dark:text-slate-200">إجمالي البند النهائي:</span><span class="font-bold text-sm font-mono text-brand-600 dark:text-violet-300 line-total-display">0 ج.م</span></div>'+
+    '<div class="flex items-center justify-between text-xs border-t border-slate-100 dark:border-slate-800 pt-1"><span class="font-bold text-slate-700 dark:text-slate-200">إجمالي البند النهائي:</span><span class="font-bold text-sm font-mono text-brand-600 dark:text-brand-400 line-total-display">0 ج.م</span></div>'+
   '</div></div>'+
   '<div class="text-xs"><label class="block font-semibold mb-1 text-slate-500 dark:text-slate-400">ملاحظة خاصة بالبند</label><input class="field svc-notes" placeholder="تعليمات تنفيذ هذا البند..."></div>';
   $('lines-container').appendChild(d);calculateTotals();
@@ -1159,7 +1159,7 @@ function calculateTotals(){
     if(summaryRows.length){
       sList.innerHTML=summaryRows.map(item=>
         '<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-white/5 last:border-0">'+
-          '<span class="truncate text-slate-700 dark:text-slate-200 font-medium">'+escapeHtml(item.name)+(item.qty>1?' <small class="text-violet-600 dark:text-violet-300 font-mono">×'+fmtNum(item.qty)+'</small>':'')+(item.disc>0?' <small class="text-rose-500 font-mono">(-'+fmtNum(item.disc)+'%)</small>':'')+'</span>'+
+          '<span class="truncate text-slate-700 dark:text-slate-200 font-medium">'+escapeHtml(item.name)+(item.qty>1?' <small class="text-brand-600 dark:text-brand-400 font-mono">×'+fmtNum(item.qty)+'</small>':'')+(item.disc>0?' <small class="text-rose-500 font-mono">(-'+fmtNum(item.disc)+'%)</small>':'')+'</span>'+
           '<span class="font-mono font-bold text-slate-900 dark:text-white shrink-0">'+fmtNum(item.netTotal)+' ج.م</span>'+
         '</div>'
       ).join('');
@@ -1177,7 +1177,7 @@ function renderPaymentMethodButtons(){
   const methods=[...new Set([...PAY_DEFAULT,...used])].slice(0,8);
   $('pay-group').innerHTML=methods.map(function(m){
     const on=m===cur;
-    return '<button type="button" data-m="'+escapeHtml(m)+'" onclick="selectPaymentMethod(this.dataset.m)" class="p-3 rounded-xl border text-xs font-bold transition-all '+(on?'border-violet-400 bg-gradient-to-r from-violet-600/30 to-purple-600/20 text-violet-700 dark:text-white ring-2 ring-violet-500/30 shadow-xs':'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/10')+'">'+escapeHtml(m)+'</button>';
+    return '<button type="button" data-m="'+escapeHtml(m)+'" onclick="selectPaymentMethod(this.dataset.m)" class="tx-pay-btn '+(on?'is-on':'')+'">'+escapeHtml(m)+'</button>';
   }).join('');
 }
 function selectPaymentMethod(m){$('payment-method-val').value=m;$('s-pay').textContent=m;renderPaymentMethodButtons();updateOrderProgressBar();}
