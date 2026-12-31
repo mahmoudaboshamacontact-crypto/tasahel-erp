@@ -42,7 +42,7 @@
   function decorateHome() {
     var home = document.getElementById('tab-home'); if (!home || !home.querySelector('.hm-hero')) return;
     var h1 = home.querySelector('.hm-hero h1');
-    if (h1 && !h1.querySelector('.r-acc')) h1.innerHTML = h1.innerHTML.replace(/^(\s*أهلاً،\s*)(.+)$/, '$1<span class="r-acc">$2</span>');
+    if (h1 && !h1.querySelector('.r-acc')) h1.innerHTML = h1.innerHTML.replace(/^(\s*(?:أهلاً|مرحباً بعودتك)،\s*)(.+)$/, '$1<span class="r-acc">$2</span>');
     if (reduce) return;
     if (home.__rDone) return; /* أنيميشن الدخول وعدّاد الأرقام مرة واحدة فقط عند فتح الرئيسية لمنع الرمشة */
     home.__rDone = true;

@@ -24,8 +24,8 @@
   };
 
   const OK = 'var(--r-ok,#5fd3b3)';
-  const ACC = 'var(--r-acc,#ff9d6c)';
-  const ACC2 = 'var(--r-acc2,#ff7a3d)';
+  const ACC = 'var(--ts-burgundy,#5e1927)';
+  const ACC2 = 'var(--ts-burgundy-hover,#49121e)';
   const BAD = 'var(--r-bad,#ff6b6b)';
   const MUTE = 'var(--r-mute,#a0978e)';
   const CARD = 'var(--r-card,rgba(255,255,255,.045))';
@@ -217,7 +217,7 @@
       '<div class="p24-modal-card space-y-4" style="max-width:560px" onclick="event.stopPropagation()">' +
         '<div class="flex items-start justify-between gap-2 border-b pb-3" style="border-color:' + LINE + '">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.16);color:' + ACC + '"><i class="fa-solid fa-clock-rotate-left"></i></span>' +
+            '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-bold" style="background:var(--ts-burgundy-soft,#fdf2f4);color:' + ACC + '"><i class="fa-solid fa-clock-rotate-left"></i></span>' +
             '<div>' +
               '<div class="font-bold text-sm sm:text-base">ملخص المتأخرات اليومي</div>' +
               '<div class="text-xs" style="color:' + MUTE + '">' + eh(formatDateOnly(todayIso())) + ' · إجمالي <b>' + sum.count + ' بند</b> متأخر عن موعد التسليم</div>' +
@@ -262,23 +262,30 @@
       if (slot) slot.remove();
       return;
     }
+    const alertsRow = $('hm-alerts-row');
     if (!slot) {
       slot = document.createElement('div');
       slot.id = 'p24-home-late-summary';
-      host.insertBefore(slot, host.firstChild);
+    }
+    if (alertsRow) {
+      if (slot.parentNode !== alertsRow) alertsRow.insertBefore(slot, alertsRow.firstChild);
+    } else {
+      const hero = host.querySelector('.hm-hero');
+      if (hero && hero.parentNode === host) hero.insertAdjacentElement('afterend', slot);
+      else if (slot.parentNode !== host) host.appendChild(slot);
     }
     slot.innerHTML =
-      '<div class="p24-box mb-3 flex flex-wrap items-center justify-between gap-3 text-xs" style="border-color:rgba(255,157,108,.4)">' +
-        '<div class="flex items-center gap-2.5">' +
-          '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.16);color:' + ACC + '"><i class="fa-solid fa-hourglass-half"></i></span>' +
-          '<div>' +
-            '<div class="font-bold text-sm">ملخص المتأخرات اليومي: لديك <span style="color:' + ACC + '">' + sum.count + ' بند</span> متأخر عن موعد التسليم</div>' +
-            '<div style="color:' + MUTE + '">أقدم تأخير: ' + sum.list[0].lateDays + ' يوم — يُنصح بمتابعتها وتحديث حالتها أولاً بأول</div>' +
+      '<div class="p24-box flex items-center justify-between gap-2.5 text-xs">' +
+        '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-bold" style="background:var(--ts-burgundy,#5e1927);color:#ffffff"><i class="fa-solid fa-hourglass-half"></i></span>' +
+          '<div class="min-w-0">' +
+            '<div class="font-bold text-xs text-ink dark:text-white truncate">متأخرات التسليم (<span style="color:' + ACC + '">' + sum.count + ' بند</span>)</div>' +
+            '<div class="text-[11px] truncate mt-0.5" style="color:' + MUTE + '">أقدم تأخير: ' + sum.list[0].lateDays + ' يوم — للمتابعة والتحديث</div>' +
           '</div>' +
         '</div>' +
-        '<div class="flex items-center gap-2">' +
-          '<button type="button" onclick="openDailyOverdueModal()" class="p24-btn-sec !py-1.5 !px-3">عرض الملخص</button>' +
-          '<button type="button" onclick="if(typeof openMyDayTab===\'function\')openMyDayTab(\'late\')" class="p24-btn-pri !py-1.5 !px-3">متابعة المتأخرات</button>' +
+        '<div class="flex items-center gap-1.5 shrink-0">' +
+          '<button type="button" onclick="openDailyOverdueModal()" class="p24-btn-sec !py-1.5 !px-2.5">الملخص</button>' +
+          '<button type="button" onclick="if(typeof openMyDayTab===\'function\')openMyDayTab(\'late\')" class="p24-btn-pri !py-1.5 !px-2.5">المتابعة</button>' +
         '</div>' +
       '</div>';
   }
@@ -429,7 +436,7 @@
     return '<div class="p24-box space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-3">' +
         '<div class="flex items-center gap-3">' +
-          '<div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl font-bold" style="background:rgba(255,157,108,.14);color:' + streakCol + ';border:1px solid ' + LINE + '">' +
+          '<div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl font-bold" style="background:var(--ts-burgundy-soft,#fdf2f4);color:' + streakCol + ';border:1px solid ' + LINE + '">' +
             '<span class="font-mono text-lg leading-none">' + m.streakDays + '</span>' +
             '<span class="text-[9px]">يوم</span>' +
           '</div>' +
@@ -438,7 +445,7 @@
               '<span>عدّاد أيام بدون متأخرات</span>' +
               (m.currentLateCount === 0
                 ? '<span class="p24-chip" style="background:rgba(95,211,179,.15);color:' + OK + '"><i class="fa-solid fa-check"></i>صفر متأخر</span>'
-                : '<span class="p24-chip" style="background:rgba(255,157,108,.15);color:' + ACC + '">' + m.currentLateCount + ' متأخر حالياً</span>') +
+                : '<span class="p24-chip" style="background:var(--ts-burgundy-soft,#fdf2f4);color:' + ACC + '">' + m.currentLateCount + ' متأخر حالياً</span>') +
             '</div>' +
             '<div class="text-xs mt-0.5" style="color:' + MUTE + '">' +
               (m.currentLateCount === 0
@@ -672,7 +679,7 @@
 
     pc.innerHTML =
       '<div style="direction:rtl;font-family:\'IBM Plex Sans Arabic\',Tahoma,sans-serif;color:#0f172a;padding:16px">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff7a3d;padding-bottom:10px;margin-bottom:14px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #036b29;padding-bottom:10px;margin-bottom:14px">' +
           '<div><div style="font-size:18px;font-weight:700">كشف العمولة الشهري — ' + eh(st.empName) + '</div>' +
           '<div style="font-size:12px;color:#475569">الشهر: ' + eh(st.monthTitle) + ' · تاريخ الطباعة: ' + eh(new Date().toLocaleString('ar-EG')) + '</div></div>' +
         '</div>' +

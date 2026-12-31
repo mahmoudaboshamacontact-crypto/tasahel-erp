@@ -95,18 +95,7 @@
       'color:var(--ck-acc);background:color-mix(in srgb,var(--ck-text) 8%,transparent);border:1px solid var(--ck-line);display:flex;align-items:center;justify-content:center}',
       '.ts-ck-gear:hover{background:var(--ck-acc);color:#fff}',
       /* تخطيط الرئيسية: الترحيب يمين والساعة شمال في صف واحد */
-      '@media(min-width:1100px){',
-      '#tab-home:not(.hidden){display:grid !important;grid-template-columns:minmax(0,1fr) 500px;column-gap:18px;row-gap:14px;align-items:start}',
-      '#tab-home>*{grid-column:1/-1;margin:0 !important}',
-      '#tab-home>.hm-hero{grid-column:1;grid-row:1;align-self:stretch}',
-      '#tab-home>#ts-ck{grid-column:2;grid-row:1;align-self:stretch}',
-      '#tab-home>.hm-hero .hm-kpi-box{padding:8px 10px !important;min-width:0}',
-      '#tab-home>.hm-hero .hm-kpi-box .font-mono{font-size:14px !important;white-space:nowrap}',
-      '#tab-home>.hm-hero .hm-kpi-box>div:first-child{font-size:10.5px !important;white-space:nowrap}',
-      '#tab-home>.hm-hero .grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px !important}',
-      '}',
-      '#tab-home>#ts-ck{margin-bottom:16px}',
-      '@media(min-width:1100px){#tab-home>#ts-ck{margin-bottom:0 !important}}',
+      /* Layout controlled cleanly by css/v1-theme-clean.css */
       /* لوحة الإعدادات */
       '#ts-ck-panel{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.6)}',
       '#ts-ck-panel .bx{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:#17120e;color:#f4efe9;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;direction:rtl;box-shadow:0 24px 60px rgba(0,0,0,.6)}',
@@ -281,7 +270,11 @@
   function setA(id, name, v) { var e = document.getElementById(id); if (e) e.setAttribute(name, v); }
 
   function tick(force) {
-    var el = widgetEl(); if (!el) return;
+    var el = widgetEl();
+    var dock = document.getElementById('hm-clock-dock');
+    if (!el && dock) { mount(); el = widgetEl(); }
+    if (!el) return;
+    if (dock && el.parentNode !== dock) dock.appendChild(el);
     if (document.hidden && !force) return;
     var t = cairoNow();
     // العقارب
@@ -377,24 +370,41 @@
   }
   window.setTsClockFormat = function (f) { change({ fmt: f === '24' ? '24' : '12' }); };
 
-  /* ---------------- التركيب في الرئيسية ---------------- */
+  /* ---------------- التركيب في الرئيسية (بجوار الترحيب في نفس الصف) ---------------- */
   function mount() {
-    var box = document.getElementById('tab-home'); if (!box) return;
+    var dock = document.getElementById('hm-clock-dock');
+    var box = dock || document.getElementById('tab-home');
+    if (!box) return;
     var el = widgetEl();
     if (!el) { el = document.createElement('div'); el.id = 'ts-ck'; built = ''; }
-    if (el.parentNode !== box || box.firstChild !== el) box.insertBefore(el, box.firstChild);
+    if (dock) {
+      if (el.parentNode !== dock) dock.appendChild(el);
+    } else if (el.parentNode !== box || box.firstChild !== el) {
+      box.insertBefore(el, box.firstChild);
+    }
     build(el); tick(true);
   }
 
-  /* renderHomeTab بيمسح #tab-home: نفصل نفس عنصر الساعة قبل الرسم ونرجّعه بعده (مفيش إعادة بناء = مفيش رمشة) */
+  /* الحفاظ على نفس عنصر الطقس والتاريخ بين إعادات رسم الرئيسية دون وميض */
   var origHome = window.renderHomeTab;
   if (typeof origHome === 'function') {
     window.renderHomeTab = function () {
-      var box = document.getElementById('tab-home'), el = widgetEl();
-      if (el && box && el.parentNode === box) box.removeChild(el);
+      var el = widgetEl();
+      if (el && el.parentNode) el.parentNode.removeChild(el);
       var r;
       try { r = origHome.apply(this, arguments); }
-      finally { try { var b2 = document.getElementById('tab-home'); if (el && b2) { if (!b2.contains(el)) b2.insertBefore(el, b2.firstChild); } else mount(); } catch (e) {} }
+      finally {
+        try {
+          var dock = document.getElementById('hm-clock-dock');
+          var b2 = dock || document.getElementById('tab-home');
+          if (el && b2) {
+            if (dock) dock.appendChild(el);
+            else if (!b2.contains(el)) b2.insertBefore(el, b2.firstChild);
+          } else {
+            mount();
+          }
+        } catch (e) {}
+      }
       return r;
     };
   }

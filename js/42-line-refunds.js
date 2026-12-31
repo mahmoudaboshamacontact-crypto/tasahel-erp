@@ -52,26 +52,26 @@
         border: 1px solid rgba(255, 107, 107, 0.38);
       }
       .rf-badge-partial {
-        background: rgba(255, 157, 108, 0.15);
-        color: var(--r-acc, #ff9d6c);
-        border: 1px solid rgba(255, 157, 108, 0.38);
+        background: var(--ts-burgundy-soft, #fdf2f4);
+        color: var(--r-acc, #036b29);
+        border: 1px solid var(--ts-burgundy-border, rgba(94, 25, 39, 0.18));
       }
       .rf-badge-pending {
         background: var(--r-card, rgba(127, 127, 127, 0.12));
         color: var(--r-mute, #a0978e);
-        border: 1px dashed var(--r-acc, #ff9d6c);
+        border: 1px dashed var(--r-acc, #036b29);
       }
       .rf-btn-trigger {
         display: inline-flex; align-items: center; gap: 5px;
         border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 700;
-        background: rgba(255, 157, 108, 0.12);
-        color: var(--r-acc, #ff9d6c);
+        background: var(--ts-burgundy-soft, #fdf2f4);
+        color: var(--r-acc, #036b29);
         border: 1px solid var(--r-line, rgba(255, 255, 255, 0.12));
         cursor: pointer; transition: opacity .15s ease, border-color .15s ease;
       }
       .rf-btn-trigger:hover {
-        border-color: var(--r-acc, #ff9d6c);
-        background: rgba(255, 157, 108, 0.2);
+        border-color: var(--r-acc, #036b29);
+        background: rgba(94, 25, 39, 0.16);
       }
       .rf-card-box {
         background: var(--r-card, rgba(255, 255, 255, 0.045));
@@ -104,12 +104,12 @@
         color: var(--r-mute, #8a8178);
       }
       .rf-kind-opt.on {
-        background: linear-gradient(135deg, var(--r-acc, #ff9d6c), var(--r-acc2, #ff7a3d));
+        background: linear-gradient(135deg, var(--r-acc, #036b29), var(--r-acc2, #025520));
         color: #1a1208; border-color: transparent;
       }
       .rf-pri-btn {
         border-radius: 12px; padding: 9px 16px; font-size: 12px; font-weight: 700;
-        background: linear-gradient(135deg, var(--r-acc, #ff9d6c), var(--r-acc2, #ff7a3d));
+        background: linear-gradient(135deg, var(--r-acc, #036b29), var(--r-acc2, #025520));
         color: #1a1208; border: 0; cursor: pointer;
       }
       .rf-ok-btn {
@@ -166,7 +166,7 @@
     const mode = (initialMode === 'keep' || initialMode === 'custom') ? initialMode : 'waive';
     return '<div class="rf-card-box space-y-2.5 text-xs" id="' + prefix + '-exec-box">' +
       '<div class="font-bold flex items-center justify-between gap-2">' +
-        '<span><i class="fa-solid fa-handshake ms-1" style="color:var(--r-acc,#ff9d6c)"></i>موقف حق المنفذ الخارجي</span>' +
+        '<span><i class="fa-solid fa-handshake ms-1" style="color:var(--r-acc,#036b29)"></i>موقف حق المنفذ الخارجي</span>' +
         '<span id="' + prefix + '-exec-max-lbl" class="font-mono text-[11px]" style="color:var(--r-mute,#a0978e)">المتاح: ' + formatCurrency(maxAmt) + '</span>' +
       '</div>' +
       '<div class="grid grid-cols-3 gap-1.5">' +
@@ -216,7 +216,7 @@
       } else {
         const d = Math.max(0, Math.min(maxAmt, Math.round(num(amtIn && amtIn.value) * 100) / 100));
         const rem = Math.max(0, Math.round((maxAmt - d) * 100) / 100);
-        if (sumEl) sumEl.innerHTML = 'يُخصم من المنفذ: <b class="font-mono" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(d) + '</b> · يحتفظ المنفذ بـ <b class="font-mono" style="color:var(--r-ok,#5fd3b3)">' + formatCurrency(rem) + '</b>.';
+        if (sumEl) sumEl.innerHTML = 'يُخصم من المنفذ: <b class="font-mono" style="color:var(--r-acc,#036b29)">' + formatCurrency(d) + '</b> · يحتفظ المنفذ بـ <b class="font-mono" style="color:var(--r-ok,#5fd3b3)">' + formatCurrency(rem) + '</b>.';
       }
     }
 
@@ -435,7 +435,7 @@
         s.approved.forEach(r => {
           linesInfo.push(
             '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">' +
-              '<span><b style="color:var(--r-acc,#ff9d6c)">' + (r.kind === 'full' ? 'استرداد كلي معتمد' : 'استرداد جزئي معتمد') + ':</b> الكمية ' + fmtNum(r.qty) + ' · المبلغ ' + formatCurrency(r.sales_amount) + (r.executor || l.executor ? ' · ' + formatExecDecisionLabel(r) : '') + '</span>' +
+              '<span><b style="color:var(--r-acc,#036b29)">' + (r.kind === 'full' ? 'استرداد كلي معتمد' : 'استرداد جزئي معتمد') + ':</b> الكمية ' + fmtNum(r.qty) + ' · المبلغ ' + formatCurrency(r.sales_amount) + (r.executor || l.executor ? ' · ' + formatExecDecisionLabel(r) : '') + '</span>' +
               '<span style="color:var(--r-mute,#a0978e)">السبب: ' + eh(r.reason || '—') + '</span>' +
             '</div>'
           );
@@ -443,7 +443,7 @@
         s.pending.forEach(r => {
           linesInfo.push(
             '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">' +
-              '<span><b style="color:var(--r-acc,#ff9d6c)">طلب استرداد معلّق:</b> الكمية ' + fmtNum(r.qty) + ' · السبب: ' + eh(r.reason || '—') + '</span>' +
+              '<span><b style="color:var(--r-acc,#036b29)">طلب استرداد معلّق:</b> الكمية ' + fmtNum(r.qty) + ' · السبب: ' + eh(r.reason || '—') + '</span>' +
               (isMgr()
                 ? '<span class="inline-flex items-center gap-1.5">' +
                     '<button type="button" onclick="event.stopPropagation();openDecideRefundModal(\'' + eh(r.id) + '\')" class="rf-ok-btn !py-0.5 !px-2 text-[10px]">مراجعة وموافقة/رفض</button>' +
@@ -452,7 +452,7 @@
             '</div>'
           );
         });
-        const summaryBox = '<div class="rounded-lg p-2 mt-1 space-y-1" style="background:var(--r-card,rgba(255,157,108,.07));border:1px solid var(--r-line,rgba(255,157,108,.25))">' + linesInfo.join('') + '</div>';
+        const summaryBox = '<div class="rounded-lg p-2 mt-1 space-y-1" style="background:var(--r-card,var(--ts-surface-2, #f6f7f6));border:1px solid var(--r-line,var(--ts-border, #e5e7eb))">' + linesInfo.join('') + '</div>';
         const lastClose = html.lastIndexOf('</div>');
         if (lastClose !== -1) {
           html = html.slice(0, lastClose) + summaryBox + html.slice(lastClose);
@@ -490,7 +490,7 @@
         '<div class="flex items-start justify-between gap-2 border-b pb-3" style="border-color:var(--r-line,rgba(127,127,127,.2))">' +
           '<div>' +
             '<div class="font-bold text-sm sm:text-base flex items-center gap-2">' +
-              '<i class="fa-solid fa-rotate-left" style="color:var(--r-acc,#ff9d6c)"></i>' +
+              '<i class="fa-solid fa-rotate-left" style="color:var(--r-acc,#036b29)"></i>' +
               '<span>' + (mgr ? 'تسجيل واعتماد استرداد بند' : 'طلب استرداد على بند خدمة') + '</span>' +
             '</div>' +
             '<div class="text-xs mt-0.5" style="color:var(--r-mute,#a0978e)">معاملة: <b class="font-mono" dir="ltr">' + eh(l.transaction_id || '—') + '</b> · العميل: <b>' + eh(l.client_name || '—') + '</b></div>' +
@@ -501,7 +501,7 @@
         '<div class="rf-card-box space-y-1.5 text-xs">' +
           '<div class="flex items-center justify-between"><span style="color:var(--r-mute,#a0978e)">الخدمة:</span><b>' + eh(l.service || '—') + '</b></div>' +
           '<div class="flex items-center justify-between"><span style="color:var(--r-mute,#a0978e)">الكمية المتاحة للاسترداد:</span><b class="font-mono">' + fmtNum(maxQty) + ' من ' + fmtNum(origQty) + '</b></div>' +
-          '<div class="flex items-center justify-between"><span style="color:var(--r-mute,#a0978e)">إجمالي البند المتبقي:</span><b class="font-mono" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(s.remSales) + '</b></div>' +
+          '<div class="flex items-center justify-between"><span style="color:var(--r-mute,#a0978e)">إجمالي البند المتبقي:</span><b class="font-mono" style="color:var(--r-acc,#036b29)">' + formatCurrency(s.remSales) + '</b></div>' +
           (hasExec ? '<div class="flex items-center justify-between"><span style="color:var(--r-mute,#a0978e)">المنفذ الخارجي:</span><b>' + eh(l.executor || 'محدد') + ' (' + formatCurrency(unitExec) + '/وحدة)</b></div>' : '') +
         '</div>' +
 
@@ -522,7 +522,7 @@
 
           '<div class="rf-card-box flex items-center justify-between text-xs">' +
             '<span style="color:var(--r-mute,#a0978e)">المبلغ المالي المسترد المتوقع:</span>' +
-            '<b id="rf-calc-sales" class="font-mono text-sm" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(canFull ? s.remSales : unitSales) + '</b>' +
+            '<b id="rf-calc-sales" class="font-mono text-sm" style="color:var(--r-acc,#036b29)">' + formatCurrency(canFull ? s.remSales : unitSales) + '</b>' +
           '</div>' +
 
           (mgr
@@ -668,7 +668,7 @@
         '<div class="flex items-start justify-between gap-2 border-b pb-3" style="border-color:var(--r-line,rgba(127,127,127,.2))">' +
           '<div>' +
             '<div class="font-bold text-sm sm:text-base flex items-center gap-2">' +
-              '<i class="fa-solid fa-gavel" style="color:var(--r-acc,#ff9d6c)"></i>' +
+              '<i class="fa-solid fa-gavel" style="color:var(--r-acc,#036b29)"></i>' +
               '<span>البتّ في طلب الاسترداد</span>' +
             '</div>' +
             '<div class="text-xs mt-0.5" style="color:var(--r-mute,#a0978e)">مقدّم الطلب: <b>' + eh(reqName) + '</b> · ' + eh(formatDateTime(r.requested_at)) + '</div>' +
@@ -680,7 +680,7 @@
           '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">المعاملة والعميل:</span><b>' + eh(l.client_name || '—') + ' (<span class="font-mono" dir="ltr">' + eh(l.transaction_id || ('#' + r.line_id)) + '</span>)</b></div>' +
           '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">الخدمة:</span><b>' + eh(l.service || '—') + '</b></div>' +
           '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">نوع الاسترداد والكمية:</span><b>' + (r.kind === 'full' ? 'استرداد كلي' : 'استرداد جزئي') + ' (×' + fmtNum(r.qty) + ')</b></div>' +
-          '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">المبلغ المسترد:</span><b class="font-mono" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(r.sales_amount) + '</b></div>' +
+          '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">المبلغ المسترد:</span><b class="font-mono" style="color:var(--r-acc,#036b29)">' + formatCurrency(r.sales_amount) + '</b></div>' +
           '<div class="flex justify-between"><span style="color:var(--r-mute,#a0978e)">تكلفة المنفذ على الجزء المسترد:</span><b class="font-mono">' + formatCurrency(r.exec_amount) + (l.executor ? ' (' + eh(l.executor) + ')' : '') + '</b></div>' +
           '<div class="pt-1 border-t" style="border-color:var(--r-line,rgba(127,127,127,.2))"><span style="color:var(--r-mute,#a0978e)">السبب المذكور:</span> <b class="block mt-0.5">' + eh(r.reason || '—') + '</b></div>' +
         '</div>' +
@@ -784,7 +784,7 @@
             '<span>العميل: <b>' + eh(l.client_name || '—') + '</b></span>' +
           '</div>' +
           '<div style="color:var(--r-mute,#a0978e)">' +
-            'المبلغ: <b class="font-mono" style="color:var(--r-acc,#ff9d6c)">' + formatCurrency(r.sales_amount) + '</b>' +
+            'المبلغ: <b class="font-mono" style="color:var(--r-acc,#036b29)">' + formatCurrency(r.sales_amount) + '</b>' +
             (l.executor ? ' · المنفذ: <b>' + eh(l.executor) + '</b> (' + formatCurrency(r.exec_amount) + ')' : '') +
             ' · طلب بواسطة: <b>' + eh(reqName) + '</b>' +
             ' · السبب: <b>' + eh(r.reason || '—') + '</b>' +
@@ -796,10 +796,10 @@
       '</div>';
     }).join('');
 
-    return '<div class="rf-card-box space-y-3 mb-4" style="border-color:rgba(255,157,108,.45)">' +
+    return '<div class="rf-card-box space-y-3 mb-4" style="border-color:var(--ts-border,#e5e7eb)">' +
       '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<div class="font-bold text-sm flex items-center gap-2">' +
-          '<span class="flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold" style="background:linear-gradient(135deg,var(--r-acc,#ff9d6c),var(--r-acc2,#ff7a3d));color:#1a1208"><i class="fa-solid fa-rotate-left"></i></span>' +
+          '<span class="flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold" style="background:linear-gradient(135deg,var(--r-acc,#036b29),var(--r-acc2,#025520));color:#1a1208"><i class="fa-solid fa-rotate-left"></i></span>' +
           '<span>صندوق طلبات الاسترداد المعلّقة للمدير (' + state.pending.length + ')</span>' +
         '</div>' +
         '<span class="text-[11px]" style="color:var(--r-mute,#a0978e)">راجع السبب وحدد موقف حق المنفذ قبل الاعتماد</span>' +
@@ -808,9 +808,70 @@
     '</div>';
   }
 
+  window.openRefundInboxModal = function () {
+    const m = $('rf-inbox-modal');
+    if (m) {
+      m.classList.remove('hidden');
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      else document.body.style.overflow = 'hidden';
+    }
+  };
+  window.closeRefundInboxModal = function () {
+    const m = $('rf-inbox-modal');
+    if (m) {
+      m.classList.add('hidden');
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      else document.body.style.overflow = '';
+    }
+  };
+
+  function buildHomeRefundTriggerHtml(fullHtml) {
+    if (!fullHtml) return '';
+    return '<div class="card hm-compact-trigger flex items-center justify-between gap-2.5 px-3.5 py-2.5 cursor-pointer" onclick="openRefundInboxModal()">' +
+      '<div class="flex items-center gap-2.5 min-w-0">' +
+        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white text-xs font-bold" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
+        '<div class="min-w-0">' +
+          '<div class="font-bold text-xs text-ink dark:text-white truncate">طلبات الاسترداد المعلّقة (' + state.pending.length + ')</div>' +
+          '<div class="text-[11px] truncate mt-0.5" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وحق المنفذ قبل الاعتماد</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" onclick="event.stopPropagation();openRefundInboxModal()" class="hm-modal-open-btn hm-modal-open-burgundy shrink-0"><i class="fa-solid fa-inbox text-[11px]"></i><span>مراجعة (' + state.pending.length + ')</span></button>' +
+    '</div>';
+  }
+
+  function mountRefundInboxModal(fullHtml) {
+    const oldModal = $('rf-inbox-modal');
+    const wasOpen = oldModal && !oldModal.classList.contains('hidden');
+    if (oldModal) oldModal.remove();
+    if (!fullHtml) {
+      if (typeof window.syncHomeModalScroll === 'function') window.syncHomeModalScroll();
+      return;
+    }
+    const modal = document.createElement('div');
+    modal.id = 'rf-inbox-modal';
+    modal.className = 'ts-home-modal' + (wasOpen ? '' : ' hidden');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'صندوق طلبات الاسترداد المعلّقة');
+    modal.onclick = function (ev) { if (ev.target === modal) window.closeRefundInboxModal(); };
+    modal.innerHTML =
+      '<div class="ts-home-modal-box">' +
+        '<div class="ts-home-modal-hdr">' +
+          '<div class="flex items-center gap-2.5">' +
+            '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
+            '<div><h3 class="font-bold text-sm text-ink dark:text-white">صندوق طلبات الاسترداد المعلّقة (' + state.pending.length + ')</h3><p class="text-[11px]" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وتحديد موقف حق المنفذ قبل الاعتماد</p></div>' +
+          '</div>' +
+          '<button type="button" onclick="closeRefundInboxModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>' +
+        '</div>' +
+        '<div class="ts-home-modal-body">' + fullHtml + '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+  }
+
   function renderPendingRefundBoxes() {
     injectStyle();
     const html = buildPendingBoxHtml();
+    mountRefundInboxModal(html);
     ['tab-home', 'tab-tx', 'tab-comm'].forEach(tabId => {
       const tab = $(tabId);
       if (!tab) return;
@@ -819,12 +880,32 @@
         if (slot) slot.remove();
         return;
       }
-      if (!slot) {
-        slot = document.createElement('div');
-        slot.id = tabId + '-rf-pending-slot';
-        tab.insertBefore(slot, tab.firstChild);
+      if (tabId === 'tab-home') {
+        const alertsRow = $('hm-alerts-row');
+        const teamTrigger = $('hm-team-trigger');
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = 'tab-home-rf-pending-slot';
+        }
+        if (alertsRow) {
+          if (slot.parentNode !== alertsRow) {
+            if (teamTrigger && teamTrigger.parentNode === alertsRow) alertsRow.insertBefore(slot, teamTrigger);
+            else alertsRow.appendChild(slot);
+          }
+        } else {
+          const hero = tab.querySelector('.hm-hero');
+          if (hero && hero.parentNode === tab) hero.insertAdjacentElement('afterend', slot);
+          else if (slot.parentNode !== tab) tab.appendChild(slot);
+        }
+        slot.innerHTML = buildHomeRefundTriggerHtml(html);
+      } else {
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = tabId + '-rf-pending-slot';
+          tab.insertBefore(slot, tab.firstChild);
+        }
+        slot.innerHTML = html;
       }
-      slot.innerHTML = html;
     });
   }
 

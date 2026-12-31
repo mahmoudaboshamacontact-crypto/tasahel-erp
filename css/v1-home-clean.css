@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Tasahel ERP V1 — Executive Home Screen (#tab-home) & Full-Viewport Modals
+   Patch 2.3: Zero-Scroll Desktop Home, Exact Section Order, Body-Mounted Modals
+   Standards: no-slop-ui (R1 Utility, 8–12px radii, zero glow/bounce),
+              hallmark Floor, emilkowalski/skills (100dvh, pointer-gated hover).
+   ========================================================================== */
+
+/* 1. Full-Width Desktop Container (Zero Wasted Side Margins) */
+#app > main {
+  max-width: 100% !important;
+  padding: 12px 24px 20px !important;
+}
+
+@media (max-width: 767px) {
+  #app > main {
+    padding: 12px 14px 84px !important;
+  }
+}
+
+/* 2. Exact Top-to-Bottom Flow inside #tab-home */
+#tab-home:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+/* 3. Hero Row: Greeting (Right) + Compact Single-Line Weather/Date Chip (Left) */
+html:not(.dark) body.reels #tab-home .hm-hero,
+html.dark body.reels #tab-home .hm-hero,
+#tab-home .hm-hero {
+  order: 1;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+#tab-home .hm-hero-top {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 16px !important;
+}
+
+html:not(.dark) body.reels #tab-home .hm-hero h1,
+html.dark body.reels #tab-home .hm-hero h1,
+#tab-home .hm-hero h1 {
+  font-size: 1.35rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: var(--ts-brand) !important;
+  letter-spacing: -0.01em !important;
+}
+
+html:not(.dark) body.reels #tab-home .hm-hero h1 .r-acc,
+html.dark body.reels #tab-home .hm-hero h1 .r-acc {
+  color: var(--ts-brand) !important;
+}
+
+html:not(.dark) body.reels #tab-home .hm-hero p,
+html.dark body.reels #tab-home .hm-hero p {
+  color: var(--ts-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  margin-top: 2px !important;
+}
+
+/* Compact Weather / Date / Hijri Chip Docked Beside Greeting */
+#tab-home .hm-clock-dock {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+#tab-home #ts-ck {
+  width: fit-content !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 5px 10px !important;
+  border-radius: var(--ts-r-md) !important;
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  box-shadow: var(--ts-shadow-sm) !important;
+  color: var(--ts-text) !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#tab-home #ts-ck .ts-ck-grid {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#tab-home #ts-ck .ts-ck-an,
+#tab-home #ts-ck .ts-ck-time,
+#tab-home #ts-ck .ts-ck-gear,
+#tab-home #ts-ck .ts-ck-hij svg {
+  display: none !important;
+}
+
+#tab-home #ts-ck .ts-ck-mid,
+#tab-home #ts-ck .ts-ck-card {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+#tab-home #ts-ck .ts-ck-card .wi { width: 18px !important; height: 18px !important; }
+#tab-home #ts-ck .ts-ck-temp { font-size: 12.5px !important; font-weight: 800 !important; color: var(--ts-text) !important; }
+#tab-home #ts-ck .ts-ck-sub,
+#tab-home #ts-ck .ts-ck-loc { font-size: 11px !important; font-weight: 600 !important; color: var(--ts-muted) !important; }
+
+#tab-home #ts-ck .ts-ck-date {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  color: var(--ts-text) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: var(--ts-r-sm) !important;
+}
+
+#tab-home #ts-ck .ts-ck-date svg { color: var(--ts-brand) !important; }
+
+#tab-home #ts-ck .ts-ck-hij {
+  margin-top: 0 !important;
+  padding: 2px 8px !important;
+  border-radius: var(--ts-r-sm) !important;
+  background: var(--ts-brand-soft) !important;
+  border: 0 !important;
+  gap: 6px !important;
+}
+
+#tab-home #ts-ck .ts-ck-hij .y,
+#tab-home #ts-ck .ts-ck-hij .dm {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--ts-brand) !important;
+}
+
+/* 4. 6 Full-Width KPI Cards */
+html:not(.dark) body.reels #tab-home .hm-hero .grid,
+html.dark body.reels #tab-home .hm-hero .grid,
+#tab-home .hm-hero .grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+@media (min-width: 768px) {
+  html:not(.dark) body.reels #tab-home .hm-hero .grid,
+  html.dark body.reels #tab-home .hm-hero .grid,
+  #tab-home .hm-hero .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1180px) {
+  html:not(.dark) body.reels #tab-home .hm-hero .grid,
+  html.dark body.reels #tab-home .hm-hero .grid,
+  #tab-home .hm-hero .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+
+html:not(.dark) body.reels #tab-home .hm-kpi-box,
+html.dark body.reels #tab-home .hm-kpi-box,
+#tab-home .hm-kpi-box {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  border-inline-start: 3px solid var(--ts-brand) !important;
+  border-radius: var(--ts-r-md) !important;
+  padding: 12px 14px !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  text-align: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  transition: border-color 140ms var(--ts-ease) !important;
+}
+
+html:not(.dark) body.reels #tab-home .hm-kpi-box > div:first-child,
+html.dark body.reels #tab-home .hm-kpi-box > div:first-child {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--ts-muted) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html:not(.dark) body.reels #tab-home .hm-kpi-box > div:nth-child(2),
+html.dark body.reels #tab-home .hm-kpi-box > div:nth-child(2),
+#tab-home .hm-kpi-box > div.text-base {
+  font-size: 1.15rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ts-text) !important;
+  white-space: nowrap !important;
+  margin-top: 0 !important;
+}
+
+#tab-home .hm-kpi-box[onclick*="late"] { border-inline-start-color: var(--ts-burgundy) !important; }
+#tab-home .hm-kpi-box[onclick*="late"] > div:nth-child(2),
+#tab-home .hm-kpi-box[onclick*="late"] i { color: var(--ts-burgundy) !important; }
+
+#tab-home .hm-kpi-box.hm-ready > div:nth-child(2),
+#tab-home .hm-kpi-box.hm-done > div:nth-child(2) { color: var(--ts-brand) !important; }
+
+/* 5. Single-Row Alerts & Modal Trigger Bar */
+#tab-home #hm-alerts-row {
+  order: 2;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+
+#tab-home #hm-alerts-row > :empty { display: none !important; }
+
+#tab-home #p24-home-late-summary {
+  display: flex !important;
+  align-items: center !important;
+  background: var(--ts-burgundy-soft) !important;
+  border: 1px solid var(--ts-burgundy-border) !important;
+  border-radius: var(--ts-r-md) !important;
+  padding: 10px 14px !important;
+  box-shadow: none !important;
+}
+
+#tab-home #p24-home-late-summary > .p24-box {
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+#tab-home #p24-home-late-summary .p24-btn-sec {
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-sm) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+#tab-home #p24-home-late-summary .p24-btn-pri {
+  background: var(--ts-burgundy) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: var(--ts-r-sm) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+#tab-home #tab-home-rf-pending-slot {
+  display: flex !important;
+}
+
+#tab-home #tab-home-rf-pending-slot > .hm-compact-trigger,
+#tab-home #hm-team-trigger {
+  width: 100% !important;
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-md) !important;
+  box-shadow: var(--ts-shadow-sm) !important;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
+}
+
+.hm-modal-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--ts-r-sm);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--ts-brand-soft);
+  color: var(--ts-brand);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+
+.hm-modal-open-burgundy {
+  background: var(--ts-burgundy-soft);
+  color: var(--ts-burgundy);
+}
+
+/* 6. 3 Performance Cards (.fl-stage-wrap) */
+#tab-home .fl-stage-wrap { order: 3; }
+
+#tab-home .fl-deck-grid {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+@media (min-width: 900px) {
+  #tab-home .fl-deck-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+html:not(.dark) body.reels #tab-home .fl-card,
+html.dark body.reels #tab-home .fl-card {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  transition: border-color 140ms var(--ts-ease) !important;
+}
+
+#tab-home .tx-ring-fg {
+  filter: none !important;
+  stroke: var(--ts-brand) !important;
+}
+
+#tab-home .tx-ring-bg { stroke: var(--ts-surface-2) !important; }
+
+#tab-home .fl-card .ts-bar-brand {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+}
+
+#tab-home .fl-card .ts-bar-burgundy {
+  background: var(--ts-burgundy) !important;
+  background-image: none !important;
+}
+
+.hm-badge-burgundy {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--ts-burgundy-soft);
+  border: 1px solid var(--ts-burgundy-border);
+  color: var(--ts-burgundy);
+}
+
+#tab-home [class*="bg-violet"],
+#tab-home [class*="bg-purple"] {
+  background: var(--ts-brand-soft) !important;
+  border-color: transparent !important;
+  color: var(--ts-brand) !important;
+}
+
+#tab-home [class*="text-violet"],
+#tab-home [class*="text-purple"] {
+  color: var(--ts-brand) !important;
+}
+
+/* 7. Full-Viewport Body-Mounted Modals (100vw x 100dvh, Zero Clipping) */
+.ts-home-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 9990 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.ts-home-modal.hidden { display: none !important; }
+
+.ts-home-modal-box {
+  width: 100%;
+  max-width: 960px;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ts-surface);
+  color: var(--ts-text);
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-r-lg);
+  box-shadow: var(--ts-shadow-md);
+  overflow: hidden;
+}
+
+.ts-home-modal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ts-border);
+  background: var(--ts-surface);
+  flex-shrink: 0;
+}
+
+.ts-home-modal-close {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ts-r-sm);
+  border: 1px solid var(--ts-border);
+  background: var(--ts-surface-2);
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition: border-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+
+.ts-home-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+/* Team Status Cards Inside Body-Mounted Modal */
+#hm-team-modal .hm-emp-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-md) !important;
+  padding: 11px 13px !important;
+  box-shadow: none !important;
+}
+
+/* Clean Refund List Inside Body-Mounted Modal */
+#rf-inbox-modal .rf-card-box {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#rf-inbox-modal .rf-card-box > div:first-child { display: none !important; }
+
+/* 8. Calm Floating Action Buttons */
+.ai-fab,
+#ts-ai-btn {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border: 2px solid var(--ts-surface) !important;
+  box-shadow: var(--ts-shadow-md) !important;
+}
+
+/* 9. Pointer-Gated Hover States */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.dark) body.reels #tab-home .hm-kpi-box:hover,
+  html.dark body.reels #tab-home .hm-kpi-box:hover {
+    border-color: var(--ts-border-strong) !important;
+    border-inline-start-color: var(--ts-brand) !important;
+    transform: none !important;
+  }
+
+  #tab-home .hm-kpi-box[onclick*="late"]:hover {
+    border-inline-start-color: var(--ts-burgundy) !important;
+  }
+
+  #tab-home .hm-compact-trigger:hover {
+    border-color: var(--ts-brand) !important;
+    background: var(--ts-surface-2) !important;
+  }
+
+  .hm-modal-open-btn:hover {
+    background: var(--ts-brand);
+    color: var(--ts-brand-ink);
+  }
+
+  .hm-modal-open-burgundy:hover {
+    background: var(--ts-burgundy);
+    color: #ffffff;
+  }
+
+  html:not(.dark) body.reels #tab-home .fl-card:hover,
+  html.dark body.reels #tab-home .fl-card:hover {
+    transform: none !important;
+    border-color: var(--ts-border-strong) !important;
+  }
+
+  .ts-home-modal-close:hover {
+    color: var(--ts-danger);
+    border-color: var(--ts-danger);
+  }
+
+  .ai-fab:hover,
+  #ts-ai-btn:hover {
+    background: var(--ts-brand-hover) !important;
+    transform: none !important;
+  }
+}
+
+/* 10. Executive Bottom Operations Row (#hm-ops-row — Pipeline + Daily Focus Queue) */
+#tab-home #hm-ops-row {
+  order: 4;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 1024px) {
+  #tab-home #hm-ops-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; }
+}
+.hm-ops-card {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+.hm-badge-brand {
+  display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 10px;
+  font-size: 10.5px; font-weight: 700; background: var(--ts-brand-soft); color: var(--ts-brand);
+}
+.hm-stage-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+@media (min-width: 1280px) {
+  .hm-stage-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.hm-stage-pill {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 10px 12px; border-radius: var(--ts-r-md); border: 1px solid var(--ts-border);
+  background: var(--ts-surface-2); text-align: start; cursor: pointer;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease);
+}
+.hm-stage-burgundy { border-inline-start: 3px solid var(--ts-burgundy); background: var(--ts-burgundy-soft); }
+.hm-stage-brand { border-inline-start: 3px solid var(--ts-brand); background: var(--ts-brand-soft); }
+.hm-stage-neutral { border-inline-start: 3px solid var(--ts-border-strong); }
+.hm-stage-muted { border-inline-start: 3px solid var(--ts-border); }
+.hm-stage-lbl { font-size: 11px; font-weight: 700; color: var(--ts-muted); white-space: nowrap; }
+.hm-stage-cnt { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ts-text); }
+.hm-stage-burgundy .hm-stage-cnt { color: var(--ts-burgundy); }
+.hm-stage-brand .hm-stage-cnt { color: var(--ts-brand); }
+.hm-stage-sum { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ts-text); white-space: nowrap; }
+.hm-sla-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding-top: 10px; border-top: 1px solid var(--ts-border);
+}
+.hm-sla-track { flex: 1; height: 7px; border-radius: 999px; background: var(--ts-surface-2); overflow: hidden; min-width: 80px; }
+.hm-sla-fill { height: 100%; border-radius: 999px; background: var(--ts-brand); }
+.hm-ops-link {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+  border-radius: var(--ts-r-sm); border: 1px solid var(--ts-border);
+  background: var(--ts-surface-2); color: var(--ts-text); font-size: 11px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+.hm-ops-link-pri { background: var(--ts-brand-soft); border-color: transparent; color: var(--ts-brand); }
+.hm-focus-list { display: flex; flex-direction: column; gap: 6px; }
+.hm-focus-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 11px; border-radius: var(--ts-r-sm);
+  border: 1px solid var(--ts-border); background: var(--ts-surface-2);
+  cursor: pointer; transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease);
+}
+.hm-focus-badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: var(--ts-burgundy-soft); color: var(--ts-burgundy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hm-stage-pill:hover, .hm-focus-row:hover { border-color: var(--ts-border-strong); background: var(--ts-surface); }
+  .hm-ops-link-pri:hover { background: var(--ts-brand); color: var(--ts-brand-ink); }
+}

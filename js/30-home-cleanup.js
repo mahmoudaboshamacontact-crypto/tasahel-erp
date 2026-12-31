@@ -28,7 +28,7 @@
           if (s === 'Delivered' && dayKey(o.received_at || o.created_at) === tk) done++;
         });
       } catch (e) {}
-      grid.insertAdjacentHTML('beforeend', kpi('جاهزة للتسليم', ready + ' معاملة', 'hm-ready') + kpi('سُلّمت اليوم', done + ' معاملة', 'hm-done'));
+      grid.insertAdjacentHTML('beforeend', kpi('جاهزة للتسليم', ready + ' معاملة', 'hm-ready') + kpi('المُنجَز اليوم', done + ' معاملة', 'hm-done'));
     }
   }
   window.renderHomeTab = function () {
