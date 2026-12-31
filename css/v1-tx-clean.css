@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Tasahel ERP V1 — Executive Transactions Screen (#tab-tx) & Modal (#tx-modal)
+   Patch 3: Pure White + Tasahel Green (#036b29) + Burgundy (#5e1927)
+   Standards: no-slop-ui (R1 Utility, 8–12px radii, zero glow/bounce),
+              hallmark Floor, emilkowalski/skills (100dvh, pointer-gated hover),
+              affectui (--aui-* calm filter chips).
+   ========================================================================== */
+
+/* 1. Header Action Buttons inside #tab-tx */
+#tab-tx .btn-neo-pri {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border: 1px solid var(--ts-brand) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+  padding: 7px 14px !important;
+  font-weight: 700 !important;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
+}
+
+#tab-tx .btn-neo-sec {
+  background: var(--ts-surface) !important;
+  background-image: none !important;
+  color: var(--ts-text) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+  padding: 7px 13px !important;
+  font-weight: 600 !important;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease) !important;
+}
+
+/* 2. Status KPI Strip (#ts-tx-kpi-5-container — 8 Executive Cards) */
+#tab-tx #ts-tx-kpi-5-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 768px) {
+  #tab-tx #ts-tx-kpi-5-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  #tab-tx #ts-tx-kpi-5-container {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  }
+}
+
+#tab-tx .ts-kpi-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 11px 12px !important;
+  border-radius: var(--ts-r-md) !important;
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-inline-start: 3px solid var(--ts-border-strong) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+  text-align: start !important;
+  cursor: pointer;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
+}
+
+#tab-tx .ts-kpi-card.ts-kpi-brand { border-inline-start-color: var(--ts-brand) !important; }
+#tab-tx .ts-kpi-card.ts-kpi-burgundy { border-inline-start-color: var(--ts-burgundy) !important; }
+#tab-tx .ts-kpi-card.ts-kpi-muted { border-inline-start-color: var(--ts-border) !important; }
+
+#tab-tx .ts-kpi-card.active {
+  border-color: var(--ts-brand) !important;
+  border-inline-start-color: var(--ts-brand) !important;
+  background: var(--ts-brand-soft) !important;
+  box-shadow: none !important;
+}
+
+#tab-tx .ts-kpi-card.ts-kpi-burgundy.active {
+  border-color: var(--ts-burgundy) !important;
+  border-inline-start-color: var(--ts-burgundy) !important;
+  background: var(--ts-burgundy-soft) !important;
+}
+
+#tab-tx .ts-kpi-title {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--ts-text) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#tab-tx .ts-kpi-title i { color: var(--ts-muted) !important; font-size: 11px; }
+#tab-tx .ts-kpi-brand .ts-kpi-title i { color: var(--ts-brand) !important; }
+#tab-tx .ts-kpi-burgundy .ts-kpi-title i { color: var(--ts-burgundy) !important; }
+
+#tab-tx .ts-kpi-sub {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: var(--ts-muted) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#tab-tx .ts-kpi-num {
+  font-size: 1.25rem !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ts-text) !important;
+  margin-top: 2px !important;
+}
+
+#tab-tx .ts-kpi-burgundy .ts-kpi-num { color: var(--ts-burgundy) !important; }
+#tab-tx .ts-kpi-brand .ts-kpi-num { color: var(--ts-brand) !important; }
+
+/* 3. Search Bar, Employee Selector & Calm Filter Chips */
+#tab-tx #recent-q {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-text) !important;
+  height: 36px !important;
+  transition: border-color 140ms var(--ts-ease), background-color 140ms var(--ts-ease) !important;
+}
+
+#tab-tx #recent-q:focus {
+  background: var(--ts-surface) !important;
+  border-color: var(--ts-brand) !important;
+  box-shadow: none !important;
+}
+
+#tab-tx #tx-emp-filter-wrap {
+  height: 36px !important;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-sm) !important;
+  color: var(--ts-text) !important;
+  padding: 0 10px !important;
+}
+
+#tab-tx #tx-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px !important;
+}
+
+#tab-tx #tx-status-chips .tx-flt-chip {
+  height: 30px;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease), color 140ms var(--ts-ease) !important;
+}
+
+#tab-tx #tx-status-chips .tx-flt-chip.on {
+  background: var(--ts-brand) !important;
+  border-color: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+#tab-tx #tx-status-chips .tx-flt-chip[data-txf="late"] {
+  color: var(--ts-burgundy) !important;
+  border-color: var(--ts-burgundy-border) !important;
+}
+
+#tab-tx #tx-status-chips .tx-flt-chip[data-txf="late"].on {
+  background: var(--ts-burgundy) !important;
+  border-color: var(--ts-burgundy) !important;
+  color: #ffffff !important;
+}
+
+#tab-tx .tx-mode-btn {
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+
+#tab-tx .tx-mode-on {
+  background: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+
+#tab-tx .tx-mode-off {
+  background: transparent !important;
+  color: var(--ts-muted) !important;
+}
+
+/* 4. Executive Transactions Table */
+#tab-tx #tx-list-col {
+  border-radius: var(--ts-r-lg) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+
+#tab-tx table thead {
+  background: var(--ts-surface-2) !important;
+  border-bottom: 1px solid var(--ts-border) !important;
+}
+
+#tab-tx table thead th {
+  padding: 11px 12px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--ts-muted) !important;
+  white-space: nowrap;
+}
+
+#tab-tx #recent-table-body tr {
+  border-color: var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  transition: background-color 120ms var(--ts-ease);
+}
+
+#tab-tx #recent-table-body tr.tx-row-selected {
+  background: var(--ts-brand-soft) !important;
+}
+
+#tab-tx #recent-table-body td {
+  padding: 11px 12px !important;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+/* Calm 3px Status Indicators (Removes Legacy Neon Box-Shadow Glow) */
+#tab-tx #recent-table-body tr[data-st-bar="late"] > td:first-child { box-shadow: inset -3px 0 0 var(--ts-burgundy) !important; }
+#tab-tx #recent-table-body tr[data-st-bar="prog"] > td:first-child { box-shadow: inset -3px 0 0 var(--ts-border-strong) !important; }
+#tab-tx #recent-table-body tr[data-st-bar="ready"] > td:first-child { box-shadow: inset -3px 0 0 var(--ts-brand) !important; }
+#tab-tx #recent-table-body tr[data-st-bar="done"] > td:first-child { box-shadow: inset -3px 0 0 var(--ts-brand) !important; }
+
+#tab-tx .rc-tx-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  color: var(--ts-text) !important;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+#tab-tx .rc-svc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  font-size: 11.5px !important;
+  color: var(--ts-text) !important;
+}
+
+#tab-tx .rc-svc-qty {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ts-brand) !important;
+}
+
+#tab-tx .rc-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: 6px !important;
+  color: var(--ts-muted) !important;
+}
+
+#tab-tx .tx-act-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ts-r-sm);
+  border: 1px solid var(--ts-border);
+  background: var(--ts-surface-2);
+  color: var(--ts-muted);
+  cursor: pointer;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+
+#tab-tx .tx-act-btn-pri {
+  background: var(--ts-brand-soft);
+  border-color: transparent;
+  color: var(--ts-brand);
+}
+
+/* 5. Mobile Cards & Calm Status Bars */
+#recent-cards-container > [data-st-bar]::before {
+  box-shadow: none !important;
+  width: 3px !important;
+}
+
+#recent-cards-container > [data-st-bar="late"]::before { background: var(--ts-burgundy) !important; }
+#recent-cards-container > [data-st-bar="prog"]::before { background: var(--ts-border-strong) !important; }
+#recent-cards-container > [data-st-bar="ready"]::before,
+#recent-cards-container > [data-st-bar="done"]::before { background: var(--ts-brand) !important; }
+
+#recent-cards-container > [data-st-bar="late"] {
+  border-color: var(--ts-burgundy-border) !important;
+}
+
+#recent-cards-container .tx-card-sel {
+  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand-soft) !important;
+}
+
+#tab-tx .tx-detail-btn {
+  padding: 5px 11px;
+  border-radius: var(--ts-r-sm);
+  background: var(--ts-brand);
+  color: var(--ts-brand-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+
+/* 6. Side Inspector & Transaction Details Modal (#tx-modal) */
+#tx-inspector-panel {
+  border-radius: var(--ts-r-lg) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  box-shadow: var(--ts-card-shadow) !important;
+}
+
+#tx-modal {
+  height: 100dvh !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#tx-modal > div {
+  background: var(--ts-surface) !important;
+  border: 1px solid var(--ts-border) !important;
+  border-radius: var(--ts-r-lg) !important;
+  box-shadow: var(--ts-shadow-md) !important;
+  max-height: 90dvh !important;
+}
+
+#tx-modal > div > div:first-child,
+#tx-modal > div > div:last-child {
+  background: var(--ts-surface-2) !important;
+  border-color: var(--ts-border) !important;
+}
+
+#tx-modal-actions-left > button#tx-save-btn {
+  background: var(--ts-brand) !important;
+  background-image: none !important;
+  color: var(--ts-brand-ink) !important;
+  border: 1px solid var(--ts-brand) !important;
+  border-radius: var(--ts-r-sm) !important;
+  box-shadow: none !important;
+}
+
+#tx-modal-actions-left > button.tx-edit-btn {
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  border: 1px solid var(--ts-border-strong) !important;
+  border-radius: var(--ts-r-sm) !important;
+}
+
+/* 7. Pointer-Gated Hover States */
+@media (hover: hover) and (pointer: fine) {
+  #tab-tx .btn-neo-pri:hover { background: var(--ts-brand-hover) !important; transform: none !important; }
+  #tab-tx .btn-neo-sec:hover { background: var(--ts-surface-2) !important; border-color: var(--ts-border-strong) !important; transform: none !important; }
+  #tab-tx .ts-kpi-card:hover { border-color: var(--ts-border-strong) !important; transform: none !important; }
+  #tab-tx #tx-status-chips .tx-flt-chip:not(.on):hover { background: var(--ts-surface-2) !important; color: var(--ts-text) !important; }
+  #tab-tx #recent-table-body tr:not(.tx-row-selected):hover { background: var(--ts-surface-2) !important; }
+  #tab-tx .rc-tx-pill:hover { border-color: var(--ts-brand) !important; color: var(--ts-brand) !important; }
+  #tab-tx .tx-act-btn:hover { border-color: var(--ts-brand); color: var(--ts-brand); background: var(--ts-brand-soft); }
+  #tab-tx .tx-act-btn-pri:hover { background: var(--ts-brand); color: var(--ts-brand-ink); }
+}
+
+/* 8. Mobile Input Zoom Guard */
+@media (max-width: 767px) {
+  #tab-tx #recent-q,
+  #tab-tx #tx-emp-filter-wrap select {
+    font-size: 16px !important;
+  }
+}

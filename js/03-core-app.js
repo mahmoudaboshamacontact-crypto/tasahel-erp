@@ -994,7 +994,7 @@ function renderRecentRequests(){
   }
   if(typeof window.renderTxStatusKpiCards==='function')try{window.renderTxStatusKpiCards();}catch(e){}
 
-  const on='rounded-lg px-2.5 py-1 text-xs font-semibold bg-white dark:bg-violet-600 text-brand-700 dark:text-white shadow-xs',off='rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500';
+  const on='tx-mode-btn tx-mode-on',off='tx-mode-btn tx-mode-off';
   if($('rm-all'))$('rm-all').className=recentMode==='all'?on:off;
   if($('rm-today'))$('rm-today').className=recentMode==='today'?on:off;
   if($('recent-count'))$('recent-count').textContent=list.length+' معاملة'+(list.length>RLIM()?' (أحدث '+RLIM()+')':'');
@@ -1039,8 +1039,8 @@ function renderRecentRequests(){
       '<td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col items-start gap-1">'+sts(o)+'</div></td>'+
       '<td class="px-3 py-3 whitespace-nowrap">'+formatDateSplit(o.received_at||o.created_at)+'</td>'+
       '<td class="px-3 py-3 text-center whitespace-nowrap"><div class="inline-flex items-center justify-center gap-1.5">'+
-        '<button type="button" '+at(o.transaction_id)+' class="p-2 rounded-lg bg-slate-100/80 dark:bg-white/10 text-slate-600 dark:text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition" title="التفاصيل"><i class="fa-solid fa-eye text-xs"></i></button>'+
-        '<button type="button" data-tx="'+escapeHtml(o.transaction_id)+'" onclick="event.stopPropagation();printTxReceipt(this.dataset.tx)" class="p-2 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-300 hover:bg-violet-500/25 transition" title="طباعة إيصال"><i class="fa-solid fa-print text-xs"></i></button>'+
+        '<button type="button" '+at(o.transaction_id)+' class="tx-act-btn" title="عرض التفاصيل"><i class="fa-solid fa-eye text-xs"></i></button>'+
+        '<button type="button" data-tx="'+escapeHtml(o.transaction_id)+'" onclick="event.stopPropagation();printTxReceipt(this.dataset.tx)" class="tx-act-btn tx-act-btn-pri" title="طباعة الإيصال"><i class="fa-solid fa-print text-xs"></i></button>'+
       '</div></td></tr>';
     }).join('');
   }
@@ -1049,10 +1049,10 @@ function renderRecentRequests(){
     $('recent-cards-container').innerHTML=shown.map(function(o){
       const isSel=!!selectedInspectorTx&&String(o.transaction_id)===String(selectedInspectorTx);
       const chips=o.lines.map(l=>'<div class="rc-svc-pill w-full"><span class="rc-svc-name">'+escapeHtml(l.service||'—')+'</span><span class="rc-svc-qty" dir="ltr">×'+fmtNum(l.qty)+'</span></div>').join('');
-      return '<div data-tx="'+escapeHtml(o.transaction_id)+'" onclick="selectTxForInspector(\''+escapeHtml(o.transaction_id)+'\',true)" class="card lift w-full p-3.5 text-start block cursor-pointer '+(isSel?'ring-2 ring-violet-500':'')+'">'+
+      return '<div data-tx="'+escapeHtml(o.transaction_id)+'" onclick="selectTxForInspector(\''+escapeHtml(o.transaction_id)+'\',true)" class="card w-full p-3.5 text-start block cursor-pointer tx-mob-card '+(isSel?'tx-card-sel':'')+'">'+
       '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-ink dark:text-white leading-snug">'+escapeHtml(o.client_name)+'</div><div class="mt-1 flex items-center gap-2 text-[11px] text-slate-400" dir="ltr"><span class="rc-tx-pill !py-0.5 !px-2 !text-[11px]">'+escapeHtml(o.transaction_id)+'</span>'+(o.phone?'<span>'+escapeHtml(o.phone)+'</span>':'')+'</div></div><div class="flex shrink-0 flex-wrap justify-end gap-1">'+sts(o)+'</div></div>'+
       '<div class="mt-2.5 flex flex-col gap-1.5">'+chips+'</div>'+
-      '<div class="mt-2.5 flex items-end justify-between gap-2 border-t border-slate-100 dark:border-white/10 pt-2.5"><div class="min-w-0 text-[11px] text-slate-400"><div class="truncate font-medium">'+escapeHtml(o.employee||'—')+(o.receiver?' ← '+escapeHtml(o.receiver):'')+'</div><div>'+formatDateTime(o.received_at||o.created_at)+'</div></div><div class="flex items-center gap-2"><span class="font-bold text-xs sm:text-sm text-brand-600 dark:text-violet-300 whitespace-nowrap">'+formatCurrency(o.grand_total)+'</span><button type="button" '+at(o.transaction_id)+' class="px-2.5 py-1 rounded-lg bg-violet-600 text-white text-[11px] font-bold">التفاصيل</button></div></div></div>';
+      '<div class="mt-2.5 flex items-end justify-between gap-2 border-t border-slate-100 dark:border-white/10 pt-2.5"><div class="min-w-0 text-[11px] text-slate-400"><div class="truncate font-medium">'+escapeHtml(o.employee||'—')+(o.receiver?' ← '+escapeHtml(o.receiver):'')+'</div><div>'+formatDateTime(o.received_at||o.created_at)+'</div></div><div class="flex items-center gap-2"><span class="font-bold text-xs sm:text-sm font-mono whitespace-nowrap" style="color:var(--ts-brand,#036b29)">'+formatCurrency(o.grand_total)+'</span><button type="button" '+at(o.transaction_id)+' class="tx-detail-btn">التفاصيل</button></div></div></div>';
     }).join('');
   }
 
@@ -1275,8 +1275,8 @@ function openTxModal(tx){
   const o=groupedOrders.find(x=>x.transaction_id===tx);if(!o)return;
   openTxCurrent=tx;txDirty=false;
   const curSt=getOrderStatus(o),late=isOrderLate(o),orderPct=getOrderPct(o);
-  $('tx-modal-title').textContent='معاملة: '+o.client_name;$('tx-modal-subtitle').textContent='Request ID: '+o.transaction_id;
-  const info=[['Request ID',o.transaction_id,'<span class="font-mono" dir="ltr">'+escapeHtml(o.transaction_id)+'</span>'],['العميل',o.client_name],['الهاتف',o.phone],['طريقة الدفع',o.payment_method],['الموظف المسؤول',o.employee,empCell(o.employee)],['العنوان',o.address],['مندوب الاستلام',o.receiver||'العميل شخصياً'],['تاريخ الاستلام',formatDateTime(o.received_at||o.created_at)],['رقم الإيصال',o.rn_nm]].concat(txDisc(o)>0?[['أعلى خصم بند',fmtNum(txDisc(o))+'%']]:[]);
+  $('tx-modal-title').textContent='معاملة: '+o.client_name;$('tx-modal-subtitle').textContent='رقم المعاملة: '+o.transaction_id;
+  const info=[['رقم المعاملة',o.transaction_id,'<span class="font-mono" dir="ltr">'+escapeHtml(o.transaction_id)+'</span>'],['العميل',o.client_name],['الهاتف',o.phone],['طريقة الدفع',o.payment_method],['الموظف المسؤول',o.employee,empCell(o.employee)],['العنوان',o.address],['مندوب الاستلام',o.receiver||'العميل شخصياً'],['تاريخ الاستلام',formatDateTime(o.received_at||o.created_at)],['رقم الإيصال',o.rn_nm]].concat(txDisc(o)>0?[['أعلى خصم بند',fmtNum(txDisc(o))+'%']]:[]);
   $('tx-modal-body').innerHTML=
   '<div id="tx-modal-stepper-slot">'+buildInteractiveStatusWidgets(o.transaction_id,curSt,late,'modal',orderPct)+'</div>'+
   '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl text-xs">'+info.map(i=>'<div class="min-w-0"><span class="text-slate-400 block mb-0.5">'+i[0]+'</span><span class="font-semibold text-ink dark:text-white break-words">'+(i[2]||escapeHtml(i[1]||'—'))+'</span></div>').join('')+'</div>'+
@@ -1287,11 +1287,11 @@ function openTxModal(tx){
   '<div class="flex items-center justify-between p-3.5 bg-slate-900 text-white rounded-xl"><span class="text-xs font-semibold text-slate-300">الإجمالي النهائي:</span><span class="text-lg font-bold font-mono">'+formatCurrency(o.grand_total)+'</span></div>';
   $('tx-modal-actions-left').innerHTML='<button id="tx-save-btn" type="button" onclick="saveTxChanges()" disabled class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 opacity-50"><i class="fa-solid fa-floppy-disk"></i><span>حفظ</span></button>'+
   '<button data-tx="'+escapeHtml(o.transaction_id)+'" onclick="printTxReceipt(this.dataset.tx)" class="px-3.5 py-2 rounded-xl bg-ink dark:bg-brand-600 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-print"></i><span>الإيصال الرسمي</span></button>'+
-  (canStaffEditTx()?'<button data-tx="'+escapeHtml(o.transaction_id)+'" onclick="openTxEdit(this.dataset.tx)" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square"></i><span>تعديل</span></button>':'');
+  (canStaffEditTx()?'<button data-tx="'+escapeHtml(o.transaction_id)+'" onclick="openTxEdit(this.dataset.tx)" class="tx-edit-btn px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square"></i><span>تعديل</span></button>':'');
   $('tx-modal').classList.remove('hidden');$('tx-modal').classList.add('flex');
   loadLineStageEvents(o.transaction_id);
 }
-function closeTxModal(){if(txDirty&&!confirm('فيه تغييرات لسه ماتحفظتش. تقفل من غير حفظ؟'))return;txDirty=false;$('tx-modal').classList.add('hidden');$('tx-modal').classList.remove('flex');}
+function closeTxModal(){if(txDirty&&!confirm('توجد تعديلات غير محفوظة. هل ترغب في الإغلاق دون حفظ؟'))return;txDirty=false;$('tx-modal').classList.add('hidden');$('tx-modal').classList.remove('flex');}
 
 /* ---------- تعديل المعاملة (متاح لكل الموظفين المسجلين مع التسجيل في سجل التغييرات) ---------- */
 function canEditTx(){return window.__role?window.__role==='manager':['mahmoud.aboshama@tasahel.com.eg','mahmoud.aboshama.contact@gmail.com'].includes(String((currentUser&&currentUser.email)||'').toLowerCase());}
@@ -1338,7 +1338,7 @@ function removeTxEditLine(btn){
   const blk=btn&&btn.closest('[data-lid],[data-new-line]');if(!blk)return;
   const box=$('te-lines-list');
   const activeCount=box?box.querySelectorAll('[data-lid]:not([data-deleted="1"]),[data-new-line]').length:0;
-  if(activeCount<=1)return showToast('لازم المعاملة تحتوي على بند واحد على الأقل','error');
+  if(activeCount<=1)return showToast('يجب أن تحتوي المعاملة على بند واحد على الأقل','error');
   if(blk.hasAttribute('data-new-line')){blk.remove();return;}
   blk.setAttribute('data-deleted','1');
   blk.classList.add('hidden');
