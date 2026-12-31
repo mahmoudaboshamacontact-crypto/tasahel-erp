@@ -568,10 +568,10 @@ function getLinePct(st){
   return 25;
 }
 function getLineStageColor(st){
-  if(st==='Delivered'||st==='delivered')return '#10b981';
-  if(st==='Complete'||st==='complete')return '#14b8a6';
-  if(st==='Under Review'||st==='under_review')return '#f59e0b';
-  return '#8b5cf6';
+  if(st==='Delivered'||st==='delivered')return '#036b29';
+  if(st==='Complete'||st==='complete')return '#036b29';
+  if(st==='Under Review'||st==='under_review')return '#5e1927';
+  return '#036b29';
 }
 function getOrderPct(oOrStatuses){
   if(!oOrStatuses)return 25;
@@ -707,22 +707,22 @@ function buildServiceDetailCard(l,idx,mode){
 function getStageMeta(st,isLateFlag,customPct){
   if(st==='Delivered'){
     const p=customPct!=null?customPct:100;
-    return {step:4,pct:p,barW:p,title:'Delivered',sub:'تم تسليم المعاملة للعميل',color:'#10b981',icon:'fa-circle-check',nextStatus:'In Progress',nextLabel:'In Progress'};
+    return {step:4,pct:p,barW:p,title:'Delivered',sub:'تم تسليم المعاملة للعميل',color:'#036b29',icon:'fa-circle-check',nextStatus:'In Progress',nextLabel:'In Progress'};
   }
   if(st==='Complete'){
     const p=customPct!=null?customPct:75;
-    return {step:3,pct:p,barW:p,title:'Complete',sub:'مكتملة وفي انتظار التسليم',color:'#14b8a6',icon:'fa-box-open',nextStatus:'Delivered',nextLabel:'Delivered'};
+    return {step:3,pct:p,barW:p,title:'Complete',sub:'مكتملة وفي انتظار التسليم',color:'#036b29',icon:'fa-box-open',nextStatus:'Delivered',nextLabel:'Delivered'};
   }
   if(st==='Under Review'){
     const p=customPct!=null?customPct:50;
-    return {step:2,pct:p,barW:p,title:'Under Review',sub:'مراجعة المستندات والبيانات',color:'#f59e0b',icon:'fa-magnifying-glass',nextStatus:'In Progress',nextLabel:'In Progress'};
+    return {step:2,pct:p,barW:p,title:'Under Review',sub:'مراجعة المستندات والبيانات',color:'#5e1927',icon:'fa-magnifying-glass',nextStatus:'In Progress',nextLabel:'In Progress'};
   }
   if(isLateFlag){
     const p=customPct!=null?customPct:25;
-    return {step:2,pct:p,barW:p,title:'متأخرة',sub:'تجاوزت موعد التسليم المحدد',color:'#f43f5e',icon:'fa-clock',nextStatus:'Complete',nextLabel:'Complete'};
+    return {step:2,pct:p,barW:p,title:'متأخرة',sub:'تجاوزت موعد التسليم المحدد',color:'#5e1927',icon:'fa-clock',nextStatus:'Complete',nextLabel:'Complete'};
   }
   const p=customPct!=null?customPct:25;
-  return {step:2,pct:p,barW:p,title:'In Progress',sub:'جاري التنفيذ لدى المنفذ',color:'#8b5cf6',icon:'fa-gears',nextStatus:'Complete',nextLabel:'Complete'};
+  return {step:2,pct:p,barW:p,title:'In Progress',sub:'جاري التنفيذ لدى المنفذ',color:'#036b29',icon:'fa-gears',nextStatus:'Complete',nextLabel:'Complete'};
 }
 
 /* بناء شريط مراحل المعاملة والحلقة الدائرية */
@@ -757,9 +757,9 @@ function buildInteractiveStatusWidgets(tx,currentSt,isLateFlag,mode,customPct){
           '<circle class="tx-ring-fg" cx="55" cy="55" r="'+r+'" stroke="'+m.color+'" stroke-dasharray="'+circ+'" stroke-dashoffset="'+offset+'"></circle>'+
         '</svg>'+
         '<div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">'+
-          '<span class="font-mono font-extrabold text-sm text-white leading-none mb-0.5" style="color:'+m.color+'">'+m.pct+'%</span>'+
-          '<span class="font-bold text-[11px] text-white leading-tight">'+escapeHtml(m.title)+'</span>'+
-          '<span class="text-[9px] text-slate-400 mt-0.5">متوسط تقدم الخدمات</span>'+
+          '<span class="font-mono font-extrabold text-sm leading-none mb-0.5" style="color:'+m.color+'">'+m.pct+'%</span>'+
+          '<span class="font-bold text-[11px] text-ink dark:text-white leading-tight">'+escapeHtml(m.title)+'</span>'+
+          '<span class="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">متوسط تقدم الخدمات</span>'+
         '</div>'+
       '</div>'+
     '</div>'+
