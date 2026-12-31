@@ -8,7 +8,7 @@
 
 /* 1. Header Action Buttons inside #tab-tx */
 #tab-tx .btn-neo-pri {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   border: 1px solid var(--ts-brand) !important;
@@ -170,8 +170,8 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 }
 
 #tab-tx #tx-status-chips .tx-flt-chip.on {
-  background: var(--ts-brand) !important;
-  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
+  border-color: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
   font-weight: 700 !important;
   box-shadow: none !important;
@@ -183,8 +183,8 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 }
 
 #tab-tx #tx-status-chips .tx-flt-chip[data-txf="late"].on {
-  background: var(--ts-burgundy) !important;
-  border-color: var(--ts-burgundy) !important;
+  background: var(--ts-burgundy-fill) !important;
+  border-color: var(--ts-burgundy-fill) !important;
   color: #ffffff !important;
 }
 
@@ -198,7 +198,7 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 }
 
 #tab-tx .tx-mode-on {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
 }
 
@@ -337,7 +337,7 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 #tab-tx .tx-detail-btn {
   padding: 5px 11px;
   border-radius: var(--ts-r-sm);
-  background: var(--ts-brand);
+  background: var(--ts-brand-fill);
   color: var(--ts-brand-ink);
   font-size: 11.5px;
   font-weight: 700;
@@ -375,7 +375,7 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 }
 
 #tx-modal-actions-left > button#tx-save-btn {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   border: 1px solid var(--ts-brand) !important;
@@ -399,7 +399,7 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
   #tab-tx #recent-table-body tr:not(.tx-row-selected):hover { background: var(--ts-surface-2) !important; }
   #tab-tx .rc-tx-pill:hover { border-color: var(--ts-brand) !important; color: var(--ts-brand) !important; }
   #tab-tx .tx-act-btn:hover { border-color: var(--ts-brand); color: var(--ts-brand); background: var(--ts-brand-soft); }
-  #tab-tx .tx-act-btn-pri:hover { background: var(--ts-brand); color: var(--ts-brand-ink); }
+  #tab-tx .tx-act-btn-pri:hover { background: var(--ts-brand-fill); color: var(--ts-brand-ink); }
 }
 
 /* 8. Mobile Input Zoom Guard */
@@ -490,8 +490,8 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
   box-shadow: none !important;
 }
 #tab-tx #p51-tx-toolbar .p51-btn.p51-btn-active {
-  background: var(--ts-brand) !important;
-  border-color: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
+  border-color: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
 }
 #tab-tx #p51-tx-toolbar .p51-btn.p51-btn-stuck:not(.p51-btn-active) {
@@ -542,7 +542,7 @@ html.dark #tab-tx #recent-q { border-color: var(--ts-border-strong) !important; 
 }
 #tx-modal #txc-btn,
 #tx-modal button[type="submit"].bg-brand-600 {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   color: #ffffff !important;
   border: 1px solid var(--ts-brand) !important;
   box-shadow: none !important;

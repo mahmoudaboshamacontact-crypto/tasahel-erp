@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tasahel ERP V1 — Unified Calm Theme (Tokens + App Shell + Hallmark Floor)
    Palette: Pure White (#ffffff) + Tasahel Green (#036b29) + Burgundy (#5e1927)
-            Dark Charcoal (#121413) + Soft Green (#6ec492) + Soft Rose (#e598a8)
+            Dark Charcoal (#0f1110) + Emerald (#15803d / #34c76b) + Deep Crimson (#8c1d35 / #ef5350)
    Standards: no-slop-design (WCAG AA), no-slop-ui (R1 Utility), hallmark Floor,
               emilkowalski/skills (mobile-native), affectui (--aui-* tokens).
    ========================================================================== */
@@ -20,14 +20,18 @@ html:not(.dark) body.reels {
   --ts-muted: #57534a;
 
   --ts-brand: #036b29;
+  --ts-brand-fill: #036b29;
   --ts-brand-hover: #025520;
   --ts-brand-soft: #eef6f0;
+  --ts-brand-border: rgba(3, 107, 41, 0.24);
   --ts-brand-ink: #ffffff;
 
   --ts-burgundy: #5e1927;
+  --ts-burgundy-fill: #5e1927;
   --ts-burgundy-hover: #49121e;
   --ts-burgundy-soft: #fdf2f4;
   --ts-burgundy-border: rgba(94, 25, 39, 0.18);
+  --ts-burgundy-ink: #ffffff;
 
   --ts-ok: #036b29;
   --ts-ok-soft: #eef6f0;
@@ -68,34 +72,38 @@ html:not(.dark) body.reels {
   --aui-radius: var(--ts-r-md);
 }
 
-/* 2. Design Tokens — Dark Mode */
+/* 2. Design Tokens — Executive Dark Mode (Neutral Charcoal + Emerald + Deep Crimson, Zero Pink) */
 html.dark,
 html.dark body,
 html.dark body.reels {
-  --ts-bg: #121413;
-  --ts-surface: #1a1d1b;
-  --ts-surface-2: #222623;
-  --ts-border: #2c312e;
-  --ts-border-strong: #3b423e;
-  --ts-text: #f2f0eb;
-  --ts-muted: #a3a098;
+  --ts-bg: #0f1110;
+  --ts-surface: #171a18;
+  --ts-surface-2: #1f2421;
+  --ts-border: #2b312d;
+  --ts-border-strong: #3d4640;
+  --ts-text: #f3f4f6;
+  --ts-muted: #9ca3af;
 
-  --ts-brand: #6ec492;
-  --ts-brand-hover: #5ab682;
-  --ts-brand-soft: rgba(110, 196, 146, 0.14);
-  --ts-brand-ink: #0b1f12;
+  --ts-brand: #34c76b;
+  --ts-brand-fill: #15803d;
+  --ts-brand-hover: #166534;
+  --ts-brand-soft: rgba(21, 128, 61, 0.18);
+  --ts-brand-border: rgba(52, 199, 107, 0.30);
+  --ts-brand-ink: #ffffff;
 
-  --ts-burgundy: #e598a8;
-  --ts-burgundy-hover: #f0b3c0;
-  --ts-burgundy-soft: rgba(229, 152, 168, 0.12);
-  --ts-burgundy-border: rgba(229, 152, 168, 0.24);
+  --ts-burgundy: #ef5350;
+  --ts-burgundy-fill: #8c1d35;
+  --ts-burgundy-hover: #73162b;
+  --ts-burgundy-soft: rgba(140, 29, 53, 0.16);
+  --ts-burgundy-border: rgba(239, 83, 80, 0.28);
+  --ts-burgundy-ink: #ffffff;
 
-  --ts-ok: #6ec492;
-  --ts-ok-soft: rgba(110, 196, 146, 0.14);
-  --ts-warn: #f59e0b;
-  --ts-warn-soft: rgba(245, 158, 11, 0.14);
-  --ts-danger: #f87171;
-  --ts-danger-soft: rgba(248, 113, 113, 0.14);
+  --ts-ok: #34c76b;
+  --ts-ok-soft: rgba(21, 128, 61, 0.18);
+  --ts-warn: #d97706;
+  --ts-warn-soft: rgba(217, 119, 6, 0.16);
+  --ts-danger: #ef5350;
+  --ts-danger-soft: rgba(239, 83, 80, 0.16);
 
   --ts-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
   --ts-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
@@ -301,7 +309,7 @@ html.dark body.reels #hdr-shortcuts,
 
 html:not(.dark) body.reels #hdr-shortcuts .r-pill,
 html.dark body.reels #hdr-shortcuts .r-pill {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   box-shadow: none !important;
   transition: inset-inline-start 200ms var(--ts-ease), width 200ms var(--ts-ease) !important;
@@ -325,7 +333,7 @@ html.dark body.reels #hdr-shortcuts .tab-btn.bg-ink {
 
 #hdr-tx-badge,
 #menu-tx-badge {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
 }
 
@@ -487,4 +495,48 @@ html.dark body.reels #app .card:not(.hm-hero) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* 11. Dark Mode Legacy Shield (Defeats reels.css Neon Gradients & Pastel Pink) */
+html.dark body.reels :is(.btn-neo-pri, .step, .nop-step-pill.active .nop-step-dot, .nop-step-pill.done .nop-step-dot, .tx-flt-chip.on, #tx-save-btn, #txc-btn) {
+  background: var(--ts-brand-fill) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: var(--ts-brand-fill) !important;
+  box-shadow: none !important;
+}
+html.dark body.reels .btn-neo-sec {
+  background: var(--ts-surface-2) !important;
+  background-image: none !important;
+  color: var(--ts-text) !important;
+  border-color: var(--ts-border-strong) !important;
+  box-shadow: none !important;
+}
+html.dark body.reels .tx-step-node.done .tx-step-circle,
+html.dark body.reels .tx-step-node.current .tx-step-circle {
+  background: var(--ts-brand-fill) !important;
+  border-color: var(--ts-brand-fill) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+html.dark body.reels .tx-stepper-fill {
+  background: var(--ts-brand-fill) !important;
+  background-image: none !important;
+}
+html.dark body.reels .rc-tx-pill {
+  background: var(--ts-surface-2) !important;
+  color: var(--ts-text) !important;
+  border-color: var(--ts-border) !important;
+}
+html.dark body.reels .rc-svc-qty {
+  background: var(--ts-brand-soft) !important;
+  color: var(--ts-brand) !important;
+}
+html.dark body.reels #tx-modal .bg-slate-50,
+html.dark body.reels #tx-modal .bg-white {
+  background: var(--ts-surface-2) !important;
+  color: var(--ts-text) !important;
+}
+html.dark body.reels :is(.text-rose-500, .text-rose-600, .dark\:text-rose-300, .dark\:text-rose-400) {
+  color: var(--ts-burgundy) !important;
 }

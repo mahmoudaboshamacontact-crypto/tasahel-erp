@@ -829,7 +829,7 @@
     if (!fullHtml) return '';
     return '<div class="card hm-compact-trigger flex items-center justify-between gap-2.5 px-3.5 py-2.5 cursor-pointer" onclick="openRefundInboxModal()">' +
       '<div class="flex items-center gap-2.5 min-w-0">' +
-        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white text-xs font-bold" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
+        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white text-xs font-bold" style="background:var(--ts-burgundy-fill,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
         '<div class="min-w-0">' +
           '<div class="font-bold text-xs text-ink dark:text-white truncate">طلبات الاسترداد المعلّقة (' + state.pending.length + ')</div>' +
           '<div class="text-[11px] truncate mt-0.5" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وحق المنفذ قبل الاعتماد</div>' +
@@ -858,7 +858,7 @@
       '<div class="ts-home-modal-box">' +
         '<div class="ts-home-modal-hdr">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
+            '<span class="flex h-8 w-8 items-center justify-center rounded-lg text-white text-xs" style="background:var(--ts-burgundy-fill,#5e1927)"><i class="fa-solid fa-rotate-left"></i></span>' +
             '<div><h3 class="font-bold text-sm text-ink dark:text-white">صندوق طلبات الاسترداد المعلّقة (' + state.pending.length + ')</h3><p class="text-[11px]" style="color:var(--ts-muted,#57534a)">مراجعة الأسباب وتحديد موقف حق المنفذ قبل الاعتماد</p></div>' +
           '</div>' +
           '<button type="button" onclick="closeRefundInboxModal()" class="ts-home-modal-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>' +

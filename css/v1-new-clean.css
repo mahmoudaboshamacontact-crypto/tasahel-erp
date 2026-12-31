@@ -16,7 +16,7 @@
 }
 
 #tab-new .new-hdr-icon {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   border-radius: var(--ts-r-md) !important;
@@ -24,7 +24,7 @@
 }
 
 #tab-new .btn-neo-pri {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   border: 1px solid var(--ts-brand) !important;
@@ -85,7 +85,7 @@
   width: 24px !important;
   height: 24px !important;
   border-radius: 7px !important;
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   font-size: 12px !important;
@@ -166,8 +166,8 @@ html.dark #tab-new .field {
   font-size: 9px !important;
 }
 #tab-new #quick-services-grid .qsvc-card.on .qsvc-check {
-  border-color: var(--ts-brand) !important;
-  background: var(--ts-brand) !important;
+  border-color: var(--ts-brand-fill) !important;
+  background: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
 }
 
@@ -215,7 +215,7 @@ html.dark #tab-new .field {
   box-shadow: var(--ts-card-shadow) !important;
 }
 #tab-new #nop-icon {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
 }
@@ -276,8 +276,8 @@ html.dark #tab-new .field {
 }
 #tab-new .nop-step-pill.active .nop-step-dot,
 #tab-new .nop-step-pill.done .nop-step-dot {
-  border-color: var(--ts-brand) !important;
-  background: var(--ts-brand) !important;
+  border-color: var(--ts-brand-fill) !important;
+  background: var(--ts-brand-fill) !important;
   color: var(--ts-brand-ink) !important;
 }
 
