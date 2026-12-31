@@ -266,7 +266,7 @@ html.dark body.reels #tab-home .hm-kpi-box > div:nth-child(2),
 }
 
 #tab-home #p24-home-late-summary .p24-btn-pri {
-  background: var(--ts-burgundy) !important;
+  background: var(--ts-burgundy-fill) !important;
   background-image: none !important;
   color: #ffffff !important;
   border: 0 !important;
@@ -467,7 +467,7 @@ html.dark body.reels #tab-home .fl-card {
 /* 8. Calm Floating Action Buttons */
 .ai-fab,
 #ts-ai-btn {
-  background: var(--ts-brand) !important;
+  background: var(--ts-brand-fill) !important;
   background-image: none !important;
   color: var(--ts-brand-ink) !important;
   border: 2px solid var(--ts-surface) !important;
@@ -493,12 +493,12 @@ html.dark body.reels #tab-home .fl-card {
   }
 
   .hm-modal-open-btn:hover {
-    background: var(--ts-brand);
+    background: var(--ts-brand-fill);
     color: var(--ts-brand-ink);
   }
 
   .hm-modal-open-burgundy:hover {
-    background: var(--ts-burgundy);
+    background: var(--ts-burgundy-fill);
     color: #ffffff;
   }
 
@@ -591,5 +591,5 @@ html.dark body.reels #tab-home .fl-card {
 }
 @media (hover: hover) and (pointer: fine) {
   .hm-stage-pill:hover, .hm-focus-row:hover { border-color: var(--ts-border-strong); background: var(--ts-surface); }
-  .hm-ops-link-pri:hover { background: var(--ts-brand); color: var(--ts-brand-ink); }
+  .hm-ops-link-pri:hover { background: var(--ts-brand-fill); color: var(--ts-brand-ink); }
 }
