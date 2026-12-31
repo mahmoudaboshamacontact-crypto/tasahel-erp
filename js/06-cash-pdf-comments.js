@@ -189,7 +189,7 @@
       '<form id="txc-form" onsubmit="txcSubmit(event)" data-tx="' + eh(tx) + '" class="border-t border-slate-200 dark:border-slate-700 p-3 space-y-2">' +
         '<label class="label !mb-0" for="txc-input">إضافة تعليق جديد</label>' +
         '<textarea id="txc-input" rows="2" maxlength="1000" class="field" placeholder="اكتب التعليق هنا..." oninput="txcDraftSet(this.value)" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key===\'Enter\'){this.form.requestSubmit()}"></textarea>' +
-        '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] text-slate-400">هيتسجّل باسم: <b class="text-slate-600 dark:text-slate-300">' + eh(me()) + '</b> مع اليوم والتاريخ والساعة</span>' +
+        '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] text-slate-400">سيُسجَّل باسم: <b class="text-slate-600 dark:text-slate-300">' + eh(me()) + '</b> مع اليوم والتاريخ والساعة</span>' +
         '<button id="txc-btn" type="submit" class="rounded-xl bg-brand-600 hover:bg-brand-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-60"><i class="fa-solid fa-plus ms-1"></i>إضافة التعليق</button></div>' +
       '</form></div>';
   }
@@ -204,13 +204,13 @@
     const l = $('txc-list');
     if (!l || openTxCurrent !== tx) return;
     if (txcMissing) {
-      l.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">لازم تشغّل ملف <b class="font-mono">phase3-comments-receipts.sql</b> مرة واحدة في Supabase علشان سجل التعليقات يشتغل.</div>';
+      l.innerHTML = '<div class="p-4 text-center text-xs text-slate-500">يُرجى تشغيل ملف <b class="font-mono">phase3-comments-receipts.sql</b> مرة واحدة في Supabase لتفعيل سجل التعليقات.</div>';
       $('txc-btn').disabled = true; $('txc-input').disabled = true; return;
     }
     const arr = txc[tx];
     if (!arr) { l.innerHTML = '<div class="py-6 text-center text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin ms-1"></i> جارٍ تحميل التعليقات...</div>'; return; }
     $('txc-count').textContent = arr.length ? '(' + arr.length + ')' : '';
-    l.innerHTML = arr.length ? arr.map(txcEntry).join('') : '<div class="py-6 text-center text-xs text-slate-400">لا توجد تعليقات على المعاملة دي لسه</div>';
+    l.innerHTML = arr.length ? arr.map(txcEntry).join('') : '<div class="py-6 text-center text-xs text-slate-400">لا توجد تعليقات مسجَّلة على هذه المعاملة بعد</div>';
     if (scroll) l.scrollTop = l.scrollHeight;
   }
   async function txcLoad(tx) {

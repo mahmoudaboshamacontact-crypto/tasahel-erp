@@ -315,7 +315,7 @@
             '<span style="color:var(--r-mute,#64748b)" dir="ltr">' + eh(fmtTimeAr(r.created_at)) + '</span>' +
           '</div>';
         }).join('')
-      : '<div style="font-size:11.5px;color:var(--r-mute,#64748b)">لم يُسجّل أي اتصال أو واتساب من المندوب على المعاملة دي.</div>';
+      : '<div style="font-size:11.5px;color:var(--r-mute,#64748b)">لم يُسجَّل أي اتصال أو تواصل عبر واتساب من المندوب على هذه المعاملة بعد.</div>';
 
     return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">' +
         '<b style="font-size:12.5px">سجل تواصل المندوب مع العميل</b>' +

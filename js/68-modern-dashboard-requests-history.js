@@ -177,20 +177,20 @@
         background: rgba(27, 21, 17, 0.65);
         cursor: pointer;
         text-align: right;
-        transition: all 0.2s ease;
+        transition: border-color 140ms ease, background-color 140ms ease;
       }
       html:not(.dark) .ts-kpi-card {
         background: #ffffff;
         border-color: #e2e8f0;
       }
       .ts-kpi-card:hover {
-        transform: translateY(-2px);
-        border-color: rgba(255, 122, 61, 0.4);
+        transform: none;
+        border-color: var(--ts-border-strong, #d1d5db);
       }
       .ts-kpi-card.active {
-        border-color: #ff9d6c;
-        background: rgba(255, 122, 61, 0.14);
-        box-shadow: 0 0 12px rgba(255, 122, 61, 0.25);
+        border-color: var(--ts-brand, #036b29);
+        background: var(--ts-brand-soft, #eef6f0);
+        box-shadow: none;
       }
       .ts-kpi-title {
         font-size: 12px;
@@ -253,20 +253,20 @@
       .ts-qr-integrated-btn {
         padding: 6px 10px;
         border-radius: 10px;
-        background: rgba(255, 122, 61, 0.12);
-        border: 1px solid rgba(255, 122, 61, 0.3);
-        color: #ff9d6c;
+        background: var(--ts-brand-soft, #eef6f0);
+        border: 1px solid var(--ts-border, #e5e7eb);
+        color: var(--ts-brand, #036b29);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         font-size: 11.5px;
         font-weight: 700;
-        transition: all 0.2s;
+        transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
       }
       .ts-qr-integrated-btn:hover {
-        background: rgba(255, 122, 61, 0.25);
-        color: #ffffff;
+        background: var(--ts-brand, #036b29);
+        color: var(--ts-brand-ink, #ffffff);
       }
 
       /* Detail Modal Clean Grid */
@@ -346,8 +346,8 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
       .ts-ft-from {
-        border-color: rgba(232, 89, 12, 0.35);
-        color: #ff9d6c;
+        border-color: var(--ts-burgundy-border, rgba(94, 25, 39, 0.2));
+        color: var(--ts-burgundy, #5e1927);
       }
       .ts-ft-to {
         border-color: rgba(16, 185, 129, 0.35);
@@ -367,12 +367,12 @@
 
 
       /* ألوان كانت ناقصة من tailwind.css (كانت بتطلع زراير بيضاء فاضية) */
-      .bg-orange-600 { background-color: #e8590c; color: #fff; }
-      .hover\:bg-orange-700:hover { background-color: #c2410c; }
-      .bg-orange-50, .bg-orange-100 { background-color: rgba(255,122,61,.13); }
-      .text-orange-500, .text-orange-600, .text-orange-700, .text-orange-800 { color: #ea580c; }
-      .border-orange-300 { border-color: rgba(255,122,61,.45); }
-      .bg-indigo-600 { background-color: #e8590c; color: #fff; }
+      .bg-orange-600 { background-color: var(--ts-burgundy, #5e1927); color: #fff; }
+      .hover\:bg-orange-700:hover { background-color: var(--ts-burgundy-hover, #49121e); }
+      .bg-orange-50, .bg-orange-100 { background-color: var(--ts-burgundy-soft, #fdf2f4); }
+      .text-orange-500, .text-orange-600, .text-orange-700, .text-orange-800 { color: var(--ts-burgundy, #5e1927); }
+      .border-orange-300 { border-color: var(--ts-burgundy-border, rgba(94,25,39,.25)); }
+      .bg-indigo-600 { background-color: var(--ts-brand, #036b29); color: #fff; }
       #wf-stages-modal { z-index: 125; }
       /* مسار العمل: مسار موازي للحالة بيلخبط (In Progress/Complete/Delivered هي الأصل) فمخفي من الكارت */
       button[onclick*="openWorkflowStagesModal"] { display: none !important; }
@@ -391,10 +391,10 @@
       .ts-stp small { font-size: 10px; color: #94a3b8; }
       .ts-stp em { font-style: normal; font-size: 10px; font-family: monospace; color: #64748b; margin-top: 2px; }
       .ts-stp.done .ts-stp-dot { background: #10b981; border-color: #10b981; color: #fff; }
-      .ts-stp.now .ts-stp-dot { background: #ff7a3d; border-color: #ffb38a; color: #fff; box-shadow: 0 0 0 4px rgba(255,122,61,.2); }
+      .ts-stp.now .ts-stp-dot { background: var(--ts-brand, #036b29); border-color: var(--ts-brand, #036b29); color: #fff; box-shadow: none; }
       .ts-stp.paused .ts-stp-dot { background: #f59e0b; border-color: #fcd34d; color: #fff; }
       .ts-stp-hold { font-size: 11px; font-weight: 800; color: #b45309; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.35); border-radius: 8px; padding: 3px 9px; display: inline-block; margin-bottom: 8px; }
-      .ts-ch-svc { font-size: 11px; font-weight: 700; color: #ea580c; }
+      .ts-ch-svc { font-size: 11px; font-weight: 700; color: var(--ts-brand, #036b29); }
 
       /* Hide redundant / confusing buttons */
       button.wf-open-btn,
@@ -432,9 +432,9 @@
         width: 36px;
         height: 36px;
         border-radius: 50%;
-        background: rgba(255, 122, 61, 0.15);
-        color: #ff9d6c;
-        border: 1px solid rgba(255, 122, 61, 0.35);
+        background: var(--ts-brand-soft, #eef6f0);
+        color: var(--ts-brand, #036b29);
+        border: 1px solid var(--ts-border, #e5e7eb);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -570,28 +570,28 @@
     let activeFilter = 'all'; try { activeFilter = txStatusFilter || 'all'; } catch (e) {}
 
     const cards = [
-      { id: 'all', title: 'الإجمالي', sub: 'كل الريكوستات', count: orders.length, icon: 'fa-layer-group text-sky-400', cls: activeFilter === 'all' ? 'active' : '' },
-      { id: 'In Progress', title: 'In Progress', sub: 'قيد التنفيذ', count: inProg, icon: 'fa-spinner text-amber-400', cls: activeFilter === 'In Progress' ? 'active' : '' },
-      { id: 'Under Review', title: 'Under Review', sub: 'قيد المراجعة', count: underRev, icon: 'fa-pause text-orange-500', cls: activeFilter === 'Under Review' ? 'active' : '' },
-      { id: 'Complete', title: 'Complete', sub: 'جاهزة للتسليم', count: complete, icon: 'fa-circle-check text-teal-400', cls: activeFilter === 'Complete' ? 'active' : '' },
-      { id: 'Delivered', title: 'Delivered', sub: 'تم التسليم', count: delivered, icon: 'fa-truck-fast text-emerald-400', cls: activeFilter === 'Delivered' ? 'active' : '' },
-      { id: 'Refunded', title: 'مسترد', sub: 'فيه استرداد', count: refunded, icon: 'fa-rotate-left text-violet-400', cls: activeFilter === 'Refunded' ? 'active' : '' },
-      { id: 'Closed', title: 'Closed', sub: 'استرداد مقفول', count: closed, icon: 'fa-lock text-slate-400', cls: activeFilter === 'Closed' ? 'active' : '' },
-      { id: 'late', title: 'Late', sub: 'متأخرة', count: late, icon: 'fa-triangle-exclamation text-rose-500', cls: activeFilter === 'late' ? 'active' : '' }
+      { id: 'all', title: 'الإجمالي', sub: 'جميع المعاملات', count: orders.length, icon: 'fa-layer-group', tone: 'neutral', cls: activeFilter === 'all' ? 'active' : '' },
+      { id: 'In Progress', title: 'قيد التنفيذ', sub: 'طلبات جارية', count: inProg, icon: 'fa-spinner', tone: 'neutral', cls: activeFilter === 'In Progress' ? 'active' : '' },
+      { id: 'Under Review', title: 'قيد المراجعة', sub: 'بانتظار الاعتماد', count: underRev, icon: 'fa-pause', tone: 'burgundy', cls: activeFilter === 'Under Review' ? 'active' : '' },
+      { id: 'Complete', title: 'جاهزة للتسليم', sub: 'مكتملة التنفيذ', count: complete, icon: 'fa-circle-check', tone: 'brand', cls: activeFilter === 'Complete' ? 'active' : '' },
+      { id: 'Delivered', title: 'تم التسليم', sub: 'معاملات منتهية', count: delivered, icon: 'fa-truck-fast', tone: 'brand', cls: activeFilter === 'Delivered' ? 'active' : '' },
+      { id: 'Refunded', title: 'مستردة', sub: 'طلبات استرداد', count: refunded, icon: 'fa-rotate-left', tone: 'burgundy', cls: activeFilter === 'Refunded' ? 'active' : '' },
+      { id: 'Closed', title: 'مغلقة', sub: 'استرداد مغلق', count: closed, icon: 'fa-lock', tone: 'muted', cls: activeFilter === 'Closed' ? 'active' : '' },
+      { id: 'late', title: 'متأخرة', sub: 'تجاوزت الموعد', count: late, icon: 'fa-triangle-exclamation', tone: 'burgundy', cls: activeFilter === 'late' ? 'active' : '' }
     ];
 
     const sig = cards.map(c => c.id + ':' + c.count + ':' + c.cls).join('|');
     if (kpiWrap.dataset.sig === sig) return;
     kpiWrap.dataset.sig = sig;
     kpiWrap.innerHTML = cards.map(c => `
-      <div onclick="setTxStatusFilter('${c.id}')" class="ts-kpi-card ${c.cls}">
+      <button type="button" onclick="setTxStatusFilter('${c.id}')" class="ts-kpi-card ts-kpi-${c.tone} ${c.cls}">
         <div class="ts-kpi-title">
           <span>${c.title}</span>
           <i class="fa-solid ${c.icon}"></i>
         </div>
         <div class="ts-kpi-sub">${c.sub}</div>
         <div class="ts-kpi-num">${c.count}</div>
-      </div>
+      </button>
     `).join('');
   }
 
@@ -629,7 +629,7 @@
       opts += `<option value="${eh(emp)}"${sel}>${eh(emp)}</option>`;
     });
     wrap.innerHTML = `
-      <i class="fa-solid fa-user-tie text-amber-500 text-xs"></i>
+      <i class="fa-solid fa-user-tie text-xs" style="color:var(--ts-muted,#57534a)"></i>
       <select id="tx-emp-filter-select" class="ts-emp-select" aria-label="فلتر الموظف المسؤول">${opts}</select>
     `;
     wrap.querySelector('select').addEventListener('change', function () {
@@ -657,9 +657,9 @@
     const theadTr = table.querySelector('thead tr');
     if (theadTr && theadTr.children.length === 8) {
       theadTr.innerHTML = `
-        <th class="th px-3.5" dir="ltr">Request ID</th>
+        <th class="th px-3.5">رقم المعاملة</th>
         <th class="th">اسم العميل</th>
-        <th class="th">رقم التليفون</th>
+        <th class="th">رقم الهاتف</th>
         <th class="th">الخدمة</th>
         <th class="th">الموظف المسؤول</th>
         <th class="th">المبلغ</th>

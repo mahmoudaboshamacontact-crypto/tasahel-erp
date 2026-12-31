@@ -898,6 +898,20 @@
           else if (slot.parentNode !== tab) tab.appendChild(slot);
         }
         slot.innerHTML = buildHomeRefundTriggerHtml(html);
+      } else if (tabId === 'tab-tx') {
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = 'tab-tx-rf-pending-slot';
+        }
+        const splitWrap = $('tx-split-wrap');
+        if (splitWrap && splitWrap.parentNode === tab) {
+          if (slot.parentNode !== tab || slot.nextSibling !== splitWrap) {
+            tab.insertBefore(slot, splitWrap);
+          }
+        } else if (slot.parentNode !== tab) {
+          tab.appendChild(slot);
+        }
+        slot.innerHTML = buildHomeRefundTriggerHtml(html);
       } else {
         if (!slot) {
           slot = document.createElement('div');
