@@ -406,3 +406,118 @@
     font-size: 16px !important;
   }
 }
+
+/* 9. Declutter Patch 3.1 — Compact Single-Viewport Start & Zero Duplicate Bars */
+#tab-tx:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#tab-tx.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0 !important; }
+
+/* Compact 2-line KPI strip (hides redundant subtitle line) */
+#tab-tx .ts-kpi-card { padding: 8px 11px !important; gap: 2px !important; }
+#tab-tx .ts-kpi-sub { display: none !important; }
+#tab-tx .ts-kpi-num { font-size: 1.15rem !important; margin-top: 0 !important; }
+
+/* Hide duplicate 6 status chips (the 8 KPI cards above already filter status) */
+#tab-tx #tx-status-chips > button.tx-flt-chip { display: none !important; }
+
+/* Fix search icon vertical alignment & compact filter toolbar */
+#tab-tx .card > .flex.flex-wrap.items-center.justify-between {
+  padding: 8px 12px !important;
+  gap: 8px !important;
+  border-bottom: 0 !important;
+}
+#tab-tx #recent-q { padding-inline-end: 34px !important; }
+#tab-tx #recent-q + i,
+#tab-tx .relative:has(#recent-q) > i {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  inset-inline-end: 11px !important;
+  inset-inline-start: auto !important;
+}
+
+.tx-tool-btn {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border-radius: var(--ts-r-sm);
+  border: 1px solid var(--ts-border);
+  background: var(--ts-surface-2);
+  color: var(--ts-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ts-ease), border-color 140ms var(--ts-ease), color 140ms var(--ts-ease);
+}
+.tx-tool-btn.is-open {
+  background: var(--ts-brand-soft);
+  border-color: var(--ts-brand);
+  color: var(--ts-brand);
+}
+
+/* Compact inline Phase 4 toolbar (zero extra box-on-box clutter) */
+#tab-tx #p51-tx-toolbar { margin: 0 !important; }
+#tab-tx #p51-tx-toolbar .p51-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#tab-tx #p51-tx-toolbar .p51-btn {
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: var(--ts-r-sm) !important;
+  border: 1px solid var(--ts-border) !important;
+  background: var(--ts-surface) !important;
+  color: var(--ts-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+#tab-tx #p51-tx-toolbar .p51-btn.p51-btn-active {
+  background: var(--ts-brand) !important;
+  border-color: var(--ts-brand) !important;
+  color: var(--ts-brand-ink) !important;
+}
+#tab-tx #p51-tx-toolbar .p51-btn.p51-btn-stuck:not(.p51-btn-active) {
+  color: var(--ts-burgundy) !important;
+  border-color: var(--ts-burgundy-border) !important;
+  background: var(--ts-burgundy-soft) !important;
+}
+
+/* Kill leftover orange status badges & workflow icons inside #tab-tx table */
+#tab-tx #recent-table-body .st17-b {
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 9px !important;
+  box-shadow: none !important;
+}
+#tab-tx #recent-table-body .st17-b[style*="255,157"],
+#tab-tx #recent-table-body .st17-b[style*="245,158"],
+#tab-tx #recent-table-body .st17-b[style*="234,88"] {
+  background: var(--ts-surface-2) !important;
+  border: 1px solid var(--ts-border) !important;
+  color: var(--ts-text) !important;
+}
+#tab-tx #recent-table-body .st17-b[style*="244,63"] {
+  background: var(--ts-burgundy-soft) !important;
+  border: 1px solid var(--ts-burgundy-border) !important;
+  color: var(--ts-burgundy) !important;
+}
+#tab-tx #recent-table-body td:last-child [style*="#ff"],
+#tab-tx #recent-table-body td:last-child [style*="#ea580c"],
+#tab-tx #recent-table-body td:last-child .text-orange-500,
+#tab-tx #recent-table-body td:last-child .text-amber-500 {
+  color: var(--ts-muted) !important;
+}

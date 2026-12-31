@@ -629,7 +629,7 @@
       opts += `<option value="${eh(emp)}"${sel}>${eh(emp)}</option>`;
     });
     wrap.innerHTML = `
-      <i class="fa-solid fa-user-tie text-amber-500 text-xs"></i>
+      <i class="fa-solid fa-user-tie text-xs" style="color:var(--ts-muted,#57534a)"></i>
       <select id="tx-emp-filter-select" class="ts-emp-select" aria-label="فلتر الموظف المسؤول">${opts}</select>
     `;
     wrap.querySelector('select').addEventListener('change', function () {
@@ -657,9 +657,9 @@
     const theadTr = table.querySelector('thead tr');
     if (theadTr && theadTr.children.length === 8) {
       theadTr.innerHTML = `
-        <th class="th px-3.5" dir="ltr">Request ID</th>
+        <th class="th px-3.5">رقم المعاملة</th>
         <th class="th">اسم العميل</th>
-        <th class="th">رقم التليفون</th>
+        <th class="th">رقم الهاتف</th>
         <th class="th">الخدمة</th>
         <th class="th">الموظف المسؤول</th>
         <th class="th">المبلغ</th>

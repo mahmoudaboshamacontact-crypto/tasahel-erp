@@ -32,17 +32,30 @@
     const q = $('recent-q'); if (!q) return;
     const card = q.closest('.card'); if (!card || !card.firstElementChild) return;
     card.firstElementChild.insertAdjacentHTML('afterend',
-      '<div id="f17-bar" class="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 px-5 py-3 text-xs">' +
+      '<div id="f17-bar" class="hidden flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800 px-4 py-2.5 text-xs">' +
       '<span class="font-semibold text-slate-500"><i class="fa-regular fa-calendar ms-1"></i>الفترة:</span>' +
       '<label class="flex items-center gap-1.5 text-slate-500">من<input id="f17-from" type="date" class="field !w-auto !py-1.5 text-xs"></label>' +
       '<label class="flex items-center gap-1.5 text-slate-500">إلى<input id="f17-to" type="date" class="field !w-auto !py-1.5 text-xs"></label>' +
-      ['today:اليوم', 'yday:أمس', 'w7:آخر 7 أيام', 'month:الشهر ده'].map(x => { const a = x.split(':'); return '<button type="button" data-r="' + a[0] + '" class="f17-chip rounded-full px-3 py-1.5 font-bold">' + a[1] + '</button>'; }).join('') +
+      ['today:اليوم', 'yday:أمس', 'w7:آخر 7 أيام', 'month:الشهر الحالي'].map(x => { const a = x.split(':'); return '<button type="button" data-r="' + a[0] + '" class="f17-chip rounded-full px-3 py-1.5 font-bold">' + a[1] + '</button>'; }).join('') +
       '<button type="button" data-r="clear" class="rounded-full px-3 py-1.5 font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"><i class="fa-solid fa-xmark ms-1"></i>مسح</button>' +
       '<span id="f17-sum" class="ms-auto hidden font-bold text-brand-700 dark:text-brand-300"></span></div>');
     const cards = $('recent-cards-container');
     if (cards) cards.insertAdjacentHTML('afterend', '<div id="f17-more" class="hidden border-t border-slate-100 dark:border-slate-800 p-3 text-center"><button type="button" id="f17-more-btn" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"></button></div>');
     $('f17-from').addEventListener('change', e => { from = e.target.value; limit = PAGE; window.renderRecentRequests(); });
     $('f17-to').addEventListener('change', e => { to = e.target.value; limit = PAGE; window.renderRecentRequests(); });
+    if (!$('tx-date-toggle-btn')) {
+      const topRow = card.firstElementChild;
+      const btn = document.createElement('button');
+      btn.id = 'tx-date-toggle-btn';
+      btn.type = 'button';
+      btn.className = 'tx-tool-btn shrink-0';
+      btn.innerHTML = '<i class="fa-regular fa-calendar"></i><span>الفترة</span>';
+      btn.onclick = function () {
+        const b = $('f17-bar');
+        if (b) { b.classList.toggle('hidden'); btn.classList.toggle('is-open', !b.classList.contains('hidden')); }
+      };
+      if (topRow) topRow.appendChild(btn);
+    }
     $('f17-bar').addEventListener('click', e => {
       const b = e.target.closest('[data-r]'); if (!b) return;
       const r = rangeOf(b.dataset.r); from = r[0]; to = r[1]; limit = PAGE; window.renderRecentRequests();

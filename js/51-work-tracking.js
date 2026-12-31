@@ -457,9 +457,9 @@
     var stuckBannerHtml = stuckList.length
       ? '<div class="p51-stuck-banner">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-bold" style="background:rgba(255,107,107,.18);color:var(--r-bad,#ff6b6b)"><i class="fa-solid fa-triangle-exclamation"></i></span>' +
+            '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-bold" style="background:rgba(255,107,107,.18);color:var(--ts-burgundy,#5e1927)"><i class="fa-solid fa-triangle-exclamation"></i></span>' +
             '<div>' +
-              '<div class="font-bold">تنبيه المعاملات الواقفة: يوجد <span style="color:var(--r-acc,#ff9d6c)">' + stuckList.length + ' معاملة</span> في نفس الحالة منذ أكثر من ' + state.stuckHours + ' ساعة بدون حركة</div>' +
+              '<div class="font-bold">تنبيه المعاملات الواقفة: يوجد <span style="color:var(--ts-brand,#036b29)">' + stuckList.length + ' معاملة</span> في نفس الحالة منذ أكثر من ' + state.stuckHours + ' ساعة بدون حركة</div>' +
               '<div class="text-[11px]" style="color:var(--r-mute,#a0978e)">أقدم معاملة واقفة: <b class="font-mono" dir="ltr">' + eh(stuckList[0].info.tx) + '</b> (' + eh(stuckList[0].order.client_name || '—') + ') — منذ ' + stuckList[0].info.days + ' يوم</div>' +
             '</div>' +
           '</div>' +
@@ -477,26 +477,25 @@
       : '';
 
     bar.innerHTML =
-      stuckBannerHtml +
       '<div class="p51-toolbar">' +
         '<div class="flex flex-wrap items-center gap-1.5">' +
           '<button type="button" onclick="p51SetTxViewMode(\'table\')" class="p51-btn ' + (state.txViewMode === 'table' ? 'p51-btn-active' : '') + '">' +
-            '<i class="fa-solid fa-table-list"></i><span>جدول وكروت</span>' +
+            '<i class="fa-solid fa-table-list"></i><span>جدول</span>' +
           '</button>' +
           '<button type="button" onclick="p51SetTxViewMode(\'kanban\')" class="p51-btn ' + (state.txViewMode === 'kanban' ? 'p51-btn-active' : '') + '">' +
-            '<i class="fa-solid fa-table-columns"></i><span>كانبان بالحالات</span>' +
+            '<i class="fa-solid fa-table-columns"></i><span>كانبان</span>' +
           '</button>' +
-          '<button type="button" onclick="p51ToggleStuckFilter()" class="p51-btn ' + (state.stuckOnly ? 'p51-btn-active' : '') + '">' +
-            '<i class="fa-solid fa-hourglass-end"></i><span>المعاملات الواقفة (' + stuckList.length + ')</span>' +
+          '<button type="button" onclick="p51ToggleStuckFilter()" class="p51-btn p51-btn-stuck ' + (state.stuckOnly ? 'p51-btn-active' : '') + '">' +
+            '<i class="fa-solid fa-hourglass-end"></i><span>المتوقفة (' + stuckList.length + ')</span>' +
           '</button>' +
           (pinnedCount > 0 ? '<span class="p51-pin-pill"><i class="fa-solid fa-thumbtack"></i><span>مثبتة: ' + pinnedCount + '</span></span>' : '') +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5">' +
           '<button type="button" onclick="p51OpenDeliveryCalculatorModal()" class="p51-btn">' +
-            '<i class="fa-solid fa-calendar-check" style="color:var(--r-acc,#ff9d6c)"></i><span>حاسبة موعد التسليم</span>' +
+            '<i class="fa-solid fa-calendar-check"></i><span>حاسبة التسليم</span>' +
           '</button>' +
           '<button type="button" onclick="p51OpenShiftHandoverModal()" class="p51-btn">' +
-            '<i class="fa-solid fa-clipboard-user" style="color:var(--r-ok,#5fd3b3)"></i><span>تسليم الوردية</span>' +
+            '<i class="fa-solid fa-clipboard-user"></i><span>تسليم الوردية</span>' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -667,7 +666,7 @@
       '<div class="flex flex-wrap gap-1 mb-2">' + svcs + '</div>' +
       '<div class="flex items-center justify-between gap-2 pt-2 border-t text-[11px]" style="border-color:var(--r-line,rgba(255,255,255,.08))">' +
         '<span class="truncate" style="color:var(--r-mute)">' + eh(o.employee || '—') + '</span>' +
-        '<span class="font-bold font-mono" style="color:var(--r-acc,#ff9d6c)">' + eh(formatCurrency(o.grand_total)) + '</span>' +
+        '<span class="font-bold font-mono" style="color:var(--ts-brand,#036b29)">' + eh(formatCurrency(o.grand_total)) + '</span>' +
       '</div>' +
       '<div class="mt-2 pt-1.5 border-t flex items-center justify-between gap-1 text-[10.5px]" style="border-color:var(--r-line,rgba(255,255,255,.06))">' +
         (prevStage
@@ -1030,7 +1029,7 @@
       '<div class="p51-modal-card space-y-4" onclick="event.stopPropagation()">' +
         '<div class="flex items-center justify-between border-b pb-3" style="border-color:var(--r-line)">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.18);color:var(--r-acc,#ff9d6c)"><i class="fa-solid fa-calendar-check"></i></span>' +
+            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.18);color:var(--ts-brand,#036b29)"><i class="fa-solid fa-calendar-check"></i></span>' +
             '<div>' +
               '<h3 class="font-bold text-sm sm:text-base">حاسبة موعد التسليم المتوقع</h3>' +
               '<p class="text-[11px]" style="color:var(--r-mute)">تحسب موعد استلام العميل بدقة مع استبعاد العطلات الأسبوعية والإجازات الرسمية</p>' +
@@ -1159,7 +1158,7 @@
       '<div class="flex flex-wrap items-center justify-between gap-3">' +
         '<div>' +
           '<div class="text-xs" style="color:var(--r-mute)">موعد التسليم المتوقع للعميل:</div>' +
-          '<div class="text-base sm:text-lg font-extrabold mt-0.5" style="color:var(--r-acc,#ff9d6c)">' + eh(res.dayNameAr) + ' — ' + eh(res.finalFormatted) + ' <span class="font-mono text-xs" dir="ltr">(' + eh(res.finalYmd) + ')</span></div>' +
+          '<div class="text-base sm:text-lg font-extrabold mt-0.5" style="color:var(--ts-brand,#036b29)">' + eh(res.dayNameAr) + ' — ' + eh(res.finalFormatted) + ' <span class="font-mono text-xs" dir="ltr">(' + eh(res.finalYmd) + ')</span></div>' +
         '</div>' +
         '<div class="text-left text-xs">' +
           '<div>أيام العمل الفعلية: <b>' + res.workingDays + ' يوم</b></div>' +
@@ -1216,7 +1215,7 @@
       '<div class="p51-modal-card space-y-4" onclick="event.stopPropagation()">' +
         '<div class="flex items-center justify-between border-b pb-3" style="border-color:var(--r-line)">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.18);color:var(--r-acc,#ff9d6c)"><i class="fa-solid fa-timeline"></i></span>' +
+            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(255,157,108,.18);color:var(--ts-brand,#036b29)"><i class="fa-solid fa-timeline"></i></span>' +
             '<div>' +
               '<h3 class="font-bold text-sm sm:text-base">السجل الزمني المتكامل — <span class="font-mono" dir="ltr">' + eh(tx) + '</span></h3>' +
               '<p class="text-[11px]" style="color:var(--r-mute)">العميل: ' + eh(o.client_name || '—') + ' · الموظف: ' + eh(o.employee || '—') + '</p>' +
@@ -1455,7 +1454,7 @@
             '<span class="text-[11px] font-mono" style="color:var(--r-mute)" dir="ltr">' + eh(typeof formatDateTime === 'function' ? formatDateTime(n.created_at) : n.shift_date) + '</span>' +
           '</div>' +
           (n.acknowledged_at
-            ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:rgba(95,211,179,.16);color:var(--r-ok,#5fd3b3)"><i class="fa-solid fa-check ms-1"></i>استلمها: ' + eh(n.acknowledged_name || 'موظف') + '</span>'
+            ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:rgba(95,211,179,.16);color:var(--ts-brand,#036b29)"><i class="fa-solid fa-check ms-1"></i>استلمها: ' + eh(n.acknowledged_name || 'موظف') + '</span>'
             : '<button type="button" onclick="p51AcknowledgeShiftNote(' + Number(n.id) + ')" class="p51-btn p51-btn-pri !py-1 !px-2.5 !text-[11px]"><i class="fa-solid fa-handshake"></i><span>تأكيد استلام الوردية</span></button>') +
         '</div>' +
         '<div class="whitespace-pre-line leading-relaxed">' + eh(n.summary || '') + '</div>' +
@@ -1482,7 +1481,7 @@
       '<div class="p51-modal-card space-y-4" onclick="event.stopPropagation()">' +
         '<div class="flex items-center justify-between border-b pb-3" style="border-color:var(--r-line)">' +
           '<div class="flex items-center gap-2.5">' +
-            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(95,211,179,.18);color:var(--r-ok,#5fd3b3)"><i class="fa-solid fa-clipboard-user"></i></span>' +
+            '<span class="flex h-9 w-9 items-center justify-center rounded-xl font-bold" style="background:rgba(95,211,179,.18);color:var(--ts-brand,#036b29)"><i class="fa-solid fa-clipboard-user"></i></span>' +
             '<div>' +
               '<h3 class="font-bold text-sm sm:text-base">ملاحظات تسليم الوردية</h3>' +
               '<p class="text-[11px]" style="color:var(--r-mute)">سجّل ما تم إنجازه والمعاملات المعلقة للزميل في الوردية التالية</p>' +
@@ -1548,7 +1547,7 @@
         '<div class="p51-card flex flex-wrap items-center justify-between gap-3">' +
           '<div>' +
             '<h2 class="font-bold text-base sm:text-lg text-ink dark:text-white flex items-center gap-2">' +
-              '<i class="fa-solid fa-table-columns" style="color:var(--r-acc,#ff9d6c)"></i>' +
+              '<i class="fa-solid fa-table-columns" style="color:var(--ts-brand,#036b29)"></i>' +
               '<span>لوحة كانبان ومتابعة الشغل</span>' +
             '</h2>' +
             '<p class="text-xs mt-0.5" style="color:var(--r-mute)">اسحب الكارت بين الأعمدة لتحديث الحالة فوراً (يعمل على الكمبيوتر والموبايل بدون مكتبات)</p>' +
