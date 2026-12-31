@@ -156,7 +156,7 @@
     if (!meaningful(d) || Date.now() - d.t > 864e5) return store.del(draftKey());
     if (isDirty() || $('qk-draft')) return;
     const bar = document.createElement('div'); bar.id = 'qk-draft'; bar.className = 'qk-bar';
-    bar.innerHTML = '<span class="qk-bar-t"><i class="fa-solid fa-floppy-disk"></i><span>فيه مسودة معاملة محفوظة' + (d.f.client ? ' لـ «' + eh(d.f.client) + '»' : '') + ' (' + ago(d.t) + ')</span></span><span class="qk-bar-b"><button type="button" class="qk-btn" data-qk="draft-restore">استرجاع</button><button type="button" class="qk-btn qk-ghost" data-qk="draft-drop">مسح</button></span>';
+    bar.innerHTML = '<span class="qk-bar-t"><i class="fa-solid fa-floppy-disk"></i><span>توجد مسودة معاملة محفوظة' + (d.f.client ? ' لـ «' + eh(d.f.client) + '»' : '') + ' (' + ago(d.t) + ')</span></span><span class="qk-bar-b"><button type="button" class="qk-btn" data-qk="draft-restore">استرجاع</button><button type="button" class="qk-btn qk-ghost" data-qk="draft-drop">مسح</button></span>';
     bar._d = d; $('req-form').insertAdjacentElement('beforebegin', bar);
   });
 
@@ -214,7 +214,7 @@
     }
     const sig = hits.map(h => h.o.transaction_id).join(',');
     if (!hits.length || sig === dismissed) return box.classList.add('hidden');
-    box.innerHTML = '<div class="qk-dup-h"><span><i class="fa-solid fa-triangle-exclamation"></i> ممكن تكون معاملة مكررة</span><button type="button" class="qk-x2" data-qk-dismiss="' + eh(sig) + '" aria-label="تجاهل"><i class="fa-solid fa-xmark"></i></button></div>' +
+    box.innerHTML = '<div class="qk-dup-h"><span><i class="fa-solid fa-triangle-exclamation"></i> تنبيه: يُحتمل أن تكون المعاملة مكررة</span><button type="button" class="qk-x2" data-qk-dismiss="' + eh(sig) + '" aria-label="تجاهل"><i class="fa-solid fa-xmark"></i></button></div>' +
       hits.map(h => '<div class="qk-dup-r">نفس العميل سجّل <b>' + eh([...new Set(h.common.map(l => l.service))].join('، ')) + '</b> ' + ago(h.t) + (h.open ? ' وحالتها لسه مفتوحة' : '') + ' — <button type="button" class="qk-lnk" data-qk-tx="' + eh(h.o.transaction_id) + '" dir="ltr">' + eh(h.o.transaction_id) + '</button></div>').join('');
     box.classList.remove('hidden');
   });
@@ -237,7 +237,7 @@
     const st = svcStats();
     if ($('svc-datalist') && allServices.length) {
       const arr = allServices.slice().sort((a, b) => ((st.get(norm(b.name)) || {}).n || 0) - ((st.get(norm(a.name)) || {}).n || 0) || String(a.name).localeCompare(String(b.name), 'ar'));
-      $('svc-datalist').innerHTML = arr.map(s => { const u = st.get(norm(s.name)); return '<option value="' + eh(s.name) + '" label="' + eh((s.unit_price != null ? fmtNum(s.unit_price) + ' ج.م' : '') + (u ? ' · اتطلبت ' + u.n + ' مرة' : '')) + '"></option>'; }).join('');
+      $('svc-datalist').innerHTML = arr.map(s => { const u = st.get(norm(s.name)); return '<option value="' + eh(s.name) + '" label="' + eh((s.unit_price != null ? fmtNum(s.unit_price) + ' ج.م' : '') + (u ? ' · طُلبت ' + u.n + ' مرة' : '')) + '"></option>'; }).join('');
     }
   });
 
@@ -268,7 +268,7 @@
       { ic: 'fa-rotate-right', t: 'توليد رقم معاملة جديد', s: '', k: 'رقم معامله توليد', run: () => { switchTab('new'); generateNewTxId(true); } },
       { ic: 'fa-circle-half-stroke', t: 'تبديل الوضع الليلي / النهاري', s: '', k: 'ليلي نهاري داكن مظلم', run: () => toggleDarkMode() },
       { ic: 'fa-arrows-rotate', t: 'تحديث البيانات', s: '', k: 'تحديث اعاده تحميل', run: () => loadRecentRequests() },
-      { ic: 'fa-keyboard', t: 'اختصارات الكيبورد', s: 'علامة ؟', k: 'اختصارات كيبورد مساعده', run: () => helpOpen() }
+      { ic: 'fa-keyboard', t: 'اختصارات لوحة المفاتيح', s: 'علامة ؟', k: 'اختصارات كيبورد مساعده', run: () => helpOpen() }
     ];
     if (window.aiToggle && $('ai-fab')) c.push({ ic: 'fa-wand-magic-sparkles', t: 'اسأل السيستم (AI)', s: '', k: 'ذكاء اصطناعي اسال', run: () => aiToggle() });
     return c.map(x => Object.assign(x, { kind: 'cmd', hay: norm(x.t + ' ' + x.k) }));
@@ -326,7 +326,7 @@
   function ensureOv() {
     let ov = $('qk-ov'); if (ov) return ov;
     ov = document.createElement('div'); ov.id = 'qk-ov'; ov.className = 'qk-ov hidden'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'بحث سريع');
-    ov.innerHTML = '<div class="qk-box"><div class="qk-top"><i class="fa-solid fa-magnifying-glass"></i><input id="qk-in" type="text" autocomplete="off" spellcheck="false" placeholder="ابحث عن معاملة أو عميل أو تليفون، أو اكتب أمر..." aria-controls="qk-list"><button type="button" class="qk-x" data-qk="close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div><div id="qk-list" class="qk-list" role="listbox"></div><div class="qk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span><span><kbd>Enter</kbd> فتح</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> الخيار التاني</span><span><kbd>Esc</kbd> إغلاق</span></div></div>';
+    ov.innerHTML = '<div class="qk-box"><div class="qk-top"><i class="fa-solid fa-magnifying-glass"></i><input id="qk-in" type="text" autocomplete="off" spellcheck="false" placeholder="ابحث عن معاملة أو عميل أو رقم هاتف، أو اكتب أمراً..." aria-controls="qk-list"><button type="button" class="qk-x" data-qk="close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div><div id="qk-list" class="qk-list" role="listbox"></div><div class="qk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span><span><kbd>Enter</kbd> فتح</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> الخيار البديل</span><span><kbd>Esc</kbd> إغلاق</span></div></div>';
     document.body.appendChild(ov);
     ov.addEventListener('mousedown', e => { if (e.target === ov) qkClose(); });
     const inp = ov.querySelector('#qk-in');
@@ -356,7 +356,7 @@
       if (!g[1].length) return; h += '<div class="qk-gh">' + g[0] + '</div>';
       g[1].forEach(x => { const i = rows.push(x) - 1; h += '<div class="qk-it' + (i === act ? ' on' : '') + '" role="option" data-i="' + i + '"><span class="qk-ic" style="--c:' + KC[x.kind] + '"><i class="fa-solid ' + eh(x.ic) + '"></i></span><span class="qk-tx"><b>' + eh(x.t) + '</b>' + (x.s ? '<small>' + eh(x.s) + '</small>' : '') + '</span>' + (x.alt ? '<button type="button" class="qk-alt" data-alt="' + i + '" tabindex="-1">' + eh(x.alt.label) + '</button>' : '') + '</div>'; });
     });
-    list.innerHTML = h || '<div class="qk-empty">مفيش نتائج لـ «' + eh(q) + '»</div>';
+    list.innerHTML = h || '<div class="qk-empty">لا توجد نتائج لـ «' + eh(q) + '»</div>';
   }
   function qkOpen() {
     if (!live()) return; const ov = ensureOv(); if (!ov.classList.contains('hidden')) return qkClose();

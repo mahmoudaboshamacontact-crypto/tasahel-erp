@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="css/v1-theme-clean.css?v=6">
 <link rel="stylesheet" href="css/v1-home-clean.css?v=2">
 <link rel="stylesheet" href="css/v1-tx-clean.css?v=3">
+<link rel="stylesheet" href="css/v1-new-clean.css?v=1">
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <meta name="theme-color" content="#0d0b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -253,7 +254,7 @@
 <div id="tab-new" class="hidden space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-2.5">
   <div class="flex items-center gap-2.5">
-    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-sm"><i class="fa-solid fa-plus text-sm"></i></span>
+    <span class="new-hdr-icon flex h-9 w-9 items-center justify-center"><i class="fa-solid fa-plus text-sm"></i></span>
     <div>
       <h1 class="text-base sm:text-lg font-bold text-ink dark:text-white leading-tight">طلب جديد</h1>
       <p class="text-[11px] text-slate-500 dark:text-slate-400">تسجيل معاملة جديدة للعميل</p>
@@ -267,10 +268,10 @@
 </div>
 
 <div id="today-strip" class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-<div class="card lift p-3.5"><div class="text-[11px] text-slate-500">مبيعات اليوم</div><div id="t-sales" class="mt-1 text-lg font-bold mono text-brand-600 dark:text-brand-400">—</div></div>
-<div class="card lift p-3.5"><div class="text-[11px] text-slate-500">معاملات اليوم</div><div id="t-orders" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
-<div class="card lift p-3.5"><div class="text-[11px] text-slate-500">خدمات اليوم</div><div id="t-lines" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
-<div class="card lift p-3.5"><div class="text-[11px] text-slate-500">متوسط المعاملة</div><div id="t-avg" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
+<div class="card p-3.5"><div class="text-[11px] text-slate-500">مبيعات اليوم</div><div id="t-sales" class="mt-1 text-lg font-bold mono text-brand-600 dark:text-brand-400">—</div></div>
+<div class="card p-3.5"><div class="text-[11px] text-slate-500">معاملات اليوم</div><div id="t-orders" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
+<div class="card p-3.5"><div class="text-[11px] text-slate-500">خدمات اليوم</div><div id="t-lines" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
+<div class="card p-3.5"><div class="text-[11px] text-slate-500">متوسط المعاملة</div><div id="t-avg" class="mt-1 text-lg font-bold mono text-ink dark:text-white">—</div></div>
 </div>
 
 <form id="req-form" onsubmit="handleSaveOrder(event)" class="grid items-start gap-5 lg:grid-cols-3">
@@ -282,8 +283,8 @@
 </div>
 <div class="grid gap-3.5 sm:grid-cols-2">
 <div><label class="label" for="client-name">اسم العميل أو المؤسسة</label><input id="client-name" list="clients-datalist" required autocomplete="off" placeholder="اكتب اسم العميل أو اختر من القائمة..." class="field" oninput="onClientNameInput(this.value)"><datalist id="clients-datalist"></datalist></div>
-<div><label class="label" for="phone">رقم الموبايل</label><input id="phone" list="phones-datalist" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" class="field text-right font-mono" oninput="onPhoneInput(this.value)"><datalist id="phones-datalist"></datalist></div>
-<div><div class="flex items-center justify-between mb-1"><label class="label mb-0" for="tx-id">Request ID</label><button type="button" onclick="generateNewTxId(true)" class="text-[11px] text-brand-600 dark:text-brand-400 hover:underline font-bold"><i class="fa-solid fa-rotate-right ms-1"></i> رقم جديد</button></div><input id="tx-id" required placeholder="اضغط «رقم جديد» لتوليد Request ID" dir="ltr" class="field text-right font-mono font-semibold text-brand-600 dark:text-brand-400"></div>
+<div><label class="label" for="phone">رقم الهاتف</label><input id="phone" list="phones-datalist" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" class="field text-right font-mono" oninput="onPhoneInput(this.value)"><datalist id="phones-datalist"></datalist></div>
+<div><div class="flex items-center justify-between mb-1"><label class="label mb-0" for="tx-id">رقم المعاملة</label><button type="button" onclick="generateNewTxId(true)" class="text-[11px] text-brand-600 dark:text-brand-400 hover:underline font-bold"><i class="fa-solid fa-rotate-right ms-1"></i> رقم جديد</button></div><input id="tx-id" required placeholder="اضغط «رقم جديد» لتوليد رقم المعاملة" dir="ltr" class="field text-right font-mono font-semibold text-brand-600 dark:text-brand-400"></div>
 <div><label class="label" for="address">العنوان / الفرع (اختياري)</label><input id="address" placeholder="المقر، الشارع، المدينة..." class="field" oninput="updateOrderProgressBar()"></div>
 </div>
 </div>
@@ -310,7 +311,7 @@
 <div><label class="label" for="received-at">تاريخ ووقت الاستلام</label><input id="received-at" type="datetime-local" required class="field font-mono text-xs"></div>
 <div><label class="label" for="rn-nm">رقم الإيصال (اختياري)</label><input id="rn-nm" placeholder="رقم الإيصال" class="field font-mono text-xs" oninput="updateOrderProgressBar()"></div>
 <input id="discount-pct" type="hidden" value="">
-<div class="sm:col-span-3"><label class="label" for="notes">ملاحظة</label><input id="notes" placeholder="مثال: العميل هيستلم بنفسه..." class="field" oninput="updateOrderProgressBar()"></div>
+<div class="sm:col-span-3"><label class="label" for="notes">ملاحظة</label><input id="notes" placeholder="مثال: سيتسلّم العميل المعاملة بنفسه..." class="field" oninput="updateOrderProgressBar()"></div>
 </div>
 </div>
 </div>
@@ -319,13 +320,13 @@
 <div id="new-order-progress-wrap" class="card p-4 space-y-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
   <div class="flex items-center justify-between gap-2">
     <div class="flex items-center gap-2">
-      <span id="nop-icon" class="flex h-6 w-6 items-center justify-center rounded-lg bg-violet-600 text-white text-[11px] font-bold"><i class="fa-solid fa-list-check"></i></span>
+      <span id="nop-icon" class="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-600 text-white text-[11px] font-bold"><i class="fa-solid fa-list-check"></i></span>
       <div>
         <span class="text-xs font-bold text-slate-800 dark:text-white block" id="nop-status-title">تقدم خطوات إنشاء الطلب</span>
         <span class="text-[10px] text-slate-500 dark:text-slate-400 block" id="nop-status-sub">استكمال بيانات النموذج قبل الحفظ</span>
       </div>
     </div>
-    <span id="nop-pct-badge" class="rounded-full bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-300/60 dark:border-violet-700/60 px-2.5 py-0.5 text-[11px] font-bold font-mono">0%</span>
+    <span id="nop-pct-badge" class="rounded-full px-2.5 py-0.5 text-[11px] font-bold font-mono">0%</span>
   </div>
   <div class="nop-bar-track">
     <div id="nop-bar-fill" class="nop-bar-fill" style="width:0%"></div>
@@ -335,7 +336,7 @@
       <span class="nop-step-dot">1</span>
       <div class="min-w-0 text-right">
         <div class="text-[11px] font-bold truncate">العميل</div>
-        <div class="text-[9.5px] opacity-80 truncate" id="nop-step-1-sub">الاسم والموبايل</div>
+        <div class="text-[9.5px] opacity-80 truncate" id="nop-step-1-sub">الاسم والهاتف</div>
       </div>
     </button>
     <button type="button" onclick="focusOrderStep(2)" id="nop-step-2" class="nop-step-pill">
@@ -366,12 +367,12 @@
 <div class="p-4 sm:p-5">
 <div class="flex items-center justify-between gap-2">
   <span class="text-sm font-bold text-slate-900 dark:text-white">ملخص الطلب</span>
-  <span class="rounded-full bg-violet-100 dark:bg-violet-500/20 border border-violet-300 dark:border-violet-400/30 px-2.5 py-0.5 text-[10.5px] font-bold text-violet-700 dark:text-violet-200">● طلب جديد</span>
+  <span class="ts-summary-badge rounded-full px-2.5 py-0.5 text-[10.5px] font-bold">● طلب جديد</span>
 </div>
 <dl class="mt-3.5 space-y-2 text-xs">
 <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">العميل</dt><dd id="s-client" class="truncate font-bold text-slate-900 dark:text-slate-100">—</dd></div>
 <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">عدد الخدمات</dt><dd id="s-lines" class="font-bold text-slate-800 dark:text-slate-200 font-mono">0</dd></div>
-<div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">طريقة الدفع</dt><dd id="s-pay" class="font-bold text-violet-700 dark:text-violet-300">كاش</dd></div>
+<div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">طريقة الدفع</dt><dd id="s-pay" class="font-bold">كاش</dd></div>
 </dl>
 <div id="s-items-list" class="mt-3.5 pt-2.5 border-t border-slate-200 dark:border-white/10 space-y-1.5 text-xs"></div>
 <div id="s-disc-row" class="hidden flex justify-between gap-3 pt-2 text-xs"><span class="text-rose-600 dark:text-rose-300 font-semibold">إجمالي خصم البنود <span id="s-disc-pct"></span></span><span id="s-disc-amt" class="font-bold text-rose-600 dark:text-rose-300 font-mono">—</span></div>
@@ -381,16 +382,16 @@
 </div>
 </div>
 
-<div class="bg-slate-50 dark:bg-black/30 p-4 border-t border-slate-200 dark:border-white/10 space-y-2">
+<div class="ts-summary-footer p-4 space-y-2">
 <button id="save-btn" type="submit" onclick="window.__saveOrderMode='normal'" class="btn-neo-pri w-full py-2.5 text-xs sm:text-sm font-bold shadow-md disabled:opacity-60">
   <i class="fa-solid fa-check ms-1"></i><span>حفظ الطلب</span>
 </button>
 <div class="grid grid-cols-2 gap-2">
   <button type="button" onclick="submitOrderWithMode('print')" class="btn-neo-sec py-2 text-xs font-bold justify-center">
-    <i class="fa-solid fa-print ms-1 text-violet-600 dark:text-violet-300"></i><span>حفظ وطباعة</span>
+    <i class="fa-solid fa-print ms-1 text-brand-600 dark:text-brand-400"></i><span>حفظ وطباعة</span>
   </button>
   <button type="button" onclick="submitOrderWithMode('new')" class="btn-neo-sec py-2 text-xs font-bold justify-center">
-    <i class="fa-solid fa-plus ms-1 text-emerald-600 dark:text-emerald-300"></i><span>حفظ وطلب جديد</span>
+    <i class="fa-solid fa-plus ms-1 text-brand-600 dark:text-brand-400"></i><span>حفظ وطلب جديد</span>
   </button>
 </div>
 </div>
@@ -656,7 +657,7 @@
 </section>
 
 <div id="printArea"><div id="print-content" class="p-6"></div></div>
-<script src="js/03-core-app.js?v=20261231p32"></script>
+<script src="js/03-core-app.js?v=20261231p4"></script>
 <script src="js/03b-event-bus.js?v=1"></script>
 <script src="js/05-chat-improvements.js?v=20261040"></script>
 <script src="js/06-cash-pdf-comments.js?v=p1c2"></script>
